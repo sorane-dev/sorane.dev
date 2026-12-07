@@ -1,8 +1,8 @@
 preset: okf-site
 
 site:
-  title: soraneDocs
-  description: 文書をひらく。ひらめきが、広がる。— Powered by ibisOffice
+  title: Sorane
+  description: 文書の編集、暗号化送付、情報公開のための3つのプロダクト。
   base_url: https://sorane.dev
   lang: ja
   og_image: /static/icon-512.png
@@ -10,6 +10,11 @@ site:
   license_page: license.html
   copyright_since: 2026
   copyright_holder: sorane-dev
+  contact:
+    page: contact.html
+    form:
+      enabled: true
+      privacy_notice: 入力内容は問い合わせへの対応に使用し、受付から30日後に受信箱から削除します。公開FAQの改善には、個人や個別の事案を特定できない形に書き直した内容を使います。
   hosting:
     provider: cloudflare
     cloudflare:
@@ -22,10 +27,20 @@ build:
   out_dir: dist
   permalink: "{{slug}}.html"
   static_dir: static
+  outputs:
+    okfc: true
+  okfc:
+    site: false
+    auto_directories: false
+    units:
+      - id: product-faq
+        title: 製品FAQ
+        match:
+          types: [faq]
   diagrams:
     enabled: false
   blog:
-    archives: true
+    archives: false
     tags: false
     featured_mode: off
     index_archive_limit: 5
@@ -33,11 +48,17 @@ build:
 docs:
   index_layout: landing
   nav:
+    - section: サポート
+    - faq.html
+    - contact.html
+    - section: プロダクト
+    - about.html
+    - send.html
+    - sites.html
     - section: soraneDocs
     - apps.html
     - samples.html
     - section: プロジェクト
-    - about.html
     - license.html
     - privacy.html
 

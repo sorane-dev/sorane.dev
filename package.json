@@ -1,12 +1,12 @@
 {
   "name": "sorane-dev-website",
   "private": true,
-  "description": "Official website for sorane.dev and soraneDocs, built with sorane-dev/sites.",
+  "description": "The Sorane product portfolio and product support site.",
   "scripts": {
-    "validate": "npx @sorane/cli validate --cwd . --json",
-    "build": "npx @sorane/cli build --cwd . --clean --skip-c2pa && node scripts/postbuild.mjs",
-    "watch": "npx @sorane/cli watch --cwd . --clean",
-    "deploy": "npx wrangler pages deploy dist --project-name sorane --branch main"
+    "validate": "node scripts/sorane.mjs validate --json",
+    "build": "node scripts/sorane.mjs index --force && node scripts/sorane.mjs build --clean --skip-c2pa && node scripts/postbuild.mjs",
+    "watch": "node scripts/sorane.mjs watch --clean",
+    "deploy": "node scripts/sorane.mjs deploy"
   },
   "devDependencies": {
     "@sorane/cli": "latest"
