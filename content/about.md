@@ -25,4 +25,5 @@ sorane**Docs** は、[ibisOffice](https://github.com/ibisjp/ibis-office) をも�
 
 - **Powered by ibisOffice**: <https://github.com/ibisjp/ibis-office>
 - **soraneDocs ソースコード・Issue**: <https://github.com/masanork/ibis-office>
+- [soraneDocsのライセンスと帰属表記](license.html)
 - **空音 SSG / CMS（本サイトの基盤）**: <https://ssg.sorane.dev/>（<https://github.com/sorane-dev/sites>）

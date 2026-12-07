@@ -1,7 +1,7 @@
 ---
 type: index
 title: Sorane
-description: 文書の編集、暗号化送付、情報公開のための3つのプロダクト。
+description: 文書の編集、暗号化送付、情報公開を支えるSoraneのプロダクト。
 profile: sorane-okf/0.1
 ---
 

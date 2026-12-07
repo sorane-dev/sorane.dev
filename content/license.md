@@ -1,6 +1,6 @@
 ---
 type: article
-title: ライセンスと帰属表記
+title: soraneDocsのライセンスと帰属表記
 description: soraneDocs の AGPL-3.0 ライセンス、Powered by ibisOffice の帰属表記、フォントライセンスについて。
 profile: sorane-okf/0.1
 ---

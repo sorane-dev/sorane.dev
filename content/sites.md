@@ -11,5 +11,6 @@ Markdownで書いた案内やFAQを、検索できる静的サイトとして公
 - [くらしの行政FAQを見る](https://faq.sorane.dev/)
 - [soraneSitesのFAQ](faq-sites.html)
 - [使い方とソースコード](https://github.com/sorane-dev/sites)
+- [soraneSitesのライセンス](https://github.com/sorane-dev/sites/blob/main/LICENSE)
 
 行政FAQの事例では、総務省Govbotの公開データを、用件や分野から探せる形に整えています。収録の内訳と配布ファイルは[データページ](https://faq.sorane.dev/data.html)で確認できます。

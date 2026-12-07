@@ -11,3 +11,4 @@ excludeFromList: true
 - [soraneSendを開く](https://send.sorane.dev/)
 - [soraneSendのFAQ](faq-send.html)
 - [ソースコードと仕様](https://github.com/sorane-dev/send)
+- [soraneSendのライセンス](https://github.com/sorane-dev/send#origin-and-license)

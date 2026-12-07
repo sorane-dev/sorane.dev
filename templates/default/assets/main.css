@@ -1275,12 +1275,12 @@ body:has(.docs-index--landing) {
 .docs-index--landing .docs-intro > ul,
 .docs-index--landing .docs-intro > ol {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .8rem;
   margin: 0;
 }
 
 .docs-index--landing .docs-intro > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   list-style: none;
   padding: 0;
 }
@@ -1318,6 +1318,7 @@ body:has(.docs-index--landing) {
 }
 
 .docs-index--landing .docs-intro > ol {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   background: #edf2f9;
   border-radius: .8rem;
   padding: 1.25rem 1.2rem 1.25rem 2.6rem;
@@ -1342,7 +1343,6 @@ body:has(.docs-index--landing) {
 .faq-answer { overflow-wrap: anywhere; }
 
 @media (max-width: 48rem) {
-  .docs-index--landing .docs-intro > ul,
   .docs-index--landing .docs-intro > ol { grid-template-columns: 1fr; }
 }
 

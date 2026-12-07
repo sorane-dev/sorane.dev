@@ -2,12 +2,10 @@ preset: okf-site
 
 site:
   title: Sorane
-  description: 文書の編集、暗号化送付、情報公開のための3つのプロダクト。
+  description: 文書の編集、暗号化送付、情報公開を支えるSoraneのプロダクト。
   base_url: https://sorane.dev
   lang: ja
   og_image: /static/icon-512.png
-  license: AGPL-3.0-only
-  license_page: license.html
   copyright_since: 2026
   copyright_holder: sorane-dev
   contact:
@@ -58,7 +56,6 @@ docs:
     - section: soraneDocs
     - apps.html
     - samples.html
-    - section: プロジェクト
     - license.html
     - privacy.html
 
