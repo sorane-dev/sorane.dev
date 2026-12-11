@@ -21,6 +21,12 @@ function walk(dir) {
       let updated = html
         .replaceAll('assets/main.css"', `assets/main.css?v=${cssHash}"`)
         .replace('<div class="site-header-end">', `<div class="site-header-end">${supportLinks}`);
+      if (entry === "apps.html") {
+        for (const id of ["デスクトップ版のダウンロード", "macos", "linux"]) {
+          if (!updated.includes(`id="${id}"`)) throw new Error(`Missing download heading in apps.html: ${id}`);
+        }
+        updated = updated.replace("</head>", '<script type="module" src="/static/docs-releases.mjs"></script>\n</head>');
+      }
       if (faqPages.has(entry)) {
         updated = updated.replace(
           "</main>",
