@@ -1,8 +1,30 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const distDir = join(process.cwd(), "dist");
+
+// The 0.9.1 npm CLI looks for browser assets at the source checkout's path.
+if (existsSync(join(distDir, "assets/search-index.json")) && !existsSync(join(distDir, "assets/search.mjs"))) {
+  await import("tsx/esm");
+  const { writeSearchServiceWorker } = await import("@sorane/search");
+  const searchAssets = ["search.mjs", "webmcp.mjs", "webmcp.css", "ai-answer.mjs"];
+  for (const filename of searchAssets) {
+    const source = new URL(import.meta.resolve(`@sorane/search/assets/${filename}`));
+    copyFileSync(source, join(distDir, "assets", filename));
+  }
+  const precache = [
+    ...searchAssets.map((filename) => `assets/${filename}`),
+    "assets/search-index.json",
+    "assets/webmcp-content.json",
+    "search.html",
+  ].filter((filename) => existsSync(join(distDir, filename)));
+  const version = createHash("sha256");
+  for (const filename of precache) version.update(readFileSync(join(distDir, filename)));
+  writeSearchServiceWorker(distDir, { precache, version: version.digest("hex").slice(0, 16) });
+  console.log("[postbuild] emitted browser search assets and service worker from @sorane/search");
+}
+
 const cssPath = join(distDir, "assets", "main.css");
 const cssHash = createHash("sha256").update(readFileSync(cssPath)).digest("hex").slice(0, 8);
 const projectLinks = `<nav class="site-nav portfolio-nav" aria-label="Main navigation">

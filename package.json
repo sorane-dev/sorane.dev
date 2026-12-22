@@ -9,6 +9,8 @@
     "deploy": "node scripts/sorane.mjs deploy"
   },
   "devDependencies": {
-    "@sorane/cli": "latest"
+    "@sorane/cli": "0.9.1",
+    "@sorane/search": "0.9.1",
+    "tsx": "4.23.15"
   }
 }
