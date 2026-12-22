@@ -112,6 +112,13 @@ function walk(dir) {
 
 walk(distDir);
 
+// The generator advertises a site-wide bundle even when only FAQ units are enabled.
+const llmsPath = join(distDir, "llms.txt");
+if (!existsSync(join(distDir, "okf", "site.okfc"))) {
+  const llms = readFileSync(llmsPath, "utf8").replace(/^- \[OKFC container\]\([^\n]+\/okf\/site\.okfc\)[^\n]*\n/m, "");
+  writeFileSync(llmsPath, llms, "utf8");
+}
+
 const entries = [...faqPages].flatMap(([page, project]) => {
   const html = readFileSync(join(distDir, page), "utf8");
   const structured = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
