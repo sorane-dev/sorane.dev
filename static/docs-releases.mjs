@@ -8,12 +8,12 @@ const platforms = new Map([
 for (const [id, platform] of platforms) {
   const status = document.createElement("p");
   status.setAttribute("role", "status");
-  status.textContent = "公開ビルドを確認中…";
+  status.textContent = "Checking for published builds…";
   document.getElementById(id).after(status);
   platform.status = status;
 }
 
-let missingMessage = "このOS向けのプレビューはまだ公開されていません。";
+let missingMessage = "A preview build for this platform has yet to be published.";
 try {
   for (let page = 1; platforms.size > 0; page += 1) {
     const response = await fetch(`https://api.github.com/repos/${repository}/releases?per_page=100&page=${page}`);
@@ -32,21 +32,21 @@ try {
       const download = document.createElement("a");
       download.href = `${releaseRoot}/download/${tag}/${file}`;
       download.className = "docs-landing-cta-primary";
-      download.textContent = `${platform.label}版 ZIPをダウンロード`;
+      download.textContent = `Download ${platform.label} ZIP`;
       const details = document.createElement("a");
       details.href = `${releaseRoot}/tag/${tag}`;
-      details.textContent = "リリース情報・SHA-256";
+      details.textContent = "Release notes and SHA-256";
       const actions = document.createElement("p");
       actions.className = "docs-landing-cta";
       actions.append(download, details);
       platform.status.after(actions);
-      platform.status.textContent = `${build} をダウンロードできます。`;
+      platform.status.textContent = `Preview build ${build}`;
       platforms.delete(id);
     }
     if (!response.headers.get("Link")?.includes('rel="next"')) break;
   }
 } catch {
-  missingMessage = "公開状況を取得できませんでした。GitHubでご確認ください。";
+  missingMessage = "Release information is unavailable. Check GitHub Releases for published builds.";
 }
 for (const { status } of platforms.values()) {
   status.textContent = missingMessage;

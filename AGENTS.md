@@ -1,6 +1,6 @@
 # sorane.dev — agent instructions
 
-This repository holds the **sorane.dev** product portfolio and product FAQ, built with [sorane-dev/sites](https://github.com/sorane-dev/sites) (`preset: okf-site`).
+This repository holds the **sorane.dev** open-source project directory and FAQ, built with [sorane-dev/sites](https://github.com/sorane-dev/sites) (`preset: okf-site`).
 
 ## Core workflow
 

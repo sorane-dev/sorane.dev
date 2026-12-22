@@ -1,21 +1,14 @@
 ---
 type: article
-title: soraneDocsのライセンスと帰属表記
-description: soraneDocs の AGPL-3.0 ライセンス、Powered by ibisOffice の帰属表記、フォントライセンスについて。
+title: Licenses and attribution
+description: Where to find Sorane project licenses and the required ibisOffice attribution.
 profile: sorane-okf/0.1
 ---
 
+Check the license and notices in each [project repository](/#projects). For fonts, datasets, and other third-party material, follow the notices provided with the relevant files.
+
 ## Powered by ibisOffice
 
-sorane**Docs** は、株式会社アイビスが公開している [ibisOffice](https://github.com/ibisjp/ibis-office) をもとに開発された派生物です。
+soraneDocs is a fork of [ibisOffice](https://github.com/ibisjp/ibis-office), published by ibis inc. The [soraneDocs source](https://github.com/sorane-dev/docs) is available under the GNU Affero General Public License v3.0 only (AGPL-3.0-only), with the additional attribution requirement under Section 7(b) to display “Powered by ibisOffice.”
 
-- **上流プロジェクト**: [ibisOffice (https://github.com/ibisjp/ibis-office)](https://github.com/ibisjp/ibis-office)
-- **ライセンス**: GNU Affero General Public License v3.0 only（AGPL-3.0-only）および第 7 条(b) の追加条件（`Powered by ibisOffice` の帰属表示）
-- **soraneDocs ソースコード**: <https://github.com/masanork/ibis-office>
-
-## フォントとサードパーティライセンス
-
-Web 版および各プラットフォーム版に同梱されているフォント・依存ライブラリのライセンス一覧は以下で確認できます。
-
-- [フォントとライセンス（docs.sorane.dev） ↗](https://docs.sorane.dev/font-notices.html)
-- 各デスクトップ・モバイルアプリ内の「このアプリについて（About）」画面からもサードパーティライセンス一覧を閲覧できます。
+See the [web app's third-party notices](https://docs.sorane.dev/license.md), including fonts, and the [repository's notices](https://github.com/sorane-dev/docs/blob/sorane/docs/THIRD-PARTY-NOTICES.md) for other builds.

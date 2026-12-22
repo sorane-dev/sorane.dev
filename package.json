@@ -1,7 +1,7 @@
 {
   "name": "sorane-dev-website",
   "private": true,
-  "description": "The Sorane product portfolio and product support site.",
+  "description": "The website for the Sorane open-source project.",
   "scripts": {
     "validate": "node scripts/sorane.mjs validate --json",
     "build": "node scripts/sorane.mjs index --force && node scripts/sorane.mjs build --clean --skip-c2pa && node scripts/postbuild.mjs",

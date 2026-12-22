@@ -2,9 +2,9 @@ preset: okf-site
 
 site:
   title: Sorane
-  description: 文書の編集、暗号化送付、情報公開を支えるSoraneのプロダクト。
+  description: Sorane is an open-source project building tools for working with documents, publishing on the web, and making public information easier to find.
   base_url: https://sorane.dev
-  lang: ja
+  lang: en
   og_image: /static/icon-512.png
   copyright_since: 2026
   copyright_holder: sorane-dev
@@ -12,7 +12,7 @@ site:
     page: contact.html
     form:
       enabled: true
-      privacy_notice: 入力内容は問い合わせへの対応に使用し、受付から30日後に受信箱から削除します。公開FAQの改善には、個人や個別の事案を特定できない形に書き直した内容を使います。
+      privacy_notice: We use your submission to respond and delete it from the inbox after 30 days. We may use generalized questions to improve the public FAQ after removing details that identify people or individual cases.
   hosting:
     provider: cloudflare
     cloudflare:
@@ -32,7 +32,7 @@ build:
     auto_directories: false
     units:
       - id: product-faq
-        title: 製品FAQ
+        title: Sorane project FAQ
         match:
           types: [faq]
   diagrams:
@@ -46,16 +46,15 @@ build:
 docs:
   index_layout: landing
   nav:
-    - section: サポート
-    - faq.html
-    - contact.html
-    - section: プロダクト
+    - section: Projects
     - about.html
-    - send.html
-    - sites.html
-    - section: soraneDocs
     - apps.html
     - samples.html
+    - send.html
+    - sites.html
+    - section: Project resources
+    - faq.html
+    - contact.html
     - license.html
     - privacy.html
 

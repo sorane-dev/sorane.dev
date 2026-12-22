@@ -1,28 +1,52 @@
 ---
 type: index
 title: Sorane
-description: 文書の編集、暗号化送付、情報公開を支えるSoraneのプロダクト。
+description: Sorane is an open-source project building tools for working with documents, publishing on the web, and making public information easier to find.
 profile: sorane-okf/0.1
 ---
 
-## プロダクト
+## Projects
 
-- **soraneDocs**\
-  手元の文書を開く・編集する。Word、Excel、PowerPointに加え、一太郎やDocuWorksにも対応。\
-  [Web版を開く ↗](https://docs.sorane.dev/) · [macOS・Linux版をダウンロード](apps.html#デスクトップ版のダウンロード) · [機能とサンプル](about.html)
-- **soraneSend**\
-  文書やメッセージを暗号化して届ける。フォームで申請や回答を受け付ける。\
-  [soraneSendを開く ↗](https://send.sorane.dev/) · [機能を見る](send.html)
-- **soraneSites**\
-  文書やデータを、検索できるサイトとして公開する。FAQの回答と配布データを一緒に更新できる。\
-  [機能を見る](sites.html) · [行政FAQの公開例 ↗](https://faq.sorane.dev/)
+### Applications
 
-## 既存の申請書を、オンライン受付へ
+- **[soraneDocs](https://github.com/sorane-dev/docs)**\
+  An experimental document editor for the web and desktop. Powered by [ibisOffice](https://github.com/ibisjp/ibis-office).\
+  [Open the web app](https://docs.sorane.dev/) · [Downloads](apps.html) · [Sample documents](samples.html)
+- **[soraneSend](https://github.com/sorane-dev/send)**\
+  A prototype for decentralized, encrypted document delivery.\
+  [Project site](https://send.sorane.dev/)
+- **[Mikaki](https://github.com/sorane-dev/mikaki)**\
+  An experimental identity service for passkey sign-in and OpenID Connect.
 
-1. **soraneDocsで様式を確認する。** Excelの申請書を開き、入力項目を申請テンプレートの下書きにする。
-2. **soraneSendで受付を作る。** テンプレートを取り込み、申請者が内容を確認してから送信できるフォームを用意する。
-3. **soraneSitesで案内する。** 対象者、提出先、よくある質問を公開し、実際の問い合わせをもとに案内を更新する。
+### Publishing tools
 
-## 製品についての質問
+- **[soraneSites](https://github.com/sorane-dev/sites)**\
+  A static site generator that publishes Markdown as searchable sites and reusable data.\
+  [About soraneSites](sites.html)
+- **[soraneMark](https://github.com/sorane-dev/mark)**\
+  A Rust and WebAssembly Markdown renderer with Japanese ruby, diagrams, and structured data previews.
+- **[sorane-font](https://github.com/sorane-dev/font)**\
+  A Rust tool for generating WOFF2 subsets from page text, including ruby and Unicode variation sequences.
+- **[sorane-okfc](https://github.com/sorane-dev/okfc)**\
+  A Rust library and CLI for reading and searching Open Knowledge Format containers.
 
-[製品FAQ](faq.html)で、使い方や対応機能を確認できます。解決しないときは[お問い合わせ](contact.html)からお知らせください。
+### Public information
+
+- **[moji](https://github.com/sorane-dev/moji)**\
+  A Japanese character search and glyph comparison project with tools for reviewing variants.\
+  [Browse characters](https://moji.sorane.dev/)
+- **[Government FAQ](https://github.com/sorane-dev/faq)**\
+  A searchable collection of public FAQs from Japanese government agencies, with links to the original answers.\
+  [Browse the FAQ](https://faq.sorane.dev/)
+- **[Digital Priority Plan 2026](https://github.com/sorane-dev/pp2026)**\
+  A reading site and structured data for Japan's 2026 digital policy plan.\
+  [Read the plan](https://pp2026.sorane.dev/)
+- **[PQC Migration Notes](https://github.com/sorane-dev/pqc)**\
+  Japanese-language notes and source links for engineers planning a move to post-quantum cryptography.\
+  [Read the notes](https://pqc.sorane.dev/)
+
+## Contribute
+
+Report a bug, suggest a correction, or propose a change in the relevant repository. The [full GitHub repository list](https://github.com/orgs/sorane-dev/repositories) includes supporting libraries, forks, and the [source for this site](https://github.com/sorane-dev/sorane.dev).
+
+[Project FAQ](faq.html) · [Private contact](contact.html) · [Licenses and attribution](license.html)

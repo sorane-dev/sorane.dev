@@ -1,14 +1,60 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const distDir = join(process.cwd(), "dist");
 const cssPath = join(distDir, "assets", "main.css");
 const cssHash = createHash("sha256").update(readFileSync(cssPath)).digest("hex").slice(0, 8);
-const supportLinks = `<nav class="site-nav portfolio-nav" aria-label="製品サポート">
-  <a href="/#プロダクト">プロダクト</a><a href="/faq.html">製品FAQ</a><a href="/contact.html">お問い合わせ</a>
+const projectLinks = `<nav class="site-nav portfolio-nav" aria-label="Main navigation">
+  <a href="/#projects">Projects</a><a href="/#contribute">Contribute</a><a href="https://github.com/sorane-dev">GitHub</a>
 </nav>`;
-const faqPages = new Set(["faq-docs.html", "faq-send.html", "faq-sites.html"]);
+const faqPages = new Map([
+  ["faq-docs.html", "soraneDocs"],
+  ["faq-send.html", "soraneSend"],
+  ["faq-sites.html", "soraneSites"],
+]);
+
+function addFragmentAliases(html, heading, aliases) {
+  return html.replace(heading, aliases.map((id) => `<span class="fragment-alias" id="${id}"></span>`).join("") + heading);
+}
+
+// Sites currently generates the private contact form in Japanese.
+function localizeContact(html) {
+  return html.replace(/<section class="sorane-contact">[\s\S]*?<\/section>/, (section) => {
+    const formLabels = [
+      ["<h2>問い合わせ</h2>", "<h2>Send a private message</h2>"],
+      ["お名前（任意）", "Name (optional)"],
+      ["返信先メールアドレス", "Reply email address"],
+      ["<label>件名", "<label>Subject"],
+      ["<label>お問い合わせ内容", "<label>Message"],
+      ["上記の個人情報の取り扱いに同意します", "I agree to the use of my information as described above."],
+      ["この欄は空欄にしてください", "Leave this field empty"],
+      ["問い合わせを送信", "Send message"],
+    ];
+    const scriptLabels = [
+      ["プレビューでは問い合わせを送信できません。", "The contact form is disabled in previews."],
+      ["送信しています…", "Sending…"],
+      ["送信回数の上限に達しました。時間をおいて再度お試しください。", "Too many submissions. Please wait and try again."],
+      ["送信内容が変わっています。新しい問い合わせとしてもう一度送信してください。", "The message changed. Please submit it again as a new message."],
+      ["入力内容と同意を確認してください。", "Check the required fields and consent box."],
+      ["受付できませんでした。入力内容は残っています。もう一度お試しください。", "Your message could not be accepted. Your text is still in the form. Please try again."],
+      ["問い合わせを受け付けました。受付番号：", "Message received. Receipt: "],
+      ["通信を確認できませんでした。入力内容は残っています。もう一度送信すると同じ受付番号で確認できます。", "Could not confirm delivery. Your text is still in the form. Retry to verify using the same receipt number."],
+    ];
+    const localized = formLabels.reduce((output, [original, translated]) => output.replace(original, translated), section);
+    return localized.replace(/contact-[a-f0-9]{16}\.js/, (filename) => {
+      const previous = join(distDir, "assets", filename);
+      const source = readFileSync(previous, "utf8");
+      const script = scriptLabels.reduce((output, [original, translated]) => output.replace(original, translated), source);
+      if (script === source) return filename;
+      const hash = createHash("sha256").update(script).digest("hex").slice(0, 16);
+      const localizedFilename = `contact-${hash}.js`;
+      writeFileSync(join(distDir, "assets", localizedFilename), script);
+      unlinkSync(previous);
+      return localizedFilename;
+    });
+  });
+}
 
 function walk(dir) {
   for (const entry of readdirSync(dir)) {
@@ -20,17 +66,41 @@ function walk(dir) {
       const html = readFileSync(full, "utf8");
       let updated = html
         .replaceAll('assets/main.css"', `assets/main.css?v=${cssHash}"`)
-        .replace('<div class="site-header-end">', `<div class="site-header-end">${supportLinks}`);
+        .replace('<div class="site-header-end">', `<div class="site-header-end">${projectLinks}`)
+        .replace(/<form class="search-form">[\s\S]*?<\/form>/g, (form) => form
+          .replaceAll("検索キーワード", "Search query")
+          .replaceAll("キーワードで検索", "Search by keyword")
+          .replaceAll("種別で絞り込み", "Filter by type")
+          .replaceAll("生成元で絞り込み", "Filter by source")
+          .replaceAll("検索", "Search"));
+      if (entry === "index.html" && dir === distDir) {
+        updated = addFragmentAliases(updated, '<h2 id="projects">', ["プロダクト"]);
+        updated = addFragmentAliases(updated, '<h2 id="contribute">', ["製品についての質問"]);
+      }
       if (entry === "apps.html") {
-        for (const id of ["デスクトップ版のダウンロード", "macos", "linux"]) {
+        for (const id of ["desktop-downloads", "macos", "linux"]) {
           if (!updated.includes(`id="${id}"`)) throw new Error(`Missing download heading in apps.html: ${id}`);
         }
+        updated = addFragmentAliases(updated, '<h2 id="desktop-downloads">', ["デスクトップ版のダウンロード"]);
         updated = updated.replace("</head>", '<script type="module" src="/static/docs-releases.mjs"></script>\n</head>');
+      }
+      if (entry === "contact.html") updated = localizeContact(updated);
+      if (entry === "search.html") {
+        updated = updated.replace(
+          /<p class="search-okfc">[^]*?<\/p>/,
+          '<p><a href="faq-data.html">Download the project FAQ data</a></p>',
+        );
+      }
+      if (entry === "privacy.html") {
+        updated = addFragmentAliases(updated, '<h2 id="1-overview">', ["privacy-policy-english"]);
+        updated = updated
+          .replaceAll('<a href="#プライバシーポリシー日本語">', '<a lang="ja" href="#プライバシーポリシー日本語">')
+          .replace(/(<h2 id="プライバシーポリシー日本語">[\s\S]*?)(<\/div>)/, '<section lang="ja">$1</section>$2');
       }
       if (faqPages.has(entry)) {
         updated = updated.replace(
           "</main>",
-          '<nav class="faq-next" aria-label="質問の案内"><a href="/faq.html">製品FAQ一覧</a> · <a href="/contact.html">解決しない場合はお問い合わせ</a></nav></main>',
+          '<nav class="faq-next" aria-label="FAQ navigation"><a href="/faq.html">All project FAQs</a> · <a href="/contact.html">Private contact</a></nav></main>',
         );
       }
       if (updated !== html) {
@@ -42,7 +112,7 @@ function walk(dir) {
 
 walk(distDir);
 
-const entries = [...faqPages].flatMap((page) => {
+const entries = [...faqPages].flatMap(([page, project]) => {
   const html = readFileSync(join(distDir, page), "utf8");
   const structured = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
     .map((script) => JSON.parse(script[1]))
@@ -53,7 +123,7 @@ const entries = [...faqPages].flatMap((page) => {
     throw new Error(`Each question in ${page} must have a unique, stable ASCII anchor.`);
   }
   return structured.mainEntity.map((item, index) => ({
-    product: structured.name.replace(/の質問$/, ""),
+    product: project,
     question: item.name,
     answer: item.acceptedAnswer.text,
     url: new URL(`#${anchors[index]}`, structured.url).href,

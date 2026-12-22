@@ -1,15 +1,15 @@
 ---
 type: article
-title: 製品FAQ
-description: soraneDocs、soraneSend、soraneSitesの使い方とサポート。
+title: Project FAQ
+description: Common questions about soraneDocs, soraneSend, and soraneSites.
 profile: sorane-okf/0.1
 excludeFromList: true
 ---
 
-- [soraneDocsの質問](faq-docs.html) — 文書を開く、対応形式
-- [soraneSendの質問](faq-send.html) — 暗号化送付、フォーム受付
-- [soraneSitesの質問](faq-sites.html) — FAQ公開、配布データ
+- [soraneDocs FAQ](faq-docs.html) — Browser access and sample files
+- [soraneSend FAQ](faq-send.html) — Document delivery and form templates
+- [soraneSites FAQ](faq-sites.html) — Public FAQ sites and reusable data
 
-[キーワードで検索する](search.html) · [FAQデータを取得する](faq-data.html)
+[Search the site](search.html) · [Download the FAQ data](faq-data.html)
 
-答えが見つからないときは、[お問い合わせ](contact.html)から製品名とお困りの内容をお知らせください。よくある質問は、一般化して製品FAQの改善に活用します。
+Suggest an update in the relevant [project repository](/#projects).

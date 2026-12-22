@@ -1,14 +1,13 @@
 ---
 type: article
 title: soraneSend
-description: 文書とメッセージの暗号化送付、フォームを使った受付。
+description: An open-source prototype for decentralized document delivery.
 profile: sorane-okf/0.1
 excludeFromList: true
 ---
 
-文書とメッセージを暗号化して届けるためのサービスです。フォームを使って申請や回答を受け付けることもできます。
+soraneSend explores decentralized, encrypted delivery for documents and messages. The public demo is for testing with synthetic data and test keys.
 
-- [soraneSendを開く](https://send.sorane.dev/)
-- [soraneSendのFAQ](faq-send.html)
-- [ソースコードと仕様](https://github.com/sorane-dev/send)
-- [soraneSendのライセンス](https://github.com/sorane-dev/send#origin-and-license)
+- [Project site and guides](https://send.sorane.dev/)
+- [Source code and design notes](https://github.com/sorane-dev/send)
+- [FAQ](faq-send.html)
