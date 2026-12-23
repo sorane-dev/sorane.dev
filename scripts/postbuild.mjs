@@ -174,10 +174,33 @@ const csvCell = (value) => {
 const csv = entries.map((entry) => Object.values(entry).map(csvCell).join(","));
 writeFileSync(join(out, "product-faq.csv"), ["製品,質問,回答,回答URL,更新日", ...csv].join("\r\n") + "\r\n");
 
+const viewerRelease = "gov-xml-v0.5.0";
+const viewerSource = `https://github.com/sorane-dev/mark/releases/download/${viewerRelease}/viewer.html`;
+const viewerSha256 = "e5c9f97984a0d06854e1ac76d3499f9ea7a83efd34c4a83c1297cd507f5b0b98";
+const viewerResponse = await fetch(viewerSource, { signal: AbortSignal.timeout(30_000) });
+if (!viewerResponse.ok) {
+  throw new Error(`Could not download viewer.html from ${viewerRelease} (HTTP ${viewerResponse.status})`);
+}
+const viewer = Buffer.from(await viewerResponse.arrayBuffer());
+if (createHash("sha256").update(viewer).digest("hex") !== viewerSha256) {
+  throw new Error(`SHA-256 mismatch for viewer.html from ${viewerRelease}`);
+}
+const viewerPolicy = viewer.toString("utf8")
+  .match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
+if (!viewerPolicy) throw new Error("Missing viewer.html Content Security Policy");
+writeFileSync(join(distDir, "viewer.html"), viewer);
+
 const headersPath = join(distDir, "_headers");
 const headers = readFileSync(headersPath, "utf8").replace(
   "Cache-Control: public, max-age=31536000, immutable",
   "Cache-Control: public, max-age=3600, must-revalidate",
 );
-writeFileSync(headersPath, headers, "utf8");
+// Pages also serves viewer.html at its extensionless URL.
+const viewerHeaders = ["/viewer.html", "/viewer"].map((path) => `${path}
+  ! Content-Security-Policy
+  Content-Security-Policy: ${viewerPolicy}; frame-ancestors 'none'
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  Cache-Control: no-transform`).join("\n\n");
+writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n`, "utf8");
 console.log(`[postbuild] fingerprinted main.css?v=${cssHash} and updated _headers`);

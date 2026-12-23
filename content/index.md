@@ -32,6 +32,8 @@ profile: sorane-okf/0.1
 
 ### Public information
 
+- **[<span lang="ja">公文書ビューア</span>](/viewer.html)**\
+  Preview XML, XTX, e-Gov ZIP, and PDF files and inspect their signatures in your browser. Documents are processed on your device.
 - **[moji](https://github.com/sorane-dev/moji)**\
   A Japanese character search and glyph comparison project with tools for reviewing variants.\
   [Browse characters](https://moji.sorane.dev/)
