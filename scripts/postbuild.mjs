@@ -174,9 +174,9 @@ const csvCell = (value) => {
 const csv = entries.map((entry) => Object.values(entry).map(csvCell).join(","));
 writeFileSync(join(out, "product-faq.csv"), ["製品,質問,回答,回答URL,更新日", ...csv].join("\r\n") + "\r\n");
 
-const viewerRelease = "gov-xml-v0.8.1";
+const viewerRelease = "gov-xml-v0.8.2";
 const viewerSource = `https://github.com/sorane-dev/mark/releases/download/${viewerRelease}/viewer.html`;
-const viewerSha256 = "6179e3b7d3587da59b0ce766703dc80079533175edd80d1c42f9bc37fa0284de";
+const viewerSha256 = "396952e8efff5cb1f7fac6eb33313952a07ceb516e274a488ab8eb29c92cdd50";
 const viewerResponse = await fetch(viewerSource, { signal: AbortSignal.timeout(30_000) });
 if (!viewerResponse.ok) {
   throw new Error(`Could not download viewer.html from ${viewerRelease} (HTTP ${viewerResponse.status})`);
@@ -201,6 +201,6 @@ const viewerHeaders = ["/viewer.html", "/viewer"].map((path) => `${path}
   Content-Security-Policy: ${viewerPolicy}; frame-ancestors 'none'
   ! Referrer-Policy
   Referrer-Policy: no-referrer
-  Cache-Control: no-transform`).join("\n\n");
+  Cache-Control: no-cache, no-transform`).join("\n\n");
 writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n`, "utf8");
 console.log(`[postbuild] fingerprinted main.css?v=${cssHash} and updated _headers`);
