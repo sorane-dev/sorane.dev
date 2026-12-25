@@ -174,9 +174,9 @@ const csvCell = (value) => {
 const csv = entries.map((entry) => Object.values(entry).map(csvCell).join(","));
 writeFileSync(join(out, "product-faq.csv"), ["製品,質問,回答,回答URL,更新日", ...csv].join("\r\n") + "\r\n");
 
-const viewerRelease = "v0.13.1";
+const viewerRelease = "v0.14.0";
 const viewerSource = `https://github.com/sorane-dev/mark/releases/download/${viewerRelease}/viewer.html`;
-const viewerSha256 = "4d3f84835d092c0fa7d53086c6e62599e227281cad475a372bbe51175e5e41a5";
+const viewerSha256 = "eab6fc5cc418249b795f4a8c3ba40afaa862ad983bce9e61d2370d459416e1e2";
 const viewerResponse = await fetch(viewerSource, { signal: AbortSignal.timeout(30_000) });
 if (!viewerResponse.ok) {
   throw new Error(`Could not download viewer.html from ${viewerRelease} (HTTP ${viewerResponse.status})`);
