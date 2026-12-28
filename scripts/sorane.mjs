@@ -12,11 +12,11 @@ if (!checkout && (command === "deploy" || command === "watch")) {
 }
 let args;
 if (command === "deploy") {
-  args = [resolve(checkout, "scripts/deploy-pages.ts"), "--site-dir", site, ...options];
+  args = ["--conditions=sorane-source", resolve(checkout, "scripts/deploy-pages.ts"), "--site-dir", site, ...options];
+} else if (checkout) {
+  args = ["--conditions=sorane-source", resolve(checkout, "packages/cli/src/main.ts"), command, "--cwd", site, ...options];
 } else {
-  const cli = checkout
-    ? resolve(checkout, "packages/cli/src/main.ts")
-    : createRequire(import.meta.url).resolve("@sorane/cli/bin/sorane.mjs");
+  const cli = createRequire(import.meta.url).resolve("@sorane/cli/bin/sorane.mjs");
   args = [cli, command, "--cwd", site, ...options];
 }
 const result = spawnSync(process.execPath, args, { cwd: checkout ?? site, stdio: "inherit" });

@@ -4,7 +4,7 @@ Source for [sorane.dev](https://sorane.dev), the website for the Sorane open-sou
 
 ## Build and publish
 
-Use Node.js 23.6 or later. Install the locked CLI version to validate and build locally.
+Use Node.js 22.18 or later. Install the locked CLI version to validate and build locally.
 
 ```sh
 npm ci
@@ -16,7 +16,7 @@ Set `SORANE_SITES_DIR` to a soraneSites checkout with its dependencies installed
 
 ## Update the public document viewer
 
-The build downloads `viewer.html` from a pinned [Mark release](https://github.com/sorane-dev/mark/releases) and verifies its SHA-256 before publishing it. Update the release tag and the `viewer.html` hash from `SHA256SUMS.txt` in `scripts/postbuild.mjs` together.
+The build downloads `viewer.html` from a pinned [sorane-dev/xml release](https://github.com/sorane-dev/xml/releases) and verifies its SHA-256 before publishing it. Update the release tag and the `viewer.html` hash from `SHA256SUMS.txt` in `scripts/postbuild.mjs` together.
 
 ## Update the project FAQ
 
