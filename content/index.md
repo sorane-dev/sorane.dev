@@ -20,15 +20,28 @@ profile: sorane-okf/0.1
 
 ### Publishing tools
 
+- **[Sorane Stack Manual & API Reference](manual.html)**\
+  Multi-format documentation for the pure-Rust Sorane Stack (HTML, PDF/A-3b + PDF/UA-1, EPUB 3.3, and `spec-ir.json`), built with `sorane-mark` and `sorane-typeset`.
 - **[soraneSites](https://github.com/sorane-dev/sites)**\
   A static site generator that publishes Markdown as searchable sites and reusable data.\
   [About soraneSites](sites.html)
 - **[soraneMark](https://github.com/sorane-dev/mark)**\
   A Rust and WebAssembly Markdown renderer with Japanese ruby, diagrams, and structured data previews.
+- **[soraneTypeset](https://github.com/sorane-dev/typeset)**\
+  A deterministic pure-Rust CSS Paged Media typesetting, PDF/A-3, PDF/UA-1, and EPUB 3.3 engine.
 - **[sorane-font](https://github.com/sorane-dev/font)**\
   A Rust tool for generating WOFF2 subsets from page text, including ruby and Unicode variation sequences.
 - **[sorane-okfc](https://github.com/sorane-dev/okfc)**\
   A Rust library and CLI for reading and searching Open Knowledge Format containers.
+
+### Core libraries
+
+- **[sorane-trust](https://github.com/sorane-dev/trust)**\
+  Clean-room, Sans-IO X.509, PKI path validation, CAdES B-LT/LTA, RFC 3161, eIDAS TLv6/LoTE, JAdES, C2PA/`COSE_Sign1`, and PQC.
+- **[sorane-pdf](https://github.com/sorane-dev/pdf)**\
+  Pure-Rust PDF inspection, Strict-CSP SVG rendering, security audit & CDR, PDF/A-3 embedding, PAdES, and `@sorane/pdf` Wasm.
+- **[sorane-xml](https://github.com/sorane-dev/xml)** & **[sorane-gov](https://github.com/sorane-dev/xml/tree/main/crates/sorane-gov)**\
+  XML security auditing, CDR, XSLT 1.0, XMLDSig/XAdES/ASiC, Japanese public-document formats, e-Gov filing, e-Tax/eLTAX, and Law API v2.
 
 ### Public information
 
