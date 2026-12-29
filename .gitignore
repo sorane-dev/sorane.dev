@@ -2,3 +2,4 @@ dist/
 node_modules/
 .sorane/
 .DS_Store
+.work/

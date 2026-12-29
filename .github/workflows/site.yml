@@ -1,0 +1,115 @@
+name: Site build and validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sorane-dev-site-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  build:
+    name: Build manual and site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out sorane.dev
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out sorane manual sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/sorane
+          ref: main
+          path: .work/sorane
+          persist-credentials: false
+
+      - name: Check out sorane-mark
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/mark
+          ref: main
+          path: .work/mark
+          persist-credentials: false
+
+      - name: Check out sorane-typeset
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/typeset
+          ref: main
+          path: .work/typeset
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install Rust toolchain
+        run: |
+          rustup toolchain install 1.96.0 --profile minimal
+          rustup override set 1.96.0
+
+      - name: Cache Rust toolchains
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: "sorane-dev-manual-tools"
+          workspaces: |
+            .work/mark -> target
+            .work/typeset -> target
+
+      - name: Install Noto CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Build sorane-render and sorane-typeset
+        run: |
+          cargo build --locked --manifest-path .work/mark/Cargo.toml --bin sorane-render
+          cargo build --locked --manifest-path .work/typeset/Cargo.toml -p sorane-typeset --features cli --bin sorane-typeset
+
+      - name: Build Sorane Stack Manual (HTML + PDF/A-3b+UA-1 + EPUB 3.3)
+        run: |
+          SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
+          SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
+          bash .work/sorane/scripts/build-manual.sh "$RUNNER_TEMP/manual"
+
+      - name: Install dependencies, validate OKF, and build site
+        run: |
+          npm ci
+          npm run validate
+          SORANE_MANUAL_DIR="$RUNNER_TEMP/manual" npm run build
+
+      - name: Verify build outputs
+        run: |
+          for f in \
+            dist/index.html \
+            dist/viewer.html \
+            dist/manual.html \
+            dist/manual/toc.html \
+            dist/manual/spec-ir.json \
+            dist/manual/sorane-manual.pdf \
+            dist/manual/sorane-manual.epub \
+            dist/data/product-faq.json; do
+            test -s "$f" || { echo "missing or empty: $f" >&2; exit 1; }
+          done
+
+      - name: Upload built site artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sorane-dev-site
+          path: dist
+          if-no-files-found: error
