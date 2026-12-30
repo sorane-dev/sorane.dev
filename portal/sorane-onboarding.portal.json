@@ -1,0 +1,122 @@
+{
+  "portal_id": "sorane-onboarding",
+  "version": "1.0.0",
+  "title": "Sorane Project 参加・なんでも案内窓口",
+  "organizer_name": "Sorane Project 運営事務局",
+  "welcome_message": "Sorane Project の設計・ライセンス・セキュリティ・OKFC パイプライン・参加手続きまでお気軽にご質問ください。",
+  "quick_prompts": [
+    "Sorane Project について教えて",
+    "マイナンバーカードの個人番号は必要ですか？",
+    "GitHub アカウントの所有確認はどう行いますか？",
+    "コミッタ権限・署名鍵を登録したい"
+  ],
+  "fallback_guidance": {
+    "out_of_scope_message": "この窓口では Sorane Project の設計・規約・参加手続きをご案内しています。最新の仕様書や個別 Issue は公式サイトまたは GitHub をご確認ください。",
+    "contact_label": "Sorane Project FAQ",
+    "external_faq_url": "https://sorane.dev/faq.html"
+  },
+  "triage_questions": [
+    {
+      "id": "participation_goal",
+      "prompt": "どのような目的でご利用ですか？",
+      "type": "select",
+      "options": [
+        "はじめて参加登録・コントリビュートしたい",
+        "コミッタ権限・署名鍵を登録したい",
+        "まず Sorane について知りたい"
+      ]
+    },
+    {
+      "id": "has_contributor_vc",
+      "prompt": "すでに Sorane Contributor 証明書（VC）をお持ちですか？",
+      "type": "boolean"
+    }
+  ],
+  "procedures": [
+    {
+      "procedure_id": "sorane-contributor-onboarding-v1",
+      "title": "Sorane Project 参加登録・本人確認（GitHub 連携）",
+      "summary": "マイナンバーカードの最小属性（個人番号非収集）と GitHub アカウントで参加登録します。",
+      "estimated_minutes": 3,
+      "triggers": [
+        "参加",
+        "オンボーディング",
+        "登録",
+        "コントリビュート",
+        "contributor",
+        "github",
+        "マイナンバー",
+        "本人確認",
+        "加入",
+        "はじめたい"
+      ],
+      "eligibility": {
+        "any": [
+          {
+            "question": "participation_goal",
+            "equals": "はじめて参加登録・コントリビュートしたい"
+          },
+          {
+            "question": "has_contributor_vc",
+            "equals": false
+          }
+        ]
+      },
+      "match_reason": "はじめての参加登録または Contributor 証明書（VC）未取得のため対象です。",
+      "ineligible_reason": "すでに Contributor 証明書をお持ちの場合は鍵登録手続きへ進めます。",
+      "related_faq_ids": [
+        "faq-sorane-onboarding-flow",
+        "faq-sorane-onboarding-mynumber",
+        "faq-sorane-onboarding-github"
+      ],
+      "shared_prefill_keys": [
+        "github_handle"
+      ],
+      "wallet_hints": [
+        "マイナンバーカード（氏名・生年月日のみ・個人番号不要）"
+      ]
+    },
+    {
+      "procedure_id": "sorane-committer-key-v1",
+      "title": "Sorane コミッタ権限・リリース署名鍵の登録申請",
+      "summary": "Contributor 証明書（VC）を添付して、SSH / ML-DSA-87 / did:jwk 公開鍵の登録を申請します。",
+      "estimated_minutes": 3,
+      "triggers": [
+        "コミッタ",
+        "committer",
+        "署名鍵",
+        "公開鍵",
+        "リリース鍵",
+        "ssh",
+        "ml-dsa",
+        "メンテナ",
+        "権限",
+        "鍵登録"
+      ],
+      "eligibility": {
+        "any": [
+          {
+            "question": "participation_goal",
+            "equals": "コミッタ権限・署名鍵を登録したい"
+          },
+          {
+            "question": "has_contributor_vc",
+            "equals": true
+          }
+        ]
+      },
+      "match_reason": "コミッタ権限・署名鍵の登録申請または Contributor 証明書保有者の手続きです。",
+      "ineligible_reason": "先に「参加登録・本人確認」で Contributor 証明書（VC）を取得してください。",
+      "related_faq_ids": [
+        "faq-sorane-committer-vc",
+        "faq-sorane-committer-keys"
+      ],
+      "shared_prefill_keys": [
+        "github_handle"
+      ],
+      "wallet_hints": [
+        "Sorane Contributor 証明書（VC ウォレット添付）"
+      ]
+    }
+  ]
+}

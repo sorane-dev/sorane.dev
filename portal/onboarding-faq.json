@@ -1,0 +1,420 @@
+{
+  "version": "b68ee98d6a14",
+  "entries": [
+    {
+      "id": "faq-sorane-committer-vc",
+      "page": "Contributor VC とコミッタ署名鍵登録",
+      "question": "Contributor 証明書（VC）にはどんな情報が含まれますか？",
+      "answer": "発行される sorane-contributor-v1 VC には GitHub ハンドルと承認ロール等の最小クレームのみが含まれます。本人確認で提出した実名・生年月日は membership_officer 専用鍵で隔離され、VC には転記されません。",
+      "url": "https://sorane.dev/committer-and-vc.html#vc",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "Contributor",
+        "VC",
+        "コミッタ",
+        "committer",
+        "SSH",
+        "署名鍵",
+        "公開鍵",
+        "ML-DSA-87"
+      ],
+      "category": "committer",
+      "related_procedure_ids": [
+        "sorane-committer-key-v1"
+      ],
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-committer-keys",
+      "page": "Contributor VC とコミッタ署名鍵登録",
+      "question": "コミッタ権限やリリース署名鍵を登録するには？",
+      "answer": "取得済みの Contributor 証明書（VC）をウォレットから添付し、sorane-committer-key-v1 手続きで SSH / ML-DSA-87 / did:jwk の公開鍵登録を申請します。秘密鍵を送信する必要はありません。",
+      "url": "https://sorane.dev/committer-and-vc.html#keys",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "Contributor",
+        "VC",
+        "コミッタ",
+        "committer",
+        "SSH",
+        "署名鍵",
+        "公開鍵",
+        "ML-DSA-87"
+      ],
+      "category": "committer",
+      "related_procedure_ids": [
+        "sorane-committer-key-v1"
+      ],
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-governance-license",
+      "page": "ライセンス方針とガバナンス",
+      "question": "ライセンス方針と docs 分離ルールは？",
+      "answer": "sorane-dev/sorane をはじめ中核リポジトリは MIT OR Apache-2.0 のデュアルライセンスです。上流 ibis-office 由来の docs とは ADR-0001 でライセンス境界と依存境界を明確に分離しており、コア機能は docs 非依存で動作します。",
+      "url": "https://sorane.dev/license-and-governance.html#license",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "ライセンス",
+        "MIT",
+        "Apache",
+        "ADR",
+        "Phase 1B",
+        "ガバナンス"
+      ],
+      "category": "governance",
+      "sources": [
+        {
+          "resource": "README.md",
+          "title": "sorane README"
+        },
+        {
+          "resource": "docs/adr/0001-ecosystem-boundaries-and-docs-separation.md",
+          "title": "ADR-0001 エコシステム境界と docs 分離方針"
+        },
+        {
+          "resource": "docs/adr/0002-phase1b-gov-and-trust-migration.md",
+          "title": "ADR-0002 Phase 1B 移管設計"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-governance-adr",
+      "page": "ライセンス方針とガバナンス",
+      "question": "ADR と Phase 1B 移行方針を教えてください",
+      "answer": "横断的な設計決定は docs/adr/ の ADR（Architecture Decision Record）を正本として管理します。Phase 1B（ADR-0002）では公的文書・トラスト処理を crates/sorane-gov および sorane-trust 側へ集約し、docs 側を薄いアダプタへ移行します。",
+      "url": "https://sorane.dev/license-and-governance.html#adr",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "ライセンス",
+        "MIT",
+        "Apache",
+        "ADR",
+        "Phase 1B",
+        "ガバナンス"
+      ],
+      "category": "governance",
+      "sources": [
+        {
+          "resource": "README.md",
+          "title": "sorane README"
+        },
+        {
+          "resource": "docs/adr/0001-ecosystem-boundaries-and-docs-separation.md",
+          "title": "ADR-0001 エコシステム境界と docs 分離方針"
+        },
+        {
+          "resource": "docs/adr/0002-phase1b-gov-and-trust-migration.md",
+          "title": "ADR-0002 Phase 1B 移管設計"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-okfc-pipeline",
+      "page": "OKFC パイプラインと AI FAQ 調製",
+      "question": "OKFC コンテナと定期再ビルドの責任分界は？",
+      "answer": "sorane-dev/sites が OKF 正本（faq / procedure / portal）から未署名 OKFC Schema 1（sorane.content_sha256 付与）と data/faq.json を生成し、sorane-dev/send が独立ステップで主催者 did:jwk による COSE_Sign1 署名を付与します。sorane-dev/okfc は Schema 1 の読取と FTS5 検索を担います。",
+      "url": "https://sorane.dev/okfc-and-ai-curation.html#pipeline",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "OKFC",
+        "SQLite",
+        "FTS5",
+        "再ビルド",
+        "Cron",
+        "AI",
+        "faq_lint",
+        "faq_eval",
+        "faq_propose",
+        "faq_diff_sources"
+      ],
+      "category": "pipeline",
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-okfc-curation",
+      "page": "OKFC パイプラインと AI FAQ 調製",
+      "question": "AI による FAQ 調製はどのように安全に行いますか？",
+      "answer": "sorane faq CLI / sorane-mcp が faq_diff_sources（陳腐化・未カバー検知）・faq_lint（出典・リンク・PII・AI 開示・長さ検証）・faq_eval（検索命中率と範囲外フォールバック評価）・faq_propose（verified: null のまま隔離提案を作成）の 4 ツールを提供します。人間が verified を付与しない限り本番へは公開されません。",
+      "url": "https://sorane.dev/okfc-and-ai-curation.html#curation",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "OKFC",
+        "SQLite",
+        "FTS5",
+        "再ビルド",
+        "Cron",
+        "AI",
+        "faq_lint",
+        "faq_eval",
+        "faq_propose",
+        "faq_diff_sources"
+      ],
+      "category": "pipeline",
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-onboarding-flow",
+      "page": "Sorane Project 参加登録と本人確認",
+      "question": "Sorane Project への参加登録の流れは？",
+      "answer": "soraneSend の案内窓口（/app/guide/）から、本人確認（最小属性のみ）と GitHub アカウント連携の確認を行い、E2EE 暗号化封筒で参加申請（sorane-contributor-onboarding-v1）を提出します。承認後、Contributor 証明書（VC）が発行されます。",
+      "url": "https://sorane.dev/onboarding-flow.html#flow",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "参加",
+        "オンボーディング",
+        "マイナンバー",
+        "個人番号",
+        "GitHub",
+        "OAuth",
+        "PKCE",
+        "本人確認"
+      ],
+      "category": "onboarding",
+      "related_procedure_ids": [
+        "sorane-contributor-onboarding-v1"
+      ],
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-onboarding-mynumber",
+      "page": "Sorane Project 参加登録と本人確認",
+      "question": "マイナンバーカードの個人番号（12桁）は収集しますか？",
+      "answer": "いいえ。OSS 参加には番号法上の利用目的がないため、12桁の個人番号は一切要求・収集しません。氏名・生年月日の最小属性のみを本人確認担当（membership_officer）鍵で暗号化して受け付け、公開情報や VC には実名を含めません。",
+      "url": "https://sorane.dev/onboarding-flow.html#mynumber",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "参加",
+        "オンボーディング",
+        "マイナンバー",
+        "個人番号",
+        "GitHub",
+        "OAuth",
+        "PKCE",
+        "本人確認"
+      ],
+      "category": "onboarding",
+      "related_procedure_ids": [
+        "sorane-contributor-onboarding-v1"
+      ],
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-onboarding-github",
+      "page": "Sorane Project 参加登録と本人確認",
+      "question": "GitHub アカウントの所有確認はどう行いますか？",
+      "answer": "チャット内の GitHub OAuth PKCE フローで所有確認を実施します。リレーはコード交換後にアクセストークンを即座に破棄し、短命な所有証明（sorane.github.ownership.v1 / idp_verified）のみを返すため、アクセストークンはブラウザや主催者に保存・送信されません。",
+      "url": "https://sorane.dev/onboarding-flow.html#github",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "参加",
+        "オンボーディング",
+        "マイナンバー",
+        "個人番号",
+        "GitHub",
+        "OAuth",
+        "PKCE",
+        "本人確認"
+      ],
+      "category": "onboarding",
+      "related_procedure_ids": [
+        "sorane-contributor-onboarding-v1"
+      ],
+      "sources": [
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-overview-project",
+      "page": "Sorane Project 概要とリポジトリ構成",
+      "question": "Sorane Project とは何ですか？",
+      "answer": "docs（soraneDocs）に依存せず単独で完結する AI ネイティブ文書・トラスト環境を構築するオープンソースプロジェクトです。Git 管理の Markdown・OKF・Lawtext・構造化フォームを一次ソースに、決定的な PDF/A・EPUB 3.3・Strict-CSP Web・署名検証・E2E 暗号化配送までを一貫統合します。",
+      "url": "https://sorane.dev/overview.html#project",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "sorane",
+        "概要",
+        "アーキテクチャ",
+        "リポジトリ",
+        "docs",
+        "4層"
+      ],
+      "category": "overview",
+      "sources": [
+        {
+          "resource": "README.md",
+          "title": "sorane README"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        },
+        {
+          "resource": "docs/adr/0001-ecosystem-boundaries-and-docs-separation.md",
+          "title": "ADR-0001 エコシステム境界と docs 分離方針"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-overview-repos",
+      "page": "Sorane Project 概要とリポジトリ構成",
+      "question": "リポジトリ構成（4 層・17 リポジトリ）はどうなっていますか？",
+      "answer": "L0（okfc・mark・pdf・trust・xml などのコアライブラリ）、L1（sites・send などの実行サービスと UI）、L2（横断 ADR・統一 Rust CLI・Sans-IO MCP サーバを収める sorane）および周辺ツール群の 4 層で責務を明確に分離しています。sorane-dev/docs からは ADR-0001 に基づき境界を分離しています。",
+      "url": "https://sorane.dev/overview.html#repos",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "sorane",
+        "概要",
+        "アーキテクチャ",
+        "リポジトリ",
+        "docs",
+        "4層"
+      ],
+      "category": "overview",
+      "sources": [
+        {
+          "resource": "README.md",
+          "title": "sorane README"
+        },
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        },
+        {
+          "resource": "docs/adr/0001-ecosystem-boundaries-and-docs-separation.md",
+          "title": "ADR-0001 エコシステム境界と docs 分離方針"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-security-csp",
+      "page": "セキュリティ設計と PQC",
+      "question": "セキュアコーディングと Strict CSP の原則は？",
+      "answer": "Rust ワークスペースでは #![forbid(unsafe_code)] と unwrap / expect 禁止（テスト除外）、cargo clippy -D warnings・cargo doc -D warnings・--locked を CI で必須としています。Web UI は Strict CSP・インラインスタイル禁止・innerHTML 禁止・鍵隔離（SSG 側に秘密鍵を渡さない）を不変条件とします。",
+      "url": "https://sorane.dev/security-and-pqc.html#csp",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "セキュリティ",
+        "CSP",
+        "unsafe",
+        "PQC",
+        "ML-DSA",
+        "暗号",
+        "supply-chain"
+      ],
+      "category": "security",
+      "sources": [
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        },
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": ".github/workflows/ci.yml",
+          "title": "sorane workspace CI"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-security-pqc",
+      "page": "セキュリティ設計と PQC",
+      "question": "PQC ハイブリッド暗号とサプライチェーン検証はどう扱いますか？",
+      "answer": "署名・暗号配送層は耐量子暗号（ML-DSA-87 など）および COSE_Sign1・did:jwk を前提に設計されています。外部配布物や .okfc・data/faq.json は SHA-256 ダイジェストを署名内にピン留めし、1 バイトでも不一致があれば fail-closed で読み込みを拒否します。",
+      "url": "https://sorane.dev/security-and-pqc.html#pqc",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "セキュリティ",
+        "CSP",
+        "unsafe",
+        "PQC",
+        "ML-DSA",
+        "暗号",
+        "supply-chain"
+      ],
+      "category": "security",
+      "sources": [
+        {
+          "resource": "docs/architecture.md",
+          "title": "横断アーキテクチャ設計書"
+        },
+        {
+          "resource": "docs/adr/0003-okfc-procedure-portal-and-ai-faq-pipeline.md",
+          "title": "ADR-0003 OKFC 手続きポータル連携・AI FAQ 調製パイプライン"
+        },
+        {
+          "resource": ".github/workflows/ci.yml",
+          "title": "sorane workspace CI"
+        }
+      ]
+    }
+  ]
+}

@@ -64,4 +64,4 @@ profile: sorane-okf/0.1
 
 Report a bug, suggest a correction, or propose a change in the relevant repository. The [full GitHub repository list](https://github.com/orgs/sorane-dev/repositories) includes supporting libraries, forks, and the [source for this site](https://github.com/sorane-dev/sorane.dev).
 
-[Project FAQ](faq.html) · [Private contact](contact.html) · [Licenses and attribution](license.html)
+[Onboarding concierge (soraneSend)](https://send.sorane.dev/app/guide/#site=sorane.dev&owner=f58341fb716aa94e4bd0a3b6cdaa52bce46e0cdf3923936e1a039f685cd976c7) · [Project FAQ](faq.html) · [Private contact](contact.html) · [Licenses and attribution](license.html)
