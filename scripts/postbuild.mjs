@@ -5,7 +5,7 @@ import { join } from "node:path";
 const distDir = join(process.cwd(), "dist");
 
 const PROJECT_NAV = `<nav class="site-nav portfolio-nav" aria-label="Main navigation">
-  <a href="/#projects">Projects</a><a href="/manual.html">Manual &amp; API</a><a href="/#contribute">Contribute</a><a href="https://github.com/sorane-dev">GitHub</a>
+  <a href="/#projects">Projects</a><a href="/manual.html">Manual &amp; API</a><a href="/security.html">Security</a><a href="/#contribute">Contribute</a><a href="https://github.com/sorane-dev">GitHub</a>
 </nav>`;
 
 const FAQ_PAGES = new Map([
@@ -251,12 +251,30 @@ function installBuiltManual() {
   return true;
 }
 
+function installBuiltSecurityGuidelines() {
+  const candidates = [
+    process.env.SORANE_SECURITY_DIR,
+    join(process.cwd(), "..", "sorane", "dist", "security-standard"),
+  ].filter(Boolean);
+  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
+  if (!source) {
+    console.log("[postbuild] no prebuilt security guidelines found (set SORANE_SECURITY_DIR to bundle /security/)");
+    return false;
+  }
+  const dest = join(distDir, "security");
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(source, dest, { recursive: true });
+  console.log(`[postbuild] installed built security guidelines from ${source} -> dist/security/`);
+  return true;
+}
+
 const cssHash = sha256Hex(readFileSync(join(distDir, "assets", "main.css"))).slice(0, 8);
 rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
 exportProductFaqData();
 installProcedurePortalAssets();
 installBuiltManual();
+installBuiltSecurityGuidelines();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);
 console.log(`[postbuild] fingerprinted main.css?v=${cssHash}, installed viewer.html (${VIEWER_RELEASE}), and updated _headers`);

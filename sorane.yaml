@@ -49,6 +49,7 @@ docs:
     - section: Projects
     - about.html
     - manual.html
+    - security.html
     - apps.html
     - samples.html
     - send.html
