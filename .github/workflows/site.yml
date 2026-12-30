@@ -74,7 +74,7 @@ jobs:
       - name: Install Noto CJK fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-core fonts-noto-mono
 
       - name: Build sorane-render and sorane-typeset
         run: |
@@ -87,11 +87,19 @@ jobs:
           SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
           bash .work/sorane/scripts/build-manual.sh "$RUNNER_TEMP/manual"
 
+      - name: Build AI-Driven Secure-by-Design Guidelines & Slide Deck (HTML + PDF/A-3b+UA-1 + EPUB 3.3 + Slides)
+        run: |
+          SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
+          SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
+          bash .work/sorane/scripts/build-security-standard.sh "$RUNNER_TEMP/security-standard"
+
       - name: Install dependencies, validate OKF, and build site
         run: |
           npm ci
           npm run validate
-          SORANE_MANUAL_DIR="$RUNNER_TEMP/manual" npm run build
+          SORANE_MANUAL_DIR="$RUNNER_TEMP/manual" \
+          SORANE_SECURITY_DIR="$RUNNER_TEMP/security-standard" \
+          npm run build
 
       - name: Verify build outputs
         run: |
@@ -103,6 +111,13 @@ jobs:
             dist/manual/spec-ir.json \
             dist/manual/sorane-manual.pdf \
             dist/manual/sorane-manual.epub \
+            dist/security.html \
+            dist/security/toc.html \
+            dist/security/spec-ir.json \
+            dist/security/sorane-security-standard.pdf \
+            dist/security/sorane-security-standard.epub \
+            dist/security/slides/index.html \
+            dist/security/slides/sorane-security-slides.pdf \
             dist/data/product-faq.json \
             dist/data/onboarding-faq.json \
             dist/.well-known/sorane-portal.json; do
