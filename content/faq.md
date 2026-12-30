@@ -10,6 +10,6 @@ excludeFromList: true
 - [soraneSend FAQ](faq-send.html) — Document delivery and form templates
 - [soraneSites FAQ](faq-sites.html) — Public FAQ sites and reusable data
 
-[Search the site](search.html) · [Download the FAQ data](faq-data.html)
+[Onboarding concierge (soraneSend)](https://send.sorane.dev/app/guide/#site=sorane.dev&owner=f58341fb716aa94e4bd0a3b6cdaa52bce46e0cdf3923936e1a039f685cd976c7) · [Search the site](search.html) · [Download the FAQ data](faq-data.html)
 
 Suggest an update in the relevant [project repository](/#projects).

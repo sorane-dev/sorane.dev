@@ -103,7 +103,9 @@ jobs:
             dist/manual/spec-ir.json \
             dist/manual/sorane-manual.pdf \
             dist/manual/sorane-manual.epub \
-            dist/data/product-faq.json; do
+            dist/data/product-faq.json \
+            dist/data/onboarding-faq.json \
+            dist/.well-known/sorane-portal.json; do
             test -s "$f" || { echo "missing or empty: $f" >&2; exit 1; }
           done
 

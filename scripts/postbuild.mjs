@@ -207,7 +207,31 @@ function updateSecurityHeaders(viewerPolicy) {
   ! Referrer-Policy
   Referrer-Policy: no-referrer
   Cache-Control: no-cache, no-transform`).join("\n\n");
-  writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n`, "utf8");
+  const portalHeaders = [
+    ["/.well-known/sorane-portal.json", 60],
+    ["/data/onboarding-faq.json", 300],
+  ].map(([path, maxAge]) => `${path}
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: https://send.sorane.dev
+  Cache-Control: public, max-age=${maxAge}, must-revalidate`).join("\n\n");
+  writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n\n${portalHeaders}\n`, "utf8");
+}
+
+function installProcedurePortalAssets() {
+  const portalDir = join(process.cwd(), "portal");
+  const pointerSrc = join(portalDir, "sorane-portal.json");
+  const faqSrc = join(portalDir, "onboarding-faq.json");
+  if (!existsSync(pointerSrc) || !existsSync(faqSrc)) {
+    throw new Error("Missing portal/sorane-portal.json or portal/onboarding-faq.json");
+  }
+  const wellKnownDir = join(distDir, ".well-known");
+  const dataDir = join(distDir, "data");
+  mkdirSync(wellKnownDir, { recursive: true });
+  mkdirSync(dataDir, { recursive: true });
+  cpSync(pointerSrc, join(wellKnownDir, "sorane-portal.json"));
+  cpSync(faqSrc, join(dataDir, "onboarding-faq.json"));
+  console.log("[postbuild] installed /.well-known/sorane-portal.json and /data/onboarding-faq.json");
 }
 
 function installBuiltManual() {
@@ -231,6 +255,7 @@ const cssHash = sha256Hex(readFileSync(join(distDir, "assets", "main.css"))).sli
 rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
 exportProductFaqData();
+installProcedurePortalAssets();
 installBuiltManual();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);
