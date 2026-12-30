@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const distDir = join(process.cwd(), "dist");
 
 const PROJECT_NAV = `<nav class="site-nav portfolio-nav" aria-label="Main navigation">
-  <a href="/#projects">Projects</a><a href="/#contribute">Contribute</a><a href="https://github.com/sorane-dev">GitHub</a>
+  <a href="/#projects">Projects</a><a href="/manual.html">Manual &amp; API</a><a href="/#contribute">Contribute</a><a href="https://github.com/sorane-dev">GitHub</a>
 </nav>`;
 
 const FAQ_PAGES = new Map([
@@ -44,9 +44,9 @@ const SEARCH_FORM_LABELS = [
   ["検索", "Search"],
 ];
 
-const VIEWER_RELEASE = "v1.1.0";
+const VIEWER_RELEASE = "v1.3.0";
 const VIEWER_SOURCE = `https://github.com/sorane-dev/xml/releases/download/${VIEWER_RELEASE}/viewer.html`;
-const VIEWER_SHA256 = "ed864e7faf50c77f8b73afd5a370773a72e5c1d4bd64b7d80212496592720175";
+const VIEWER_SHA256 = "5835f093b572c7cd59008cf61b0ff86c0e30933dbf18bbdbdba90b6e1c6b4708";
 
 function sha256Hex(content) {
   return createHash("sha256").update(content).digest("hex");
@@ -210,10 +210,28 @@ function updateSecurityHeaders(viewerPolicy) {
   writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n`, "utf8");
 }
 
+function installBuiltManual() {
+  const candidates = [
+    process.env.SORANE_MANUAL_DIR,
+    join(process.cwd(), "..", "sorane", "dist", "manual"),
+  ].filter(Boolean);
+  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
+  if (!source) {
+    console.log("[postbuild] no prebuilt manual found (set SORANE_MANUAL_DIR to bundle /manual/)");
+    return false;
+  }
+  const dest = join(distDir, "manual");
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(source, dest, { recursive: true });
+  console.log(`[postbuild] installed built manual from ${source} -> dist/manual/`);
+  return true;
+}
+
 const cssHash = sha256Hex(readFileSync(join(distDir, "assets", "main.css"))).slice(0, 8);
 rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
 exportProductFaqData();
+installBuiltManual();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);
 console.log(`[postbuild] fingerprinted main.css?v=${cssHash}, installed viewer.html (${VIEWER_RELEASE}), and updated _headers`);
