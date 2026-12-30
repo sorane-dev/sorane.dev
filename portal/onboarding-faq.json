@@ -1,12 +1,12 @@
 {
-  "version": "b68ee98d6a14",
+  "version": "3f05e2b58756",
   "entries": [
     {
       "id": "faq-sorane-committer-vc",
       "page": "Contributor VC とコミッタ署名鍵登録",
       "question": "Contributor 証明書（VC）にはどんな情報が含まれますか？",
       "answer": "発行される sorane-contributor-v1 VC には GitHub ハンドルと承認ロール等の最小クレームのみが含まれます。本人確認で提出した実名・生年月日は membership_officer 専用鍵で隔離され、VC には転記されません。",
-      "url": "https://sorane.dev/committer-and-vc.html#vc",
+      "url": "committer-and-vc.html#vc",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -39,7 +39,7 @@
       "page": "Contributor VC とコミッタ署名鍵登録",
       "question": "コミッタ権限やリリース署名鍵を登録するには？",
       "answer": "取得済みの Contributor 証明書（VC）をウォレットから添付し、sorane-committer-key-v1 手続きで SSH / ML-DSA-87 / did:jwk の公開鍵登録を申請します。秘密鍵を送信する必要はありません。",
-      "url": "https://sorane.dev/committer-and-vc.html#keys",
+      "url": "committer-and-vc.html#keys",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -72,7 +72,7 @@
       "page": "ライセンス方針とガバナンス",
       "question": "ライセンス方針と docs 分離ルールは？",
       "answer": "sorane-dev/sorane をはじめ中核リポジトリは MIT OR Apache-2.0 のデュアルライセンスです。上流 ibis-office 由来の docs とは ADR-0001 でライセンス境界と依存境界を明確に分離しており、コア機能は docs 非依存で動作します。",
-      "url": "https://sorane.dev/license-and-governance.html#license",
+      "url": "license-and-governance.html#license",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -104,7 +104,7 @@
       "page": "ライセンス方針とガバナンス",
       "question": "ADR と Phase 1B 移行方針を教えてください",
       "answer": "横断的な設計決定は docs/adr/ の ADR（Architecture Decision Record）を正本として管理します。Phase 1B（ADR-0002）では公的文書・トラスト処理を crates/sorane-gov および sorane-trust 側へ集約し、docs 側を薄いアダプタへ移行します。",
-      "url": "https://sorane.dev/license-and-governance.html#adr",
+      "url": "license-and-governance.html#adr",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -136,7 +136,7 @@
       "page": "OKFC パイプラインと AI FAQ 調製",
       "question": "OKFC コンテナと定期再ビルドの責任分界は？",
       "answer": "sorane-dev/sites が OKF 正本（faq / procedure / portal）から未署名 OKFC Schema 1（sorane.content_sha256 付与）と data/faq.json を生成し、sorane-dev/send が独立ステップで主催者 did:jwk による COSE_Sign1 署名を付与します。sorane-dev/okfc は Schema 1 の読取と FTS5 検索を担います。",
-      "url": "https://sorane.dev/okfc-and-ai-curation.html#pipeline",
+      "url": "okfc-and-ai-curation.html#pipeline",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -164,7 +164,7 @@
       "page": "OKFC パイプラインと AI FAQ 調製",
       "question": "AI による FAQ 調製はどのように安全に行いますか？",
       "answer": "sorane faq CLI / sorane-mcp が faq_diff_sources（陳腐化・未カバー検知）・faq_lint（出典・リンク・PII・AI 開示・長さ検証）・faq_eval（検索命中率と範囲外フォールバック評価）・faq_propose（verified: null のまま隔離提案を作成）の 4 ツールを提供します。人間が verified を付与しない限り本番へは公開されません。",
-      "url": "https://sorane.dev/okfc-and-ai-curation.html#curation",
+      "url": "okfc-and-ai-curation.html#curation",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -192,7 +192,7 @@
       "page": "Sorane Project 参加登録と本人確認",
       "question": "Sorane Project への参加登録の流れは？",
       "answer": "soraneSend の案内窓口（/app/guide/）から、本人確認（最小属性のみ）と GitHub アカウント連携の確認を行い、E2EE 暗号化封筒で参加申請（sorane-contributor-onboarding-v1）を提出します。承認後、Contributor 証明書（VC）が発行されます。",
-      "url": "https://sorane.dev/onboarding-flow.html#flow",
+      "url": "onboarding-flow.html#flow",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -225,7 +225,7 @@
       "page": "Sorane Project 参加登録と本人確認",
       "question": "マイナンバーカードの個人番号（12桁）は収集しますか？",
       "answer": "いいえ。OSS 参加には番号法上の利用目的がないため、12桁の個人番号は一切要求・収集しません。氏名・生年月日の最小属性のみを本人確認担当（membership_officer）鍵で暗号化して受け付け、公開情報や VC には実名を含めません。",
-      "url": "https://sorane.dev/onboarding-flow.html#mynumber",
+      "url": "onboarding-flow.html#mynumber",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -258,7 +258,7 @@
       "page": "Sorane Project 参加登録と本人確認",
       "question": "GitHub アカウントの所有確認はどう行いますか？",
       "answer": "チャット内の GitHub OAuth PKCE フローで所有確認を実施します。リレーはコード交換後にアクセストークンを即座に破棄し、短命な所有証明（sorane.github.ownership.v1 / idp_verified）のみを返すため、アクセストークンはブラウザや主催者に保存・送信されません。",
-      "url": "https://sorane.dev/onboarding-flow.html#github",
+      "url": "onboarding-flow.html#github",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -291,7 +291,7 @@
       "page": "Sorane Project 概要とリポジトリ構成",
       "question": "Sorane Project とは何ですか？",
       "answer": "docs（soraneDocs）に依存せず単独で完結する AI ネイティブ文書・トラスト環境を構築するオープンソースプロジェクトです。Git 管理の Markdown・OKF・Lawtext・構造化フォームを一次ソースに、決定的な PDF/A・EPUB 3.3・Strict-CSP Web・署名検証・E2E 暗号化配送までを一貫統合します。",
-      "url": "https://sorane.dev/overview.html#project",
+      "url": "overview.html#project",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -323,7 +323,7 @@
       "page": "Sorane Project 概要とリポジトリ構成",
       "question": "リポジトリ構成（4 層・17 リポジトリ）はどうなっていますか？",
       "answer": "L0（okfc・mark・pdf・trust・xml などのコアライブラリ）、L1（sites・send などの実行サービスと UI）、L2（横断 ADR・統一 Rust CLI・Sans-IO MCP サーバを収める sorane）および周辺ツール群の 4 層で責務を明確に分離しています。sorane-dev/docs からは ADR-0001 に基づき境界を分離しています。",
-      "url": "https://sorane.dev/overview.html#repos",
+      "url": "overview.html#repos",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -355,7 +355,7 @@
       "page": "セキュリティ設計と PQC",
       "question": "セキュアコーディングと Strict CSP の原則は？",
       "answer": "Rust ワークスペースでは #![forbid(unsafe_code)] と unwrap / expect 禁止（テスト除外）、cargo clippy -D warnings・cargo doc -D warnings・--locked を CI で必須としています。Web UI は Strict CSP・インラインスタイル禁止・innerHTML 禁止・鍵隔離（SSG 側に秘密鍵を渡さない）を不変条件とします。",
-      "url": "https://sorane.dev/security-and-pqc.html#csp",
+      "url": "security-and-pqc.html#csp",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -388,7 +388,7 @@
       "page": "セキュリティ設計と PQC",
       "question": "PQC ハイブリッド暗号とサプライチェーン検証はどう扱いますか？",
       "answer": "署名・暗号配送層は耐量子暗号（ML-DSA-87 など）および COSE_Sign1・did:jwk を前提に設計されています。外部配布物や .okfc・data/faq.json は SHA-256 ダイジェストを署名内にピン留めし、1 バイトでも不一致があれば fail-closed で読み込みを拒否します。",
-      "url": "https://sorane.dev/security-and-pqc.html#pqc",
+      "url": "security-and-pqc.html#pqc",
       "lang": "ja",
       "updated": "2026-12-30",
       "keywords": [
@@ -413,6 +413,132 @@
         {
           "resource": ".github/workflows/ci.yml",
           "title": "sorane workspace CI"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-minimization",
+      "page": "セキュリティガイドライン（SORANE-SEC-GL）",
+      "question": "SORANE-SEC-GL のデータ最小化・分類（TLP 2.0）・暗号学的消去の方針は？",
+      "answer": "データ最小化は、①非収集優先（端末内 Wasm 等で完結）、②目的限定・スキーマ厳格化、③既定での揮発・短命化（TTL 設定）、④識別子分離・仮名化、⑤非信頼基盤上の平文ゼロ、の 5 原則を適用します。機密区分は PUBLIC（TLP:CLEAR）・INTERNAL（TLP:GREEN）・CONFIDENTIAL（TLP:AMBER / AMBER+STRICT）・RESTRICTED（TLP:RED）の 4 段階で機械可読ラベルを付与し、本番・AI/RAG 投入ゲートでは未分類を既定で CONFIDENTIAL 相当とします。保存期限到来や削除要求時には、データ単位の DEK を破棄する暗号学的消去（Crypto-Shredding）と非 PII の消去証跡記録で復元不能性を担保します。",
+      "url": "security-guideline.html#minimization",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "データ最小化",
+        "TLP",
+        "暗号シュレッディング",
+        "暗号学的消去",
+        "Agentic AI",
+        "OWASP",
+        "ASI01",
+        "ASI10",
+        "MCP",
+        "HNDL",
+        "TNFL",
+        "Crypto-Agility",
+        "暗号アジリティー",
+        "ハイブリッド暗号",
+        "CBOM"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/02-data-management-and-minimization.md",
+          "title": "SORANE-SEC-GL 第2章 データ管理・最小化・分類・保存期限"
+        },
+        {
+          "resource": "docs/security/chapters/06-agentic-ai-security.md",
+          "title": "SORANE-SEC-GL 第6章 AI セキュリティと自律エージェント統治"
+        },
+        {
+          "resource": "docs/security/chapters/08-pqc-and-crypto-agility.md",
+          "title": "SORANE-SEC-GL 第8章 暗号アジリティーと耐量子移行原則"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-agentic",
+      "page": "セキュリティガイドライン（SORANE-SEC-GL）",
+      "question": "Agentic AI（OWASP ASI01〜ASI10）や MCP ツールのセキュリティ統治はどう設計しますか？",
+      "answer": "OWASP Top 10 for Agentic Applications（ASI01〜ASI10）、NIST SP 800-218A（AI SSDF）、デジタル庁 DS-920 に準拠し、非信頼文書は非実行 IR として命令チャネルから分離します。すべての MCP ツールには readOnlyHint・destructiveHint と厳格な JSON Schema を定義し、破壊的・外部送信ツールは AuthZEN / Rego の明示的認可を必須とします。AI モデル・エージェント・評価データセットは CycloneDX 1.6 AI BOM へ登録し、短命トークン・隔離フォーク・異常時即時失効（Kill-on-Anomaly）を併用した上で、AI による自己承認を禁止し人間承認者（Passkey 必須）による確認を要求します。",
+      "url": "security-guideline.html#agentic",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "データ最小化",
+        "TLP",
+        "暗号シュレッディング",
+        "暗号学的消去",
+        "Agentic AI",
+        "OWASP",
+        "ASI01",
+        "ASI10",
+        "MCP",
+        "HNDL",
+        "TNFL",
+        "Crypto-Agility",
+        "暗号アジリティー",
+        "ハイブリッド暗号",
+        "CBOM"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/02-data-management-and-minimization.md",
+          "title": "SORANE-SEC-GL 第2章 データ管理・最小化・分類・保存期限"
+        },
+        {
+          "resource": "docs/security/chapters/06-agentic-ai-security.md",
+          "title": "SORANE-SEC-GL 第6章 AI セキュリティと自律エージェント統治"
+        },
+        {
+          "resource": "docs/security/chapters/08-pqc-and-crypto-agility.md",
+          "title": "SORANE-SEC-GL 第8章 暗号アジリティーと耐量子移行原則"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-crypto-agility",
+      "page": "セキュリティガイドライン（SORANE-SEC-GL）",
+      "question": "PQC（耐量子暗号）における HNDL・TNFL 対策と暗号アジリティーの原則は？",
+      "answer": "現在傍受した暗号文を将来復号する HNDL（機密性・鍵交換）はハイブリッド耐量子方式への移行を最優先とし、署名偽造の TNFL（真正性・署名）は長期署名タイムスタンプ・鍵ローテーション・多数学基盤バックアップで段階移行します。設計は①プロファイル ID 抽象化（アルゴリズム名・OID のハードコード禁止）、②ハイブリッド優先・ダウングレード拒否・同一エンベロープ内での古典単独 KEM との併存ラップ禁止、③多数学基盤（Algorithmic Diversity）、④署名整合性検証と PKI 信頼検証の分離、の 4 原則に従い、具体パラメータは付録 B と CycloneDX 1.6 CBOM の 3 段階サンセット運用で管理します。",
+      "url": "security-guideline.html#crypto-agility",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "データ最小化",
+        "TLP",
+        "暗号シュレッディング",
+        "暗号学的消去",
+        "Agentic AI",
+        "OWASP",
+        "ASI01",
+        "ASI10",
+        "MCP",
+        "HNDL",
+        "TNFL",
+        "Crypto-Agility",
+        "暗号アジリティー",
+        "ハイブリッド暗号",
+        "CBOM"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/02-data-management-and-minimization.md",
+          "title": "SORANE-SEC-GL 第2章 データ管理・最小化・分類・保存期限"
+        },
+        {
+          "resource": "docs/security/chapters/06-agentic-ai-security.md",
+          "title": "SORANE-SEC-GL 第6章 AI セキュリティと自律エージェント統治"
+        },
+        {
+          "resource": "docs/security/chapters/08-pqc-and-crypto-agility.md",
+          "title": "SORANE-SEC-GL 第8章 暗号アジリティーと耐量子移行原則"
         }
       ]
     }
