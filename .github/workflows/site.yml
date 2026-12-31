@@ -247,7 +247,7 @@ jobs:
       - name: Verify Strict-CSP viewer bundle
         run: |
           npm ci --prefix .work/sites
-          node --conditions=sorane-source .work/sites/packages/cli/src/main.ts verify-viewer dist/viewer-strict --json
+          node --conditions=sorane-source .work/sites/packages/cli/src/main.ts verify-viewer dist/viewer-strict --manifest manifest.json --json
 
       - name: Generate SBOM, CBOM and deploy manifest
         run: |
@@ -342,7 +342,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sites
-          ref: bf19fa394d78e93868330cb53154fff21d46eaea # main
+          ref: f43ddad5486fdadd9204ac20875f29ada0c00448 # main
           path: .work/sites
           persist-credentials: false
 
@@ -382,8 +382,8 @@ jobs:
             jq -e --arg commit "$GITHUB_SHA" '.predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit == $commit'
           node .work/sites/scripts/site-build-evidence.mjs verify \
             --dist dist \
-            --source "github.com/sorane-dev/sites@bf19fa394d78e93868330cb53154fff21d46eaea" \
-            --source "github.com/sorane-dev/mark@33dd3b6028c14af6eb8b33af7f79bd8ddbb655a0"
+            --source "github.com/sorane-dev/sites@f43ddad5486fdadd9204ac20875f29ada0c00448" \
+            --source "github.com/sorane-dev/mark@bba68db8e56af42cd1ef50085d37ab73c7ca38bc"
           cp "$attestation" dist/build-evidence/site-provenance.intoto.jsonl
 
       - name: Deploy to Cloudflare Pages (if token configured)
