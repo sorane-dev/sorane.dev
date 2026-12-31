@@ -117,6 +117,12 @@ jobs:
           SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
           bash .work/sorane/scripts/build-security-standard.sh "$RUNNER_TEMP/security-standard"
 
+      - name: Build AI-Driven Secure-by-Design Living Textbook (SORANE-SEC-BOOK, HTML + PDF/A-3b+UA-1 + EPUB 3.3)
+        run: |
+          SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
+          SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
+          bash .work/sorane/scripts/build-textbook.sh "$RUNNER_TEMP/textbook"
+
       - name: Build Subordinate Normative Specifications & Guides (ARCH, CODE, OPS, INTEGRATION)
         run: |
           SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
@@ -139,6 +145,7 @@ jobs:
           SORANE_MANUAL_DIR="$RUNNER_TEMP/manual" \
           SORANE_MARK_GUIDE_DIR="$RUNNER_TEMP/mark-guide" \
           SORANE_SECURITY_DIR="$RUNNER_TEMP/security-standard" \
+          SORANE_TEXTBOOK_DIR="$RUNNER_TEMP/textbook" \
           SORANE_ARCH_DIR="$RUNNER_TEMP/architecture" \
           SORANE_CODE_DIR="$RUNNER_TEMP/coding-practice" \
           SORANE_OPS_DIR="$RUNNER_TEMP/operations" \
@@ -182,6 +189,13 @@ jobs:
             dist/security/ja/sorane-security-standard.pdf \
             dist/security/ja/slides/index.html \
             dist/security/ja/slides/sorane-security-slides.pdf \
+            dist/textbook.html \
+            dist/textbook/toc.html \
+            dist/textbook/spec-ir.json \
+            dist/textbook/decisions-verification.json \
+            dist/textbook/llms-full.txt \
+            dist/textbook/sorane-security-textbook.pdf \
+            dist/textbook/sorane-security-textbook.epub \
             dist/architecture.html \
             dist/architecture/toc.html \
             dist/architecture/spec-ir.json \

@@ -428,6 +428,7 @@ installBuiltCodingPractice();
 installBuiltSuite("SORANE_MARK_GUIDE_DIR", "mark-guide", "mark", "mark guide");
 installBuiltSuite("SORANE_OPS_DIR", "operations", "operations", "operations runbook");
 installBuiltSuite("SORANE_INTEGRATION_DIR", "integration", "integration", "integration guide");
+installBuiltSuite("SORANE_TEXTBOOK_DIR", "textbook", "textbook", "security textbook");
 installPublishedSchemas();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);
