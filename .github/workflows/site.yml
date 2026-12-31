@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sorane
-          ref: afb592a44c076f803be5cd170b309fcc3dc491c5 # main
+          ref: 58bd60e1adb78713f073b1834b0911587914969e # main
           path: .work/sorane
           persist-credentials: false
 
@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/mark
-          ref: 33dd3b6028c14af6eb8b33af7f79bd8ddbb655a0 # main
+          ref: bba68db8e56af42cd1ef50085d37ab73c7ca38bc # main
           path: .work/mark
           persist-credentials: false
 
@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/typeset
-          ref: 7643f598cb8a362c364f1b0ff0d4afc55c96b8c2 # main
+          ref: faa5e8c66a1937e2ce07568cc09033b3fbedd548 # main
           path: .work/typeset
           persist-credentials: false
 
@@ -56,7 +56,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sites
-          ref: bf19fa394d78e93868330cb53154fff21d46eaea # main
+          ref: f43ddad5486fdadd9204ac20875f29ada0c00448 # main
           path: .work/sites
           persist-credentials: false
 
@@ -64,7 +64,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/xml
-          ref: b27c5d5f92ca4c82464c0afcdbc92ba64703101f # main
+          ref: 76ecc531f0c201d954d5965491b76eaba39daaef # main
           path: .work/xml
           sparse-checkout: schemas
           persist-credentials: false
@@ -73,7 +73,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/send
-          ref: 21acdfa1045fca424efc6f19da436abd5e196b8a # main
+          ref: 3068ffbf172179089c6fddee48fae342e4ab47e3 # main
           path: .work/send
           sparse-checkout: docs/schemas
           persist-credentials: false
