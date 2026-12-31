@@ -1,20 +1,20 @@
 ---
 type: article
 title: AI-Driven Secure-by-Design Architecture & Engineering Textbook
-description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SEC-GL. Explains why and how to build robust systems using specifications and deterministic verification loops (Probabilistic Generation x Deterministic Verification).
+description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SEC-GL. Bridges the gap from PoC / Vibe Coding to production operations by closing the loop with conventions and deterministic verifiers as an engineering process.
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
-  version: 1.0.0
+  version: 1.0.1
   status: living
   tlp: CLEAR
   scope: Living Textbook · Informative (JA)
   subtitle: AI駆動型セキュア設計・開発の教科書
   subtitle_lang: ja
   summary: >-
-    A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Even though AI models still hallucinate, software engineering has deterministic verifiers—compilers, type systems, negative tests, fuzzers, and CI gates—that turn AI into a reliable accelerator inside a closed verification loop.
+    A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v1.0.0 / TLP:CLEAR): Full edition publishing Cover, Chapters 0–8, Appendix A (30-item Vendor Review Checklist), Appendix B (Exercise Solutions & Commentary), and Appendix C (Ready-to-Use Starter Templates).
+    Living Textbook (v1.0.1 / TLP:CLEAR): Revised opening narrative leading from PoC / Vibe Coding challenges to production operations via closed-loop engineering processes. Publishes Cover, Chapters 0–8, Appendix A (30-item Vendor Review Checklist), Appendix B (Exercise Solutions & Commentary), and Appendix C (Ready-to-Use Starter Templates).
   primary_cta:
     label: Read Online (日本語)
     href: /textbook/toc.html
@@ -30,18 +30,18 @@ publication:
       href: /security.html
       format: Normative Ref
   editions:
-    - group: Living Textbook (Full v1.0.0 · 日本語版)
+    - group: Living Textbook (Full v1.0.1 · 日本語版)
       title: Online HTML Textbook & Table of Contents
       href: /textbook/toc.html
       format: WebPub · Japanese
-      badge: Living v1.0.0
+      badge: Living v1.0.1
       description: Multi-chapter WebPub HTML textbook compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
-    - group: Living Textbook (Full v1.0.0 · 日本語版)
+    - group: Living Textbook (Full v1.0.1 · 日本語版)
       title: Tagged Archival PDF Edition
       href: /textbook/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
       description: Deterministic accessible PDF compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
-    - group: Living Textbook (Full v1.0.0 · 日本語版)
+    - group: Living Textbook (Full v1.0.1 · 日本語版)
       title: Deterministic Ebook Edition
       href: /textbook/sorane-security-textbook.epub
       format: EPUB 3.3
@@ -56,7 +56,7 @@ publication:
       part: Preface
       title: 第0章 本書の使い方と AI 時代のセキュア開発の前提
       href: /textbook/preface/chapters/00-preface.html
-      summary: Core thesis — trusting deterministic verifiers rather than raw AI output (Probabilistic Generation x Deterministic Verification), reading paths, and Wave 1–3 map.
+      summary: Why Vibe-Coded PoCs stall before production operations, and how closing the loop with conventions and deterministic verifiers builds robust software as a process.
     - number: "01"
       part: Foundations
       title: 第1章 AI 時代の脅威モデルとセキュア・バイ・デザインの原則
