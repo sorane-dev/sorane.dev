@@ -74,7 +74,7 @@ publication:
       part: Part I · Architecture
       title: 第3章 認証・セッション・認可のアーキテクチャ
       href: /books/security/part1-architecture/chapters/03-authn-sessions-tokens-and-authz.html
-      summary: Passkeys vs AitM phishing, why omnipotent Bearer tokens fail (6 antipatterns & 5 principles: BFF+Cookie, strict jwtVerify, DPoP/mTLS, RFC 8693 Token Exchange, PKCE), ZSP/JIT, atomic authz predicates & negative matrix.
+      summary: "Passkeys vs AitM phishing, why omnipotent Bearer tokens fail (6 antipatterns & 5 principles: BFF+Cookie, strict jwtVerify, DPoP/mTLS, RFC 8693 Token Exchange, PKCE), ZSP/JIT, atomic authz predicates & negative matrix."
     - number: "04"
       part: Part I · Architecture
       title: 第4章 クラウド・ネットワーク境界・実行隔離とシークレット管理
