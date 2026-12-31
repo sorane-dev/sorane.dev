@@ -64,7 +64,7 @@ publication:
       part: Verification
       title: Testing, Adversarial Fuzzing, and Contract Verification
       href: /coding-practice/verification/chapters/04-testing-fuzzing-and-contracts.html
-      summary: Adversarial fuzzing suites, SemVer and Draft 2020-12 JSON Schema contracts, negative authorization matrices, and synthetic fixtures.
+      summary: Adversarial fuzzing suites, test-first HITL/IdP substitutes (zero prod bypass), unattended E2E & post-deploy smoke, SemVer/JSON Schema contracts, and negative authorization matrices.
     - number: "05"
       part: Verification
       title: CI/CD Hardening, Security Scanners, and Supply-Chain Practice
