@@ -1,6 +1,8 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 
 const distDir = join(process.cwd(), "dist");
 
@@ -45,8 +47,17 @@ const SEARCH_FORM_LABELS = [
 ];
 
 const VIEWER_RELEASE = "v1.3.0";
-const VIEWER_SOURCE = `https://github.com/sorane-dev/xml/releases/download/${VIEWER_RELEASE}/viewer.html`;
-const VIEWER_SHA256 = "5835f093b572c7cd59008cf61b0ff86c0e30933dbf18bbdbdba90b6e1c6b4708";
+const VIEWER_STRICT_ARCHIVE = "sorane-xml-viewer-strict-1.3.0.tar.gz";
+const VIEWER_STRICT_SOURCE = `https://github.com/sorane-dev/xml/releases/download/${VIEWER_RELEASE}/${VIEWER_STRICT_ARCHIVE}`;
+const VIEWER_STRICT_SHA256 = "3c2ed2a85f51705404f8fb8339a03cf73be3660c97a5ef7960832f34f5a205db";
+const VIEWER_STRICT_CSP =
+  "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self' blob:; font-src 'self' data:; img-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const VIEWER_STRICT_WORKER_CSP =
+  "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'";
+
+function sha384Integrity(content) {
+  return `sha384-${createHash("sha384").update(content).digest("base64")}`;
+}
 
 function sha256Hex(content) {
   return createHash("sha256").update(content).digest("hex");
@@ -178,35 +189,177 @@ function exportProductFaqData() {
   writeFileSync(join(out, "product-faq.csv"), ["製品,質問,回答,回答URL,更新日", ...csv].join("\r\n") + "\r\n");
 }
 
-async function installVerifiedViewer() {
-  const response = await fetch(VIEWER_SOURCE, { signal: AbortSignal.timeout(30_000) });
+async function installVerifiedStrictViewer() {
+  const response = await fetch(VIEWER_STRICT_SOURCE, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) {
-    throw new Error(`Could not download viewer.html from ${VIEWER_RELEASE} (HTTP ${response.status})`);
+    throw new Error(`Could not download ${VIEWER_STRICT_ARCHIVE} from ${VIEWER_RELEASE} (HTTP ${response.status})`);
   }
-  const viewer = Buffer.from(await response.arrayBuffer());
-  if (sha256Hex(viewer) !== VIEWER_SHA256) {
-    throw new Error(`SHA-256 mismatch for viewer.html from ${VIEWER_RELEASE}`);
+  const archive = Buffer.from(await response.arrayBuffer());
+  if (sha256Hex(archive) !== VIEWER_STRICT_SHA256) {
+    throw new Error(`SHA-256 mismatch for ${VIEWER_STRICT_ARCHIVE} from ${VIEWER_RELEASE}`);
   }
-  const viewerPolicy = viewer.toString("utf8")
-    .match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
-  if (!viewerPolicy) throw new Error("Missing viewer.html Content Security Policy");
-  writeFileSync(join(distDir, "viewer.html"), viewer);
-  return viewerPolicy;
+  const tempRoot = mkdtempSync(join(tmpdir(), "sorane-viewer-strict-"));
+  try {
+    const archivePath = join(tempRoot, VIEWER_STRICT_ARCHIVE);
+    writeFileSync(archivePath, archive);
+    execFileSync("tar", ["-xzf", archivePath, "-C", tempRoot, "--no-same-owner", "--no-same-permissions"]);
+    const extractedDir = join(tempRoot, `sorane-xml-viewer-strict-${VIEWER_RELEASE.replace(/^v/, "")}`);
+    const sourceDir = existsSync(join(extractedDir, "index.html")) ? extractedDir : tempRoot;
+    const sumsPath = join(sourceDir, "SHA256SUMS.txt");
+    if (!existsSync(sumsPath)) {
+      throw new Error(`Missing SHA256SUMS.txt inside ${VIEWER_STRICT_ARCHIVE}`);
+    }
+    const destDir = join(distDir, "viewer-strict");
+    rmSync(destDir, { recursive: true, force: true });
+    cpSync(sourceDir, destDir, { recursive: true });
+    const destSums = readFileSync(join(destDir, "SHA256SUMS.txt"), "utf8").split(/\r?\n/).filter(Boolean);
+    if (destSums.length === 0) throw new Error("Empty SHA256SUMS.txt in viewer-strict bundle");
+    for (const line of destSums) {
+      const match = /^([a-f0-9]{64})\s+\*?(.+)$/.exec(line.trim());
+      if (!match) throw new Error(`Malformed SHA256SUMS.txt line: ${line}`);
+      const [, expectedHash, relPath] = match;
+      const target = join(destDir, relPath.replace(/^\.\//, ""));
+      const actualHash = sha256Hex(readFileSync(target));
+      if (actualHash !== expectedHash) {
+        throw new Error(`SHA-256 mismatch for viewer-strict/${relPath}`);
+      }
+    }
+    if (!existsSync(join(destDir, "index.html")) || !existsSync(join(destDir, "worker.js"))) {
+      throw new Error("viewer-strict bundle is missing index.html or worker.js");
+    }
+    const redirectsPath = join(distDir, "_redirects");
+    const existingRedirects = existsSync(redirectsPath) ? readFileSync(redirectsPath, "utf8") : "";
+    const legacyRules = [
+      "/viewer.html /viewer-strict/ 301",
+      "/viewer /viewer-strict/ 301",
+    ].filter((rule) => !existingRedirects.includes(rule));
+    if (legacyRules.length > 0) {
+      writeFileSync(
+        redirectsPath,
+        `${existingRedirects.trimEnd()}${existingRedirects.trim() ? "\n" : ""}${legacyRules.join("\n")}\n`,
+        "utf8",
+      );
+    }
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
 }
 
-function updateSecurityHeaders(viewerPolicy) {
+function installSecurityTxt() {
+  const secTxtPath = join(distDir, ".well-known", "security.txt");
+  if (existsSync(secTxtPath)) return;
+  mkdirSync(dirname(secTxtPath), { recursive: true });
+  writeFileSync(
+    secTxtPath,
+    [
+      "Contact: mailto:security@sorane.dev",
+      "Contact: https://github.com/sorane-dev/sorane.dev/security/advisories/new",
+      "Preferred-Languages: en, ja",
+      "Canonical: https://sorane.dev/.well-known/security.txt",
+      "Policy: https://sorane.dev/security.html",
+      "Expires: 2027-06-30T00:00:00Z",
+      "",
+    ].join("\n"),
+    "utf8",
+  );
+}
+
+function injectLocalSri(rootDir) {
+  const rootReal = realpathSync(rootDir);
+  const getAttr = (attrs, name) => {
+    const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+))`, "i").exec(attrs);
+    return m ? (m[1] ?? m[2] ?? m[3]) : undefined;
+  };
+  const hasAttr = (attrs, name) => new RegExp(`(?:^|\\s)${name}(?:\\s*=|\\s|$)`, "i").test(attrs);
+  const hashCache = new Map();
+  const sriFor = (pagePath, rawUrl) => {
+    const trimmed = rawUrl.trim();
+    if (!trimmed || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(trimmed)) return null;
+    const clean = trimmed.split(/[?#]/, 1)[0];
+    if (!clean || clean.includes("\\")) return null;
+    const candidate = clean.startsWith("/") ? resolve(rootReal, `.${clean}`) : resolve(dirname(pagePath), clean);
+    if (hashCache.has(candidate)) return hashCache.get(candidate);
+    try {
+      const real = realpathSync(candidate);
+      if (real !== rootReal && !real.startsWith(`${rootReal}/`)) {
+        hashCache.set(candidate, null);
+        return null;
+      }
+      if (!statSync(real).isFile()) {
+        hashCache.set(candidate, null);
+        return null;
+      }
+      const integrity = sha384Integrity(readFileSync(real));
+      hashCache.set(candidate, integrity);
+      return integrity;
+    } catch {
+      hashCache.set(candidate, null);
+      return null;
+    }
+  };
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith(".")) continue;
+      const full = join(dir, entry.name);
+      const lst = lstatSync(full);
+      if (lst.isSymbolicLink()) continue;
+      if (lst.isDirectory()) {
+        if (full === join(rootDir, "viewer-strict")) continue;
+        walk(full);
+      } else if (lst.isFile() && entry.name.endsWith(".html")) {
+        const original = readFileSync(full, "utf8");
+        let updated = original.replace(/<link\b([^>]*?)(\s*\/?)>/gi, (hit, attrs, close) => {
+          if (hasAttr(attrs, "integrity")) return hit;
+          const relTokens = (getAttr(attrs, "rel") ?? "").toLowerCase().split(/\s+/);
+          if (!relTokens.includes("stylesheet") && !relTokens.includes("modulepreload")) return hit;
+          const href = getAttr(attrs, "href");
+          const sri = href ? sriFor(full, href) : null;
+          if (!sri) return hit;
+          const extra = hasAttr(attrs, "crossorigin") ? ` integrity="${sri}"` : ` integrity="${sri}" crossorigin="anonymous"`;
+          return `<link${attrs}${extra}${close}>`;
+        });
+        updated = updated.replace(/<script\b([^>]*)>/gi, (hit, attrs) => {
+          if (hasAttr(attrs, "integrity")) return hit;
+          const src = getAttr(attrs, "src");
+          const sri = src ? sriFor(full, src) : null;
+          if (!sri) return hit;
+          const extra = hasAttr(attrs, "crossorigin") ? ` integrity="${sri}"` : ` integrity="${sri}" crossorigin="anonymous"`;
+          return `<script${attrs}${extra}>`;
+        });
+        if (updated !== original) writeFileSync(full, updated, "utf8");
+      }
+    }
+  };
+  walk(rootDir);
+}
+
+function updateSecurityHeaders() {
   const headersPath = join(distDir, "_headers");
-  const headers = readFileSync(headersPath, "utf8").replace(
+  let headers = readFileSync(headersPath, "utf8").replace(
     "Cache-Control: public, max-age=31536000, immutable",
     "Cache-Control: public, max-age=3600, must-revalidate",
   );
-  // Pages also serves viewer.html at its extensionless URL.
-  const viewerHeaders = ["/viewer.html", "/viewer"].map((path) => `${path}
+  if (!/^  Strict-Transport-Security:.*preload/m.test(headers)) {
+    headers = headers.replace(
+      /^  Strict-Transport-Security: max-age=\d+; includeSubDomains$/m,
+      "  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+    );
+  }
+  const viewerHeaders = ["/viewer-strict/index.html", "/viewer-strict/", "/viewer-strict"].map((path) => `${path}
   ! Content-Security-Policy
-  Content-Security-Policy: ${viewerPolicy}; frame-ancestors 'none'
+  Content-Security-Policy: ${VIEWER_STRICT_CSP}
   ! Referrer-Policy
   Referrer-Policy: no-referrer
   Cache-Control: no-cache, no-transform`).join("\n\n");
+  const viewerWorkerHeaders = `/viewer-strict/worker.js
+  ! Content-Security-Policy
+  Content-Security-Policy: ${VIEWER_STRICT_WORKER_CSP}
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache, no-transform`;
+  const securityTxtHeaders = `/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600`;
   const portalHeaders = [
     ["/.well-known/sorane-portal.json", 60],
     ["/data/onboarding-faq.json", 300],
@@ -220,7 +373,9 @@ function updateSecurityHeaders(viewerPolicy) {
   Cross-Origin-Resource-Policy: cross-origin
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600, must-revalidate`;
-  writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n\n${portalHeaders}\n\n${schemaHeaders}\n`, "utf8");
+  const extras = [viewerHeaders, viewerWorkerHeaders, portalHeaders, schemaHeaders];
+  if (!headers.includes("/.well-known/security.txt")) extras.unshift(securityTxtHeaders);
+  writeFileSync(headersPath, `${headers.trimEnd()}\n\n${extras.join("\n\n")}\n`, "utf8");
 }
 
 function installProcedurePortalAssets() {
@@ -492,6 +647,8 @@ installBuiltSuite("SORANE_TEXTBOOK_DIR", "textbook", "books/security", "security
 promoteBookLandingPage("books-security", "books/security");
 installBookRedirects();
 installPublishedSchemas();
-const viewerPolicy = await installVerifiedViewer();
-updateSecurityHeaders(viewerPolicy);
-console.log(`[postbuild] fingerprinted main.css?v=${cssHash}, installed viewer.html (${VIEWER_RELEASE}), and updated _headers`);
+await installVerifiedStrictViewer();
+installSecurityTxt();
+injectLocalSri(distDir);
+updateSecurityHeaders();
+console.log(`[postbuild] fingerprinted main.css?v=${cssHash}, installed viewer-strict (${VIEWER_RELEASE}), injected SRI, and updated _headers`);
