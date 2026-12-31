@@ -106,12 +106,12 @@ publication:
       part: Engineering
       title: Secure Coding Standard
       href: /security/engineering/chapters/04-secure-coding-standard.html
-      summary: Memory safety, strict CSP, bounded parsers, CDR, and zero-unsafe Rust rules.
+      summary: Memory safety, strict CSP, bounded parsers, CDR, zero-unsafe Rust rules, and test-first HITL/IdP substitutes (zero production bypass).
     - number: "05"
       part: AI Defense
       title: AI-Agile Vulnerability Remediation
       href: /security/ai-defense/chapters/05-ai-agile-remediation.html
-      summary: Continuous triage SLAs, 4-stage AI patch gates, and formally verified FEEL decision tables.
+      summary: Continuous triage SLAs, 4-stage AI patch gates, unattended E2E & post-deploy smoke rollback, and formally verified FEEL decision tables.
     - number: "06"
       part: AI Defense
       title: Agentic AI Security & Governance

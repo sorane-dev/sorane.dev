@@ -47,7 +47,7 @@ publication:
       part: Incident Response
       title: 42-Minute Machine-Speed Incident Response & AI Remediation
       href: /operations/incident-response/chapters/01-incident-response-42min.html
-      summary: Sigma triage, FEEL decision evaluation, isolated fork patching, 4-stage gate, Kill-on-Anomaly, EU CRA 24h/72h/14d reporting, and CSAF VEX (DLV-19, DLV-22).
+      summary: Sigma triage, FEEL decision evaluation, isolated fork patching, 4-stage gate with unattended E2E & post-deploy smoke rollback, Kill-on-Anomaly, EU CRA 24h/72h/14d reporting, and CSAF VEX (DLV-19, DLV-22).
     - number: "02"
       part: Crypto Ops
       title: Key Rotation, CBOM Drift, PQC Failover & Trust Anchors
@@ -67,7 +67,7 @@ publication:
     - label: Specification IR
       href: /operations/spec-ir.json
       format: JSON
-      description: Structured operational requirements (18 OPS-* IDs) and parent traceability.
+      description: Structured operational requirements (19 OPS-* IDs) and parent traceability.
     - label: Dependency Graph
       href: /operations/spec-graph.svg
       format: SVG
