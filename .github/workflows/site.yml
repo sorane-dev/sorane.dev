@@ -233,10 +233,10 @@ jobs:
           done
           if [ -f .work/sorane/scripts/build-textbook.sh ]; then
             for f in \
-              dist/textbook/toc.html \
-              dist/textbook/sorane-security-textbook.pdf \
-              dist/textbook/sorane-security-textbook.epub \
-              dist/textbook/llms-full.txt; do
+              dist/books/security/toc.html \
+              dist/books/security/sorane-security-textbook.pdf \
+              dist/books/security/sorane-security-textbook.epub \
+              dist/books/security/llms-full.txt; do
               test -s "$f" || { echo "missing or empty: $f" >&2; exit 1; }
             done
           fi
@@ -254,8 +254,8 @@ jobs:
           npm --prefix .work/sites sbom --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/build-sbom.json"
           node .work/sites/scripts/site-build-evidence.mjs prepare \
             --dist dist --name "Sorane" \
-            --source "github.com/sorane-dev/sites@bf19fa394d78e93868330cb53154fff21d46eaea" \
-            --source "github.com/sorane-dev/mark@33dd3b6028c14af6eb8b33af7f79bd8ddbb655a0" \
+            --source "github.com/sorane-dev/sites@f43ddad5486fdadd9204ac20875f29ada0c00448" \
+            --source "github.com/sorane-dev/mark@bba68db8e56af42cd1ef50085d37ab73c7ca38bc" \
             --hash-usage "Build-time asset, viewer, and manifest hashing (sorane.dev)" \
             --build-sbom "$RUNNER_TEMP/build-sbom.json" \
             --tls-observations portal/tls-observations.json
