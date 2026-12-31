@@ -5,7 +5,7 @@ description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SE
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
-  version: 1.1.0
+  version: 2.0.0-beta.1
   status: living
   tlp: CLEAR
   scope: Living Textbook · Informative (JA)
@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v1.1.0 / TLP:CLEAR): Redesigned as an O'Reilly-style A5 technical book (148mm × 210mm, 95 pages) with separate Cover & Colophon, larger visual typography, and cleaner running headers. Publishes Chapters 0–8 and Appendices A–C.
+    Living Textbook (v2.0.0-beta.1 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 142 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Preface and Part I (Chapters 1–4, including deep-dive token handling & cloud/secrets) are fully rewritten in long-form narrative prose; Parts II–IV are staged for upcoming v2.0 waves.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -30,18 +30,18 @@ publication:
       href: /security.html
       format: Normative Ref
   editions:
-    - group: Living Textbook (Full v1.1.0 · 日本語版)
+    - group: Living Textbook (v2.0.0-beta.1 · 日本語版)
       title: Online HTML Textbook & Table of Contents
       href: /books/security/toc.html
       format: WebPub · Japanese
-      badge: Living v1.1.0
+      badge: Living v2.0.0-beta.1
       description: Multi-chapter WebPub HTML textbook compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
-    - group: Living Textbook (Full v1.1.0 · 日本語版)
+    - group: Living Textbook (v2.0.0-beta.1 · 日本語版)
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible PDF compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
-    - group: Living Textbook (Full v1.1.0 · 日本語版)
+      description: Deterministic accessible A5 PDF (142 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
+    - group: Living Textbook (v2.0.0-beta.1 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
@@ -57,49 +57,64 @@ publication:
           href: /books/security/front-matter/chapters/00-colophon.html
     - number: "00"
       part: Preface
-      title: 第0章 本書の使い方と AI 時代のセキュア開発の前提
+      title: 第0章 PoC の壁を越え、運用できるセキュア開発へ
       href: /books/security/preface/chapters/00-preface.html
-      summary: Why Vibe-Coded PoCs stall before production operations, and how closing the loop with conventions and deterministic verifiers builds robust software as a process.
+      summary: Why Vibe-Coded PoCs stall before production operations, closing the loop with conventions and deterministic verifiers, and the v2.0 4-Part / 11-Chapter lifecycle map.
     - number: "01"
-      part: Foundations
-      title: 第1章 AI 時代の脅威モデルとセキュア・バイ・デザインの原則
-      href: /books/security/foundations/chapters/01-threat-model-and-verifier-loop.html
-      summary: Security Charter 3 principles, AGENTS.md + CI verifier loop, Conformance Tiers (Tier 1–3), trust-bounded DFD, and STRIDE matrix.
+      part: Part I · Architecture
+      title: 第1章 脅威モデリング、適合ティアと責任分界の設計
+      href: /books/security/part1-architecture/chapters/01-threat-modeling-and-governance.html
+      summary: Security Charter 3 principles, 60-minute trust-bounded DFD & STRIDE, Conformance Tiers (Tier 1–3), verifiable RFP requirements, shared responsibility, Waiver & ADR governance.
     - number: "02"
-      part: Foundations
-      title: 第2章 壊れないシステムアーキテクチャとデータ・認証・認可設計
-      href: /books/security/foundations/chapters/02-secure-architecture-and-auth.html
-      summary: Data minimization, TLP 2.0 classification, Crypto-Shredding, Passkeys/DPoP/ZSP, atomic authorization predicates, and negative authorization matrices.
+      part: Part I · Architecture
+      title: 第2章 データライフサイクル、プライバシーとマルチテナント設計
+      href: /books/security/part1-architecture/chapters/02-data-lifecycle-and-multitenancy.html
+      summary: Zero-Upload trade-offs, code-enforced TLP 2.0 & TTL, Crypto-Shredding pitfalls (search/DWH/cache/audit logs), and Pool+RLS vs Bridge vs Silo multi-tenant isolation.
     - number: "03"
-      part: Implementation
-      title: 第3章 モダン・セキュアコーディング実践 — 構造で脆弱性を封じる
-      href: /books/security/implementation/chapters/03-modern-secure-coding.html
-      summary: Compiler-enforced Rust invariants, Sans-IO, bounded parsers, CDR, Strict-CSP/SRI, SSRF/path/ReDoS guards, and 6 AI anti-patterns vs deterministic verifiers.
+      part: Part I · Architecture
+      title: 第3章 認証・セッション・認可のアーキテクチャ
+      href: /books/security/part1-architecture/chapters/03-authn-sessions-tokens-and-authz.html
+      summary: Passkeys vs AitM phishing, why omnipotent Bearer tokens fail (6 antipatterns & 5 principles: BFF+Cookie, strict jwtVerify, DPoP/mTLS, RFC 8693 Token Exchange, PKCE), ZSP/JIT, atomic authz predicates & negative matrix.
     - number: "04"
-      part: Supply Chain & Crypto
-      title: 第4章 暗号アジリティーと耐量子暗号（PQC）移行設計
-      href: /books/security/supply-chain-crypto/chapters/04-crypto-agility-and-pqc.html
-      summary: HNDL vs TNFL, profile-ID abstraction, banning classical co-wrapping, SignatureIntegrity vs TrustVerdict separation, zero-downtime rotation, and CBOM 3-stage sunset.
+      part: Part I · Architecture
+      title: 第4章 クラウド・ネットワーク境界・実行隔離とシークレット管理
+      href: /books/security/part1-architecture/chapters/04-cloud-network-isolation-and-secrets.html
+      summary: Zero-trust VPC/Private Endpoint/mTLS, default-deny Egress allowlisting, Workload Identity (OIDC/SPIFFE), Secret Manager & SecretString redaction, Wasm/Container/MicroVM/TEE isolation, and IaC policy gates.
     - number: "05"
-      part: Supply Chain & Crypto
-      title: 第5章 サプライチェーン防衛と再現可能ビルド
-      href: /books/security/supply-chain-crypto/chapters/05-supply-chain-and-ci.html
-      summary: 40-char SHA pinning, OIDC Trusted Publishing, Gitleaks/zizmor/OSV/cargo deny gates, SLSA Build L3 independent observer, SBOM/CBOM/VEX, and PQC release signing.
+      part: Part II · Engineering
+      title: 第5章 モダン・セキュアコーディング実践 — 構造で脆弱性を封じる
+      href: /books/security/part2-engineering/chapters/05-web-api-and-secure-coding.html
+      summary: Compiler-enforced Rust invariants, Sans-IO, bounded parsers, CDR, Strict-CSP/SRI, SSRF/path/ReDoS guards, and 6 AI anti-patterns vs deterministic verifiers (staged for Batch 2 rewrite).
     - number: "06"
-      part: AI Governance
-      title: 第6章 AI 駆動開発のガードレールとエージェント統治
-      href: /books/security/ai-governance/chapters/06-ai-guardrails-and-governance.html
-      summary: Enforceable AGENTS.md contracts, 5-layer defense for OWASP Agentic Top 10 (ASI01–ASI10), least-privilege MCP tool schemas, A2A auth, isolated forks, and Passkey HITL gates.
+      part: Part II · Engineering
+      title: 第6章 暗号アジリティーと耐量子暗号（PQC）移行設計
+      href: /books/security/part2-engineering/chapters/06-crypto-agility-and-pqc.html
+      summary: HNDL vs TNFL, profile-ID abstraction, banning classical co-wrapping, SignatureIntegrity vs TrustVerdict separation, zero-downtime rotation, and CBOM 3-stage sunset (staged for Batch 2 rewrite).
     - number: "07"
-      part: Verification & Synthesis
-      title: 第7章 敵対的テスト・ファジング・マシン速度の脆弱性対応
-      href: /books/security/verification-and-synthesis/chapters/07-adversarial-testing-and-remediation.html
-      summary: Adversarial fuzzing, test-first HITL/IdP substitutes (zero production bypass), post-deploy smoke rollback, 6-step AI remediation runbook, and formally verified FEEL decision table.
+      part: Part II · Engineering
+      title: 第7章 検証ループとテスト工学：ファジング、契約テスト、ゼロバイパス
+      href: /books/security/part2-engineering/chapters/07-verification-fuzzing-and-zero-bypass.html
+      summary: Adversarial fuzzing, contract & SemVer testing, and test-first HITL/IdP substitutes via DI with zero production bypass (staged for Batch 2 rewrite).
     - number: "08"
-      part: Verification & Synthesis
-      title: 第8章 総合ケーススタディ：セキュアシステムを一気通貫で設計する
-      href: /books/security/verification-and-synthesis/chapters/08-end-to-end-case-study.html
-      summary: Complete end-to-end platform architecture combining Conformance Tiers, zero-upload Wasm DFD, Sans-IO/CSP, PQC agility, SLSA L3, MCP governance, trade-off matrix, and ADRs.
+      part: Part III · Supply Chain & AI
+      title: 第8章 サプライチェーン防衛と再現可能ビルド
+      href: /books/security/part3-supply-chain-and-ai/chapters/08-supply-chain-and-reproducible-builds.html
+      summary: 40-char SHA pinning, OIDC Trusted Publishing, Gitleaks/zizmor/OSV/cargo deny gates, SLSA Build L3 independent observer, SBOM/CBOM/VEX, and PQC release signing (staged for Batch 3 rewrite).
+    - number: "09"
+      part: Part III · Supply Chain & AI
+      title: 第9章 AI 駆動開発のガードレールとエージェント統治
+      href: /books/security/part3-supply-chain-and-ai/chapters/09-ai-dev-governance-and-agentic-security.html
+      summary: Enforceable AGENTS.md contracts, 5-layer defense for OWASP Agentic Top 10 (ASI01–ASI10), least-privilege MCP tool schemas, A2A auth, isolated forks, and Passkey HITL gates (staged for Batch 3 rewrite).
+    - number: "10"
+      part: Part IV · Operations & Synthesis
+      title: 第10章 観測性、異常検知、マシン速度の修復とレジリエンス
+      href: /books/security/part4-operations-and-synthesis/chapters/10-observability-detection-remediation-and-resilience.html
+      summary: Post-deploy smoke tests & automatic rollback, 6-step machine-speed AI remediation runbook, and formally verified FEEL decision table (staged for Batch 4 expansion).
+    - number: "11"
+      part: Part IV · Operations & Synthesis
+      title: 第11章 総合ケーススタディ：セキュアシステムを一気通貫で設計する
+      href: /books/security/part4-operations-and-synthesis/chapters/11-end-to-end-case-study-and-adr.html
+      summary: Complete end-to-end platform architecture combining Conformance Tiers, zero-upload Wasm DFD, Sans-IO/CSP, PQC agility, SLSA L3, MCP governance, trade-off matrix, and ADRs (staged for Batch 4 rewrite).
     - number: "A"
       part: Appendix
       title: 付録 A 事業者向け設計レビュー・受入チェックリスト総覧
@@ -109,7 +124,7 @@ publication:
       part: Appendix
       title: 付録 B 全章 演習問題の解答・解説ガイド
       href: /books/security/appendix/chapters/91-exercise-solutions.html
-      summary: Model answers, common pitfalls, and grading criteria for all 9 exercises across Chapters 0–8.
+      summary: Model answers, common pitfalls, and grading criteria for exercises across Chapters 0–11 (including new Ch 2, Ch 3 Bearer token redesign, and Ch 4 cloud/Egress/secrets exercises).
     - number: "C"
       part: Appendix
       title: 付録 C 明日から使える即戦力テンプレート集
@@ -123,7 +138,7 @@ publication:
     - label: FEEL Decision Verification
       href: /books/security/decisions-verification.json
       format: JSON
-      description: Formal verification results for Chapter 7 triage decision table (zero overlaps, zero gaps, test-case parity).
+      description: Formal verification results for Chapter 10 triage decision table (zero overlaps, zero gaps, test-case parity).
     - label: Specification IR
       href: /books/security/spec-ir.json
       format: JSON
