@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical Living Textbook for architects and tech leads (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v2.0.0 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 194 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Complete v2.0.0 O'Reilly-style A5 Living Edition (148mm × 210mm, 194 pages): self-contained edition with all 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), ready-to-use templates (Appendix C), and recommended technical parameter baselines (Appendix D).
+    Living Textbook (v2.0.0 / TLP:CLEAR): Complete self-contained O'Reilly-style A5 technical book (148mm × 210mm, 203 pages), spanning 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), ready-to-use templates (Appendix C), and recommended technical parameter baselines (Appendix D).
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (194 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (203 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
     - group: Living Textbook (v2.0.0 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -86,7 +86,7 @@ publication:
       part: Part II · Engineering
       title: 第6章 暗号設計、暗号アジリティーと耐量子暗号（PQC）移行
       href: /books/security/part2-engineering/chapters/06-crypto-agility-and-pqc.html
-      summary: "AEAD + AD binding & nonce discipline, Argon2id/HKDF & CSPRNG, HNDL vs TNFL, 4 crypto-agility principles (no hardcoding, AND vs OR co-wrapping ban, Integrity vs Trust types), CBOM 3-stage sunset & practitioner FAQ."
+      summary: "AEAD + AD binding & nonce discipline, Argon2id/HKDF & CSPRNG, HNDL vs TNFL, 4 crypto-agility principles (no hardcoding, AND vs OR co-wrapping ban, Integrity vs Trust types), legacy migration patterns (3-stage irreversible password hash re-hash wrapping + pepper + dormant sunset, variable-length self-describing envelopes, prefix/dual-lookup blind indexes, RFC 4998 / B-LTA archive re-sealing), CBOM 3-stage sunset & practitioner FAQ."
     - number: "07"
       part: Part II · Engineering
       title: 第7章 検証ループとテスト工学：ファジング、契約テスト、ゼロバイパス
@@ -116,7 +116,7 @@ publication:
       part: Appendix
       title: 付録 A 事業者向け設計レビュー・受入チェックリスト総覧
       href: /books/security/appendix/chapters/90-vendor-review-checklist.html
-      summary: "8-phase, 40-item master acceptance checklist aligned 1-to-1 with Chapters 1–11 and full cross-reference matrix to SORANE-SEC-GL, SORANE-ARCH, SORANE-CODE, Appendix B, and pqc.sorane.dev."
+      summary: "8-phase, 40-item master acceptance checklist aligned 1-to-1 with Chapters 1–11 and cross-reference matrix to international & domestic primary standards (NIST, IETF RFC, OWASP, SLSA, CycloneDX, EU CRA/GDPR, Digital Agency DS series) and Appendix D parameter baselines."
     - number: "B"
       part: Appendix
       title: 付録 B 全章 演習問題の解答・解説ガイド
