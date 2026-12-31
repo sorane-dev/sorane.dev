@@ -1,7 +1,7 @@
 ---
 type: article
 title: AI-Driven Secure-by-Design Architecture & Engineering Textbook
-description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SEC-GL. Bridges the gap from PoC / Vibe Coding to production operations by closing the loop with conventions and deterministic verifiers as an engineering process.
+description: Self-contained Living Textbook in Japanese (SORANE-SEC-BOOK). Bridges the gap from PoC / Vibe Coding to production operations by closing the loop with conventions and deterministic verifiers as an engineering process.
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
@@ -12,9 +12,9 @@ publication:
   subtitle: AI駆動型セキュア設計・開発の教科書
   subtitle_lang: ja
   summary: >-
-    A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
+    A practical Living Textbook for architects and tech leads (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v2.0.0 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 191 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Complete v2.0.0 O'Reilly-style A5 Living Edition (148mm × 210mm, 191 pages): all 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), and ready-to-use templates (Appendix C).
+    Living Textbook (v2.0.0 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 194 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Complete v2.0.0 O'Reilly-style A5 Living Edition (148mm × 210mm, 194 pages): self-contained edition with all 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), ready-to-use templates (Appendix C), and recommended technical parameter baselines (Appendix D).
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -26,9 +26,6 @@ publication:
     - label: Download EPUB
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
-    - label: Parent Guideline (SEC-GL)
-      href: /security.html
-      format: Normative Ref
   editions:
     - group: Living Textbook (v2.0.0 · 日本語版)
       title: Online HTML Textbook & Table of Contents
@@ -40,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (191 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (194 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
     - group: Living Textbook (v2.0.0 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -130,6 +127,11 @@ publication:
       title: 付録 C 明日から使える即戦力テンプレート集
       href: /books/security/appendix/chapters/92-ready-to-use-templates.html
       summary: Copy-pasteable AGENTS.md, SHA-pinned GitHub Actions security CI, TypeScript negative authz matrix, Rust Sans-IO/fuzz harness, security ADR, and expiring Waiver YAML.
+    - number: "D"
+      part: Appendix
+      title: 付録 D 推奨技術パラメータ基準シート
+      href: /books/security/appendix/chapters/93-parameter-baseline.html
+      summary: "Self-contained recommended technical parameter baselines: AuthN/token TTLs (D.1), Crypto/TLS/PQC suites (D.2), and parser/supply-chain/operations limits (D.3)."
   artifacts:
     - label: llms-full.txt
       href: /books/security/llms-full.txt
@@ -149,7 +151,7 @@ publication:
       description: Zero-warning gov-accessible lint report.
 ---
 
-## Companion Normative Specifications
+## Related Resources
 
 - **[All Sorane Books & Living Textbooks](/books.html)** — Browse the growing shelf of Sorane books published under `/books/`.
 - **[AI-Driven Secure-by-Design Guidelines (`SORANE-SEC-GL`)](/security.html)** — Normative requirements (`SEC-*`), deliverables (`DLV-01..23`), and Appendix B concrete parameter sheet.
