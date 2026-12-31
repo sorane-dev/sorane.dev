@@ -5,7 +5,7 @@ description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SE
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
-  version: 2.0.0-beta.4
+  version: 2.0.0
   status: living
   tlp: CLEAR
   scope: Living Textbook · Informative (JA)
@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v2.0.0-beta.4 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 178 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Preface and Parts I–III (Chapters 1–9: Architecture, Tokens, Cloud/Secrets, Web/API/Rust, Crypto/PQC, Verification, Supply Chain/SLSA, and AI/Agentic Governance) are fully rewritten in long-form narrative prose; Part IV (Chapters 10–11) is staged for the final v2.0 wave.
+    Living Textbook (v2.0.0 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 191 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Complete v2.0.0 O'Reilly-style A5 Living Edition (148mm × 210mm, 191 pages): all 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), and ready-to-use templates (Appendix C).
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -30,18 +30,18 @@ publication:
       href: /security.html
       format: Normative Ref
   editions:
-    - group: Living Textbook (v2.0.0-beta.4 · 日本語版)
+    - group: Living Textbook (v2.0.0 · 日本語版)
       title: Online HTML Textbook & Table of Contents
       href: /books/security/toc.html
       format: WebPub · Japanese
-      badge: Living v2.0.0-beta.4
+      badge: Living v2.0.0
       description: Multi-chapter WebPub HTML textbook compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
-    - group: Living Textbook (v2.0.0-beta.4 · 日本語版)
+    - group: Living Textbook (v2.0.0 · 日本語版)
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (178 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
-    - group: Living Textbook (v2.0.0-beta.4 · 日本語版)
+      description: Deterministic accessible A5 PDF (191 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
+    - group: Living Textbook (v2.0.0 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
@@ -109,22 +109,22 @@ publication:
       part: Part IV · Operations & Synthesis
       title: 第10章 観測性、異常検知、マシン速度の修復とレジリエンス
       href: /books/security/part4-operations-and-synthesis/chapters/10-observability-detection-remediation-and-resilience.html
-      summary: Post-deploy smoke tests & automatic rollback, 6-step machine-speed AI remediation runbook, and formally verified FEEL decision table (staged for Batch 4 expansion).
+      summary: "Allowlisted structured JSON audit logs & cross-account WORM, Sigma behavioral detection & alert-fatigue rules, negative-probe smoke tests & rollback, 6-step AI remediation, formally verified FEEL table, Kill Switches, immutable backups & PSIRT/CRA/VEX."
     - number: "11"
       part: Part IV · Operations & Synthesis
-      title: 第11章 総合ケーススタディ：セキュアシステムを一気通貫で設計する
+      title: 第11章 総合ケーススタディ、アーキテクチャ判断（ADR）とガバナンス
       href: /books/security/part4-operations-and-synthesis/chapters/11-end-to-end-case-study-and-adr.html
-      summary: Complete end-to-end platform architecture combining Conformance Tiers, zero-upload Wasm DFD, Sans-IO/CSP, PQC agility, SLSA L3, MCP governance, trade-off matrix, and ADRs (staged for Batch 4 rewrite).
+      summary: "End-to-end Zone A–E platform synthesis, 10-chapter verifier matrix, 6 architect trade-offs, complete ADR-0007 example, Waiver hygiene, blameless postmortems, regulatory crosswalk (DS/SSDF/SLSA/OWASP/CRA/GDPR), and Capstone Exercise 11.1."
     - number: "A"
       part: Appendix
       title: 付録 A 事業者向け設計レビュー・受入チェックリスト総覧
       href: /books/security/appendix/chapters/90-vendor-review-checklist.html
-      summary: 6-phase, 30-item master acceptance checklist and cross-reference matrix to SORANE-SEC-GL, SORANE-ARCH, SORANE-CODE, Appendix B, and pqc.sorane.dev.
+      summary: "8-phase, 40-item master acceptance checklist aligned 1-to-1 with Chapters 1–11 and full cross-reference matrix to SORANE-SEC-GL, SORANE-ARCH, SORANE-CODE, Appendix B, and pqc.sorane.dev."
     - number: "B"
       part: Appendix
       title: 付録 B 全章 演習問題の解答・解説ガイド
       href: /books/security/appendix/chapters/91-exercise-solutions.html
-      summary: Model answers, common pitfalls, and grading criteria for exercises across Chapters 0–11 (including new Ch 2, Ch 3 Bearer token redesign, and Ch 4 cloud/Egress/secrets exercises).
+      summary: "Model answers, common pitfalls, and grading criteria for all 12 exercises across Chapters 0–11 (including Bearer token redesign, cloud/Egress/secrets, RAG ACL, and深夜 incident/resilience exercises)."
     - number: "C"
       part: Appendix
       title: 付録 C 明日から使える即戦力テンプレート集
