@@ -87,11 +87,20 @@ jobs:
           SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
           bash .work/sorane/scripts/build-manual.sh "$RUNNER_TEMP/manual"
 
-      - name: Build AI-Driven Secure-by-Design Guidelines & Slide Deck (HTML + PDF/A-3b+UA-1 + EPUB 3.3 + Slides)
+      - name: Build AI-Driven Secure-by-Design Guidelines & Slide Deck (EN + JA, HTML + PDF/A-3b+UA-1 + EPUB 3.3 + Slides)
         run: |
           SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
           SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
           bash .work/sorane/scripts/build-security-standard.sh "$RUNNER_TEMP/security-standard"
+
+      - name: Build Subordinate Normative Specifications (SORANE-ARCH & SORANE-CODE)
+        run: |
+          SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
+          SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
+          bash .work/sorane/scripts/build-architecture.sh "$RUNNER_TEMP/architecture"
+          SORANE_RENDER_BIN="$PWD/.work/mark/target/debug/sorane-render" \
+          SORANE_TYPESET_BIN="$PWD/.work/typeset/target/debug/sorane-typeset" \
+          bash .work/sorane/scripts/build-coding-practice.sh "$RUNNER_TEMP/coding-practice"
 
       - name: Install dependencies, validate OKF, and build site
         run: |
@@ -99,6 +108,8 @@ jobs:
           npm run validate
           SORANE_MANUAL_DIR="$RUNNER_TEMP/manual" \
           SORANE_SECURITY_DIR="$RUNNER_TEMP/security-standard" \
+          SORANE_ARCH_DIR="$RUNNER_TEMP/architecture" \
+          SORANE_CODE_DIR="$RUNNER_TEMP/coding-practice" \
           npm run build
 
       - name: Verify build outputs
@@ -118,6 +129,20 @@ jobs:
             dist/security/sorane-security-standard.epub \
             dist/security/slides/index.html \
             dist/security/slides/sorane-security-slides.pdf \
+            dist/security/ja/toc.html \
+            dist/security/ja/sorane-security-standard.pdf \
+            dist/security/ja/slides/index.html \
+            dist/security/ja/slides/sorane-security-slides.pdf \
+            dist/architecture.html \
+            dist/architecture/toc.html \
+            dist/architecture/spec-ir.json \
+            dist/architecture/sorane-architecture.pdf \
+            dist/architecture/sorane-architecture.epub \
+            dist/coding-practice.html \
+            dist/coding-practice/toc.html \
+            dist/coding-practice/spec-ir.json \
+            dist/coding-practice/sorane-coding-practice.pdf \
+            dist/coding-practice/sorane-coding-practice.epub \
             dist/data/product-faq.json \
             dist/data/onboarding-faq.json \
             dist/.well-known/sorane-portal.json; do

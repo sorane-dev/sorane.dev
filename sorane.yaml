@@ -50,6 +50,8 @@ docs:
     - about.html
     - manual.html
     - security.html
+    - architecture.html
+    - coding-practice.html
     - apps.html
     - samples.html
     - send.html
