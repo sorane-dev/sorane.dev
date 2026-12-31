@@ -124,7 +124,7 @@ publication:
       part: Appendix
       title: 付録 B 全章 演習問題の解答・解説ガイド
       href: /books/security/appendix/chapters/91-exercise-solutions.html
-      summary: "Model answers, common pitfalls, and grading criteria for all 12 exercises across Chapters 0–11 (including Bearer token redesign, cloud/Egress/secrets, RAG ACL, and深夜 incident/resilience exercises)."
+      summary: "Model answers, common pitfalls, and grading criteria for all 12 exercises across Chapters 0–11 (including Bearer token redesign, cloud/Egress/secrets, RAG ACL, and late-night incident/resilience exercises)."
     - number: "C"
       part: Appendix
       title: 付録 C 明日から使える即戦力テンプレート集
