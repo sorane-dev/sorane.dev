@@ -95,6 +95,39 @@ build:
         - label: EPUB 3.3
           href: sorane-manual.epub
           format: EPUB
+        - label: 日本語版
+          href: ja/toc.html
+          format: JA
+    - id: manual-ja
+      source_env: SORANE_MANUAL_DIR
+      source_dir: ../sorane/dist/manual
+      source_subdir: ja
+      mount_path: manual/ja
+      landing_href: /manual.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-manual.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-manual.epub
+          format: EPUB
+        - label: English
+          href: /manual/toc.html
+          format: EN
+    - id: mark
+      source_env: SORANE_MARK_GUIDE_DIR
+      source_dir: ../sorane/dist/mark-guide
+      mount_path: mark
+      landing_href: /mark.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-mark-guide.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-mark-guide.epub
+          format: EPUB
     - id: architecture
       source_env: SORANE_ARCH_DIR
       source_dir: ../sorane/dist/architecture
@@ -120,6 +153,32 @@ build:
           format: PDF
         - label: EPUB 3.3
           href: sorane-coding-practice.epub
+          format: EPUB
+    - id: operations
+      source_env: SORANE_OPS_DIR
+      source_dir: ../sorane/dist/operations
+      mount_path: operations
+      landing_href: /operations.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-operations.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-operations.epub
+          format: EPUB
+    - id: integration
+      source_env: SORANE_INTEGRATION_DIR
+      source_dir: ../sorane/dist/integration
+      mount_path: integration
+      landing_href: /integration.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-integration.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-integration.epub
           format: EPUB
 
 docs:

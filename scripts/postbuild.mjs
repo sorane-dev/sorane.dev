@@ -330,6 +330,11 @@ function installBuiltCodingPractice() {
 }
 
 function installBuiltSuite(envVar, defaultRel, destSubdir, label) {
+  const dest = join(distDir, destSubdir);
+  if (isAlreadyMountedByBookReader(dest)) {
+    console.log(`[postbuild] /${destSubdir}/ already mounted with soraneSites Book Reader — keeping wrapped chapters`);
+    return true;
+  }
   const candidates = [
     process.env[envVar],
     join(process.cwd(), "..", "sorane", "dist", defaultRel),
@@ -339,7 +344,6 @@ function installBuiltSuite(envVar, defaultRel, destSubdir, label) {
     console.log(`[postbuild] no prebuilt ${label} found (set ${envVar} to bundle /${destSubdir}/)`);
     return false;
   }
-  const dest = join(distDir, destSubdir);
   rmSync(dest, { recursive: true, force: true });
   cpSync(source, dest, { recursive: true });
   console.log(`[postbuild] installed built ${label} from ${source} -> dist/${destSubdir}/`);
