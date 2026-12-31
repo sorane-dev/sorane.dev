@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical Living Textbook for architects and tech leads (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v2.0.0 / TLP:CLEAR): Complete self-contained O'Reilly-style A5 technical book (148mm × 210mm, 207 pages), spanning 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), ready-to-use templates (Appendix C), and recommended technical parameter baselines (Appendix D).
+    Living Textbook (v2.0.0 / TLP:CLEAR): Complete self-contained O'Reilly-style A5 technical book (148mm × 210mm, 223 pages), spanning 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), ready-to-use templates (Appendix C), recommended technical parameter baselines (Appendix D), and a 98-term quick-reference glossary (Appendix E).
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (207 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (223 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
     - group: Living Textbook (v2.0.0 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -132,6 +132,11 @@ publication:
       title: 付録 D 推奨技術パラメータ基準シート
       href: /books/security/appendix/chapters/93-parameter-baseline.html
       summary: "Self-contained recommended technical parameter baselines: AuthN/token TTLs (D.1), Crypto/TLS/PQC suites (D.2), and parser/supply-chain/operations limits (D.3)."
+    - number: "E"
+      part: Appendix
+      title: 付録 E 用語・攻撃手法クイックリファレンス
+      href: /books/security/appendix/chapters/94-glossary.html
+      summary: "98-term categorized quick-reference glossary (Attacks, AuthN/AuthZ, Web/API/Verification, Cloud/Data/Governance, Crypto/PQC, Supply Chain/AI/Operations) for offline PDF/EPUB and study-group lookup."
   artifacts:
     - label: llms-full.txt
       href: /books/security/llms-full.txt
