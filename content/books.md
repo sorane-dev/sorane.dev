@@ -15,7 +15,7 @@ A self-contained practical textbook for architects and tech leads, structured wi
 
 - **[Book Overview & Chapter Index](/books/security/)**
 - **[Read Online (WebPub TOC)](/books/security/toc.html)**
-- **[Download PDF (`PDF/A-3b + UA-1`, A5, 203 pages)](/books/security/sorane-security-textbook.pdf)**
+- **[Download PDF (`PDF/A-3b + UA-1`, A5, 223 pages)](/books/security/sorane-security-textbook.pdf)**
 - **[Download EPUB (`EPUB 3.3`)](/books/security/sorane-security-textbook.epub)**
 - **[AI Context (`llms-full.txt`)](/books/security/llms-full.txt)** · **[FEEL Verification JSON](/books/security/decisions-verification.json)**
 
