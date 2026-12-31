@@ -5,7 +5,7 @@ description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SE
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
-  version: 2.0.0-beta.3
+  version: 2.0.0-beta.4
   status: living
   tlp: CLEAR
   scope: Living Textbook · Informative (JA)
@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v2.0.0-beta.3 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 165 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Preface, Part I (Chapters 1–4), and Part II (Chapters 5–7: Web/API/Rust, Crypto/PQC, and Verification Engineering) are fully rewritten in long-form narrative prose; Parts III–IV are staged for upcoming v2.0 waves.
+    Living Textbook (v2.0.0-beta.4 / TLP:CLEAR): O'Reilly-style A5 technical book (148mm × 210mm, 178 pages), reorganized into 4 Parts (Preface + Chapters 1–11 + Appendices A–C). Preface and Parts I–III (Chapters 1–9: Architecture, Tokens, Cloud/Secrets, Web/API/Rust, Crypto/PQC, Verification, Supply Chain/SLSA, and AI/Agentic Governance) are fully rewritten in long-form narrative prose; Part IV (Chapters 10–11) is staged for the final v2.0 wave.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -30,18 +30,18 @@ publication:
       href: /security.html
       format: Normative Ref
   editions:
-    - group: Living Textbook (v2.0.0-beta.3 · 日本語版)
+    - group: Living Textbook (v2.0.0-beta.4 · 日本語版)
       title: Online HTML Textbook & Table of Contents
       href: /books/security/toc.html
       format: WebPub · Japanese
-      badge: Living v2.0.0-beta.3
+      badge: Living v2.0.0-beta.4
       description: Multi-chapter WebPub HTML textbook compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
-    - group: Living Textbook (v2.0.0-beta.3 · 日本語版)
+    - group: Living Textbook (v2.0.0-beta.4 · 日本語版)
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (165 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
-    - group: Living Textbook (v2.0.0-beta.3 · 日本語版)
+      description: Deterministic accessible A5 PDF (178 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
+    - group: Living Textbook (v2.0.0-beta.4 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
@@ -97,14 +97,14 @@ publication:
       summary: "3-tier verification pyramid, cargo-fuzz & fast-check property-based testing, JSON Schema contract testing, flaky test determinism, DI composition roots (zero bypass), AI test-weakening defenses & mutation testing."
     - number: "08"
       part: Part III · Supply Chain & AI
-      title: 第8章 サプライチェーン防衛と再現可能ビルド
+      title: 第8章 ソフトウェアサプライチェーン防衛と再現可能ビルド
       href: /books/security/part3-supply-chain-and-ai/chapters/08-supply-chain-and-reproducible-builds.html
-      summary: 40-char SHA pinning, OIDC Trusted Publishing, Gitleaks/zizmor/OSV/cargo deny gates, SLSA Build L3 independent observer, SBOM/CBOM/VEX, and PQC release signing (staged for Batch 3 rewrite).
+      summary: "4-stage supply-chain threat model, 40-char SHA pinning, pull_request_target script-injection defense, OIDC Trusted Publishing, dependency cooldown, cargo deny & expiring Waivers, reproducible builds, SLSA L3 Observer, SBOM/CBOM/VEX & PQC signing."
     - number: "09"
       part: Part III · Supply Chain & AI
-      title: 第9章 AI 駆動開発のガードレールとエージェント統治
+      title: 第9章 AI 駆動開発の統治と Agentic AI システムのセキュリティ
       href: /books/security/part3-supply-chain-and-ai/chapters/09-ai-dev-governance-and-agentic-security.html
-      summary: Enforceable AGENTS.md contracts, 5-layer defense for OWASP Agentic Top 10 (ASI01–ASI10), least-privilege MCP tool schemas, A2A auth, isolated forks, and Passkey HITL gates (staged for Batch 3 rewrite).
+      summary: "Separating AI-for-Dev (AGENTS.md, isolated workspaces, ZDR/TLP, HITL) from Product Agentic AI (Prompt Injection limits, RAG pre-retrieval ACL & poisoning, OWASP ASI01–ASI10 5-layer defense, MCP handler re-verification, Tool Poisoning, AI BOM, A2A downscoping)."
     - number: "10"
       part: Part IV · Operations & Synthesis
       title: 第10章 観測性、異常検知、マシン速度の修復とレジリエンス
