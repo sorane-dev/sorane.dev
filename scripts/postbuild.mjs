@@ -215,7 +215,12 @@ function updateSecurityHeaders(viewerPolicy) {
   Cross-Origin-Resource-Policy: cross-origin
   Access-Control-Allow-Origin: https://send.sorane.dev
   Cache-Control: public, max-age=${maxAge}, must-revalidate`).join("\n\n");
-  writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n\n${portalHeaders}\n`, "utf8");
+  const schemaHeaders = `/schemas/*
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, must-revalidate`;
+  writeFileSync(headersPath, `${headers.trimEnd()}\n\n${viewerHeaders}\n\n${portalHeaders}\n\n${schemaHeaders}\n`, "utf8");
 }
 
 function installProcedurePortalAssets() {
@@ -324,6 +329,89 @@ function installBuiltCodingPractice() {
   return true;
 }
 
+function installBuiltSuite(envVar, defaultRel, destSubdir, label) {
+  const candidates = [
+    process.env[envVar],
+    join(process.cwd(), "..", "sorane", "dist", defaultRel),
+  ].filter(Boolean);
+  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
+  if (!source) {
+    console.log(`[postbuild] no prebuilt ${label} found (set ${envVar} to bundle /${destSubdir}/)`);
+    return false;
+  }
+  const dest = join(distDir, destSubdir);
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(source, dest, { recursive: true });
+  console.log(`[postbuild] installed built ${label} from ${source} -> dist/${destSubdir}/`);
+  return true;
+}
+
+function installPublishedSchemas() {
+  const sources = [
+    {
+      repo: "sorane-dev/mark",
+      dir: [process.env.SORANE_MARK_SCHEMAS_DIR, join(process.cwd(), "..", "mark", "schemas")].find(
+        (d) => d && existsSync(d),
+      ),
+      filter: (fn) => fn.endsWith(".schema.json"),
+    },
+    {
+      repo: "sorane-dev/xml",
+      dir: [process.env.SORANE_XML_SCHEMAS_DIR, join(process.cwd(), "..", "xml", "schemas")].find(
+        (d) => d && existsSync(d),
+      ),
+      filter: (fn) => fn.endsWith(".schema.json"),
+    },
+    {
+      repo: "sorane-dev/send",
+      dir: [process.env.SORANE_SEND_SCHEMAS_DIR, join(process.cwd(), "..", "send", "docs", "schemas")].find(
+        (d) => d && existsSync(d),
+      ),
+      filter: (fn) => fn.endsWith(".schema.json") || fn.endsWith(".openapi.json"),
+    },
+  ];
+
+  const outDir = join(distDir, "schemas");
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+
+  const catalog = [];
+  const seen = new Set();
+  for (const src of sources) {
+    if (!src.dir) {
+      console.log(`[postbuild] schema source directory not present for ${src.repo} (skipping)`);
+      continue;
+    }
+    for (const fn of readdirSync(src.dir).sort()) {
+      if (!src.filter(fn)) continue;
+      if (seen.has(fn)) {
+        throw new Error(`Duplicate published schema filename detected: ${fn}`);
+      }
+      seen.add(fn);
+      const raw = readFileSync(join(src.dir, fn), "utf8");
+      const parsed = JSON.parse(raw);
+      writeFileSync(join(outDir, fn), raw, "utf8");
+      catalog.push({
+        file: fn,
+        url: `https://sorane.dev/schemas/${fn}`,
+        id: parsed.$id ?? null,
+        title: parsed.title ?? parsed.info?.title ?? fn,
+        format: parsed.openapi ? `OpenAPI ${parsed.openapi}` : (parsed.$schema ?? "JSON Schema"),
+        source_repo: src.repo,
+        sha256: sha256Hex(raw),
+      });
+    }
+  }
+
+  writeFileSync(
+    join(outDir, "index.json"),
+    JSON.stringify({ schema_version: 1, count: catalog.length, schemas: catalog }, null, 2) + "\n",
+    "utf8",
+  );
+  console.log(`[postbuild] installed ${catalog.length} validated schemas -> dist/schemas/`);
+  return catalog.length;
+}
+
 const cssHash = sha256Hex(readFileSync(join(distDir, "assets", "main.css"))).slice(0, 8);
 rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
@@ -333,6 +421,10 @@ installBuiltManual();
 installBuiltSecurityGuidelines();
 installBuiltArchitecture();
 installBuiltCodingPractice();
+installBuiltSuite("SORANE_MARK_GUIDE_DIR", "mark-guide", "mark", "mark guide");
+installBuiltSuite("SORANE_OPS_DIR", "operations", "operations", "operations runbook");
+installBuiltSuite("SORANE_INTEGRATION_DIR", "integration", "integration", "integration guide");
+installPublishedSchemas();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);
 console.log(`[postbuild] fingerprinted main.css?v=${cssHash}, installed viewer.html (${VIEWER_RELEASE}), and updated _headers`);
