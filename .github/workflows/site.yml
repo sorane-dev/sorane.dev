@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sorane
-          ref: main
+          ref: afb592a44c076f803be5cd170b309fcc3dc491c5 # main
           path: .work/sorane
           persist-credentials: false
 
@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/mark
-          ref: main
+          ref: 33dd3b6028c14af6eb8b33af7f79bd8ddbb655a0 # main
           path: .work/mark
           persist-credentials: false
 
@@ -48,15 +48,23 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/typeset
-          ref: main
+          ref: 7643f598cb8a362c364f1b0ff0d4afc55c96b8c2 # main
           path: .work/typeset
+          persist-credentials: false
+
+      - name: Check out soraneSites tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/sites
+          ref: bf19fa394d78e93868330cb53154fff21d46eaea # main
+          path: .work/sites
           persist-credentials: false
 
       - name: Check out sorane-xml schemas
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/xml
-          ref: main
+          ref: b27c5d5f92ca4c82464c0afcdbc92ba64703101f # main
           path: .work/xml
           sparse-checkout: schemas
           persist-credentials: false
@@ -65,7 +73,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/send
-          ref: main
+          ref: 21acdfa1045fca424efc6f19da436abd5e196b8a # main
           path: .work/send
           sparse-checkout: docs/schemas
           persist-credentials: false
@@ -159,7 +167,11 @@ jobs:
         run: |
           for f in \
             dist/index.html \
-            dist/viewer.html \
+            dist/.well-known/security.txt \
+            dist/viewer-strict/index.html \
+            dist/viewer-strict/worker.js \
+            dist/viewer-strict/manifest.json \
+            dist/viewer-strict/SHA256SUMS.txt \
             dist/schemas.html \
             dist/schemas/index.json \
             dist/schemas/sorane-mark.toml.schema.json \
@@ -219,6 +231,34 @@ jobs:
             dist/.well-known/sorane-portal.json; do
             test -s "$f" || { echo "missing or empty: $f" >&2; exit 1; }
           done
+          if [ -f .work/sorane/scripts/build-textbook.sh ]; then
+            for f in \
+              dist/textbook/toc.html \
+              dist/textbook/sorane-security-textbook.pdf \
+              dist/textbook/sorane-security-textbook.epub \
+              dist/textbook/llms-full.txt; do
+              test -s "$f" || { echo "missing or empty: $f" >&2; exit 1; }
+            done
+          fi
+          ! grep -Fq 'cloudflareinsights' dist/_headers
+          grep -Eq '^  Strict-Transport-Security: .*preload' dist/_headers
+          grep -Fq '/viewer-strict/worker.js' dist/_headers
+
+      - name: Verify Strict-CSP viewer bundle
+        run: |
+          npm ci --prefix .work/sites
+          node --conditions=sorane-source .work/sites/packages/cli/src/main.ts verify-viewer dist/viewer-strict --json
+
+      - name: Generate SBOM, CBOM and deploy manifest
+        run: |
+          npm --prefix .work/sites sbom --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/build-sbom.json"
+          node .work/sites/scripts/site-build-evidence.mjs prepare \
+            --dist dist --name "Sorane" \
+            --source "github.com/sorane-dev/sites@bf19fa394d78e93868330cb53154fff21d46eaea" \
+            --source "github.com/sorane-dev/mark@33dd3b6028c14af6eb8b33af7f79bd8ddbb655a0" \
+            --hash-usage "Build-time asset, viewer, and manifest hashing (sorane.dev)" \
+            --build-sbom "$RUNNER_TEMP/build-sbom.json" \
+            --tls-observations portal/tls-observations.json
 
       - name: Upload built site artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -226,6 +266,7 @@ jobs:
           name: sorane-dev-site
           path: dist
           if-no-files-found: error
+          include-hidden-files: true
 
   dispatch-deploy:
     name: Trigger sorane-dev/sites Pages deploy
@@ -269,3 +310,105 @@ jobs:
   security-triad:
     uses: sorane-dev/sorane/.github/workflows/reusable-security-triad.yml@e22c6a30dc8d033019f79d2e0da8242a26c468f4
 
+
+  provenance:
+    name: Sign the site build
+    needs: [build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+    with:
+      watch-jobs: Build manual and site
+      artifacts-filter: sorane-dev-site
+      build-from-source: false
+      version: v0.1.2
+
+  verify:
+    name: Verify signed build provenance
+    needs: [build, provenance]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out sorane.dev
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out soraneSites tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/sites
+          ref: bf19fa394d78e93868330cb53154fff21d46eaea # main
+          path: .work/sites
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Download built site artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sorane-dev-site
+          path: dist
+
+      - name: Download signed provenance
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: slsa-attestations
+          path: ${{ runner.temp }}/slsa-attestations
+
+      - name: Verify the signed SLSA Build Level 3 provenance
+        uses: slsa-framework/actions/verify/build@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+        with:
+          version: v0.1.2
+          attestation: ${{ runner.temp }}/slsa-attestations/provenance.intoto.json
+          artifacts: dist/build-evidence/site-manifest.json
+          expected-source: github.com/sorane-dev/sorane.dev
+          expected-branch: main
+          trusted-builders: https://github.com/sorane-dev/sorane.dev/.github/workflows/site.yml@refs/heads/main
+          signer: sigstore::https://token.actions.githubusercontent.com::https://github.com/slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a
+          level: "3"
+
+      - name: Check the signed commit and every file selected for deployment
+        run: |
+          attestation="$RUNNER_TEMP/slsa-attestations/provenance.intoto.json"
+          jq -er '.dsseEnvelope.payload | @base64d' "$attestation" |
+            jq -e --arg commit "$GITHUB_SHA" '.predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit == $commit'
+          node .work/sites/scripts/site-build-evidence.mjs verify \
+            --dist dist \
+            --source "github.com/sorane-dev/sites@bf19fa394d78e93868330cb53154fff21d46eaea" \
+            --source "github.com/sorane-dev/mark@33dd3b6028c14af6eb8b33af7f79bd8ddbb655a0"
+          cp "$attestation" dist/build-evidence/site-provenance.intoto.jsonl
+
+      - name: Deploy to Cloudflare Pages (if token configured)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN not set; skipping Pages deploy and public asset comparison"
+            exit 0
+          fi
+          npm ci --prefix .work/sites
+          .work/sites/node_modules/.bin/wrangler pages deploy dist --project-name sorane --branch main
+          check_asset() {
+            local path="$1"
+            for attempt in {1..6}; do
+              if curl --fail --silent --show-error --max-time 15 "https://sorane.dev/$path" |
+                cmp -s - "dist/$path"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 6 ]; then sleep 3; fi
+            done
+            echo "Public asset does not match the build: $path" >&2
+            return 1
+          }
+          for path in .well-known/security.txt viewer-strict/index.html viewer-strict/worker.js viewer-strict/manifest.json build-evidence/site-manifest.json build-evidence/site-provenance.intoto.jsonl build-evidence/sbom.json build-evidence/build-sbom.json build-evidence/cbom.json; do
+            check_asset "$path"
+          done
