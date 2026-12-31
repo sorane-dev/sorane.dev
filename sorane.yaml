@@ -49,9 +49,13 @@ docs:
     - section: Projects
     - about.html
     - manual.html
+    - mark.html
+    - schemas.html
     - security.html
     - architecture.html
     - coding-practice.html
+    - operations.html
+    - integration.html
     - apps.html
     - samples.html
     - send.html
