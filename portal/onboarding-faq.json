@@ -1,5 +1,5 @@
 {
-  "version": "3f05e2b58756",
+  "version": "fcb88002ac54",
   "entries": [
     {
       "id": "faq-sorane-committer-vc",
@@ -413,6 +413,490 @@
         {
           "resource": ".github/workflows/ci.yml",
           "title": "sorane workspace CI"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-arch-tiers",
+      "page": "セキュリティガイドライン：原則・構成・IAM・セキュアコーディング",
+      "question": "SORANE-SEC-GL の規範性（Normative / Informative）と適合ティア（Tier 1〜3）・セキュリティ憲章の原則は？",
+      "answer": "sorane-dev 配下のリポジトリでは各章の :::requirement とポリシー台帳を内部規範（Normative、RFC 2119 / RFC 8174 の MUST / SHALL / SHOULD / MAY）として適用し、外部組織は参考指針（Informative）として活用できます。過剰設計を防ぐため適合範囲を 3 ティアに分類し、Tier 1（高保証サービス・認証・E2EE・AI/MCP 基盤）は原則全 MUST を適用、Tier 2（コアライブラリ・ローカル CLI・Wasm モジュール）はメモリ安全・境界付きパーサ・CDR・ファジングとサプライチェーン統制を厳格適用（暗号要件は暗号実装モジュールのみ）、Tier 3（静的公開サイト・下流統合製品）は Strict-CSP・HSTS preload・SHA-384 SRI・security.txt・CI SHA 固定・来歴検証を適用します。セキュリティ憲章の中核は①データ最小化・ローカル完結（ゼロアップロード）、②コンテンツは実行しない（スキーマ検証・CDR 徹底）、③マシン速度防御と暗号アジリティー、の 3 原則です。",
+      "url": "security-guideline-architecture.html#tiers",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "適合ティア",
+        "Tier",
+        "ゼロアップロード",
+        "実行モード",
+        "マルチCSP",
+        "Confidential Computing",
+        "TEE",
+        "IAL",
+        "AAL",
+        "FAL",
+        "DPoP",
+        "ZSP",
+        "JIT",
+        "Break-Glass",
+        "DS-511",
+        "DS-210",
+        "セキュアコーディング",
+        "CDR",
+        "境界付きパーサ",
+        "SSRF"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/00-preface.md",
+          "title": "SORANE-SEC-GL まえがき"
+        },
+        {
+          "resource": "docs/security/chapters/01-philosophy-and-threat-model.md",
+          "title": "SORANE-SEC-GL 第1章 基本理念・原則・脅威モデル"
+        },
+        {
+          "resource": "docs/security/chapters/03-secure-system-building.md",
+          "title": "SORANE-SEC-GL 第3章 セキュアシステム構築・本人確認・運用レジリエンス"
+        },
+        {
+          "resource": "docs/security/chapters/04-secure-coding-standard.md",
+          "title": "SORANE-SEC-GL 第4章 セキュアコーディング基準"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-arch-boundaries",
+      "page": "セキュリティガイドライン：原則・構成・IAM・セキュアコーディング",
+      "question": "3 つの実行モード（PWA・ローカル・マルチ CSP）と Confidential Computing（TEE）の使い分けは？",
+      "answer": "信頼境界は 5 ゾーン構成で整理し、実行環境を 3 モードに分けます。**Mode 1（Zero-Backend PWA）**はブラウザ内 Wasm と OPFS で connect-src 'none' の完全オフライン完結、**Mode 2（Local Workstation）**は 127.0.0.1 限定バインドで OS キーチェーン・IC カード（PC/SC）を利用、**Mode 3（Multi-CSP Cloud）**はサーバレス・エッジ基盤と隔離 Git ワークスペース（TTL 1800 秒の短命書き込みトークン＋人間 Passkey 承認）を組み合わせます。マルチ CSP 設計の不変条件は①恒久的な静的サービスアカウント JSON 鍵の禁止（OIDC / Workload Identity 強制）、②データ分類ラベル・保存期限タグの統一、③暗号学的消去可能な CMEK / E2EE 鍵分離、④ベンダー固有 SDK 依存のアダプタ層封じ込め、の 4 点です。CONFIDENTIAL 以上でサーバ側の平文処理が不可欠な場合に限り、AMD SEV-SNP / Intel TDX などの Confidential Computing（TEE）上で実行します。",
+      "url": "security-guideline-architecture.html#boundaries",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "適合ティア",
+        "Tier",
+        "ゼロアップロード",
+        "実行モード",
+        "マルチCSP",
+        "Confidential Computing",
+        "TEE",
+        "IAL",
+        "AAL",
+        "FAL",
+        "DPoP",
+        "ZSP",
+        "JIT",
+        "Break-Glass",
+        "DS-511",
+        "DS-210",
+        "セキュアコーディング",
+        "CDR",
+        "境界付きパーサ",
+        "SSRF"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/00-preface.md",
+          "title": "SORANE-SEC-GL まえがき"
+        },
+        {
+          "resource": "docs/security/chapters/01-philosophy-and-threat-model.md",
+          "title": "SORANE-SEC-GL 第1章 基本理念・原則・脅威モデル"
+        },
+        {
+          "resource": "docs/security/chapters/03-secure-system-building.md",
+          "title": "SORANE-SEC-GL 第3章 セキュアシステム構築・本人確認・運用レジリエンス"
+        },
+        {
+          "resource": "docs/security/chapters/04-secure-coding-standard.md",
+          "title": "SORANE-SEC-GL 第4章 セキュアコーディング基準"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-arch-iam",
+      "page": "セキュリティガイドライン：原則・構成・IAM・セキュアコーディング",
+      "question": "開発者・運用者の本人確認（IAL/AAL/FAL）、DPoP、常時特権ゼロ（ZSP/JIT）・端末健全性の方針は？",
+      "answer": "デジタル庁 DS-511 / DS-512 および NIST SP 800-63-4 に基づき、身元確認（IAL）・当人認証（AAL）・フェデレーション（FAL）の 3 要素をリスク別に割り当てます。一般開発者は IAL2 / AAL2 以上（同期パスキー可）/ FAL2、特権運用者・リリース承認者・鍵管理者は IAL2+〜IAL3 / デバイス固定 FIDO2 キーによる AAL3 / FAL3 指向とします。OAuth 2.0 / OIDC は RFC 9700（BCP 240）に従い Implicit / ROPC を禁止し、PKCE・リダイレクト URI 完全一致・aud 検証に加え、高権限経路では DPoP（RFC 9449）または mTLS（RFC 8705）で送信者制限を課します。権限は常時特権ゼロ（ZSP）とし、チケット紐付け＋別担当者承認の時間限定 JIT 昇格と職務分離（SoD）、緊急口座（Break-Glass）の 2 名分割保管・使用後 24 時間以内の事後監査、退職緊急時 15 分以内の一括失効、90 日未使用凍結、四半期権限再認証を徹底します。あわせて DS-210 に整合し、フルディスク暗号化・最新パッチ・EDR/MDM・管理端末証明書の端末健全性を毎回検証します。",
+      "url": "security-guideline-architecture.html#iam",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "適合ティア",
+        "Tier",
+        "ゼロアップロード",
+        "実行モード",
+        "マルチCSP",
+        "Confidential Computing",
+        "TEE",
+        "IAL",
+        "AAL",
+        "FAL",
+        "DPoP",
+        "ZSP",
+        "JIT",
+        "Break-Glass",
+        "DS-511",
+        "DS-210",
+        "セキュアコーディング",
+        "CDR",
+        "境界付きパーサ",
+        "SSRF"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/00-preface.md",
+          "title": "SORANE-SEC-GL まえがき"
+        },
+        {
+          "resource": "docs/security/chapters/01-philosophy-and-threat-model.md",
+          "title": "SORANE-SEC-GL 第1章 基本理念・原則・脅威モデル"
+        },
+        {
+          "resource": "docs/security/chapters/03-secure-system-building.md",
+          "title": "SORANE-SEC-GL 第3章 セキュアシステム構築・本人確認・運用レジリエンス"
+        },
+        {
+          "resource": "docs/security/chapters/04-secure-coding-standard.md",
+          "title": "SORANE-SEC-GL 第4章 セキュアコーディング基準"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-arch-coding",
+      "page": "セキュリティガイドライン：原則・構成・IAM・セキュアコーディング",
+      "question": "第 4 章のセキュアコーディング基準と境界付きパーサ・CDR の上限ルールは？",
+      "answer": "メモリ安全言語（Rust 推奨）では #![forbid(unsafe_code)]、非テストでの unwrap() / expect() / panic!() 禁止、subtle::ConstantTimeEq と zeroize::Zeroizing による定数時間比較・ゼロ化、Sans-IO 設計、線形時間正規表現（ReDoS 回避）を必須とします。Wasm / Browser UI では innerHTML・outerHTML・eval・new Function・インラインハンドラを禁止し、sandbox 付き iframe と SHA-384 以上の SRI を用います。TypeScript / サーバレス環境では fs.realpath 後のベースディレクトリ確認（シンボリックリンク封じ込め）、DNS 解決後 IP レンジ検査による SSRF 遮断（169.254.169.254 等）、認証ヘッダ自動マスキングを強制します。境界付きパーサ・CDR（ALGO-BOUNDED-PARSE）では解析前にサイズ・深度・展開倍率を検証し、XML は署名検証 16 MiB / 深度 128 / C14N 32 MiB（累積 64 MiB）・DTD/XXE 拒否、ZIP は Zip Slip と展開爆弾拒否、PDF は Shadow Attack 分類、Markdown はプレビュー 1 MiB / HTML 2 MiB / 階層 32 / 表 1,000 セルを上限とし、超過時は Fail-Closed で明示的 Err を返します。",
+      "url": "security-guideline-architecture.html#coding",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "適合ティア",
+        "Tier",
+        "ゼロアップロード",
+        "実行モード",
+        "マルチCSP",
+        "Confidential Computing",
+        "TEE",
+        "IAL",
+        "AAL",
+        "FAL",
+        "DPoP",
+        "ZSP",
+        "JIT",
+        "Break-Glass",
+        "DS-511",
+        "DS-210",
+        "セキュアコーディング",
+        "CDR",
+        "境界付きパーサ",
+        "SSRF"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/00-preface.md",
+          "title": "SORANE-SEC-GL まえがき"
+        },
+        {
+          "resource": "docs/security/chapters/01-philosophy-and-threat-model.md",
+          "title": "SORANE-SEC-GL 第1章 基本理念・原則・脅威モデル"
+        },
+        {
+          "resource": "docs/security/chapters/03-secure-system-building.md",
+          "title": "SORANE-SEC-GL 第3章 セキュアシステム構築・本人確認・運用レジリエンス"
+        },
+        {
+          "resource": "docs/security/chapters/04-secure-coding-standard.md",
+          "title": "SORANE-SEC-GL 第4章 セキュアコーディング基準"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-ops-remediation",
+      "page": "セキュリティガイドライン：脆弱性対応・サプライチェーン・ガバナンス・付録A/B",
+      "question": "AI 駆動の俊敏な脆弱性修正ランブック（6 ステップ・4 重検証ゲート・MTTR 目標）とは？",
+      "answer": "3 時間未満で完了し得る自律型攻撃に対抗するため、6 ステップの防御ループを運用します。①Sigma ルール・OSV・ファジングによる振る舞い検知、②FEEL 決定表（DT-VULN-TRIAGE）での自動トリアージと暫定封じ込め（WAF 遮断・トークン即時失効）、③隔離 Git ワークスペース（TTL 1800 秒）上での最小差分パッチと回帰テスト生成、④4 重自動検証ゲート（再現 PoC・回帰テスト＋ファズ全通過／静的解析・ビルド確認／依存脆弱性監査＋SBOM・CBOM ドリフト検査／文書・XML 監査）、⑤人間メンテナによる Passkey 承認とトークン即時破棄、⑥SLSA Build L3 リリース・CSAF 2.0 VEX 公開・30 分間監視と逸脱時即時ロールバック、です。MTTR 目標は Critical 60 分・High 24 時間とし、DS-221 に整合した定期・リリース前脆弱性診断と再診断も必須とします。",
+      "url": "security-guideline-ops-and-standards.html#remediation",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "脆弱性修正",
+        "MTTR",
+        "FEEL",
+        "Sigma",
+        "SLSA",
+        "SBOM",
+        "CSAF",
+        "VEX",
+        "security.txt",
+        "RACI",
+        "Waiver",
+        "例外承認",
+        "EU CRA",
+        "OSCAL",
+        "付録B",
+        "パラメータシート",
+        "X-Wing",
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA",
+        "TLS 1.3"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/05-ai-agile-remediation.md",
+          "title": "SORANE-SEC-GL 第5章 AI 駆動の俊敏な脆弱性修正とマシン速度インシデント対応"
+        },
+        {
+          "resource": "docs/security/chapters/07-supply-chain-security.md",
+          "title": "SORANE-SEC-GL 第7章 ソフトウェアサプライチェーン保全"
+        },
+        {
+          "resource": "docs/security/chapters/09-governance-conformance-and-references.md",
+          "title": "SORANE-SEC-GL 第9章 ガバナンス・納品成果物・守るべき基準一覧・参考文献"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-a-standards-and-comparison.md",
+          "title": "SORANE-SEC-GL 付録 A 国内外標準・類似ガイドライン比較および適合マトリクス"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-b-parameter-sheet.md",
+          "title": "SORANE-SEC-GL 付録 B 技術パラメータシート（現行推奨プロファイル 2026.12）"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-ops-supply-chain",
+      "page": "セキュリティガイドライン：脆弱性対応・サプライチェーン・ガバナンス・付録A/B",
+      "question": "ソフトウェアサプライチェーン保全（SLSA v1.1 Build L3・SBOM/VEX・Viewer 検証）の要件は？",
+      "answer": "ビルドジョブの信頼境界外にある独立 Observer ワークフロー（slsa-attester）から SLSA v1.1 Build Level 3（in-toto Statement v1）のビルド来歴へ署名し、あわせて ML-DSA-87 耐量子リリース署名と SHA-384 チェックサムを付与します。CI 依存アクションは 40 桁コミット SHA で固定し最小権限で実行、--locked ビルドとライセンス境界遮断を強制します。リリースには CycloneDX 1.6 の SBOM / CBOM を添付し、脆弱性判明時は 72 時間以内に OSV 1.6.0 および OASIS CSAF 2.0 VEX を発行します。Web ビューア配布時は Viewer Attestation と SHA-384 SRI の事前検証ゲートを通過させ、DS-202 に整合して IaC 静的検査・CI Egress 制限・本番 PII のテスト持ち込み禁止を実施し、脆弱性受付窓口は RFC 9116 security.txt で公開します。",
+      "url": "security-guideline-ops-and-standards.html#supply-chain",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "脆弱性修正",
+        "MTTR",
+        "FEEL",
+        "Sigma",
+        "SLSA",
+        "SBOM",
+        "CSAF",
+        "VEX",
+        "security.txt",
+        "RACI",
+        "Waiver",
+        "例外承認",
+        "EU CRA",
+        "OSCAL",
+        "付録B",
+        "パラメータシート",
+        "X-Wing",
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA",
+        "TLS 1.3"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/05-ai-agile-remediation.md",
+          "title": "SORANE-SEC-GL 第5章 AI 駆動の俊敏な脆弱性修正とマシン速度インシデント対応"
+        },
+        {
+          "resource": "docs/security/chapters/07-supply-chain-security.md",
+          "title": "SORANE-SEC-GL 第7章 ソフトウェアサプライチェーン保全"
+        },
+        {
+          "resource": "docs/security/chapters/09-governance-conformance-and-references.md",
+          "title": "SORANE-SEC-GL 第9章 ガバナンス・納品成果物・守るべき基準一覧・参考文献"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-a-standards-and-comparison.md",
+          "title": "SORANE-SEC-GL 付録 A 国内外標準・類似ガイドライン比較および適合マトリクス"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-b-parameter-sheet.md",
+          "title": "SORANE-SEC-GL 付録 B 技術パラメータシート（現行推奨プロファイル 2026.12）"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-ops-governance",
+      "page": "セキュリティガイドライン：脆弱性対応・サプライチェーン・ガバナンス・付録A/B",
+      "question": "セキュリティガバナンス（RACI・4 周期監査/訓練・例外承認 Waiver）の運用ルールは？",
+      "answer": "責任分掌は RACI（Security Lead / Maintainer / Release Approver / Service Owner / Downstream Consumer / AI Remediation Agent）で明文化し、AI は隔離フォークでのパッチ生成のみを担い本流マージと Passkey 承認は人間が行います。運用は 4 周期サイクルで回し、①全 PR / リリース（SARIF・IaC・Fuzz・SBOM/CBOM・SLSA L3）、②四半期点検（情報資産棚卸し・全権限再認証・Dead API 7 暦日以内撤去・CA/LOTL 照合）、③半期訓練（42 分 AI 修正訓練・暗号学的消去訓練・緊急暗号切替訓練）、④年次監査・改訂（クリーン復旧 RTO 訓練・脆弱性診断・付録 A/B 改訂）を実施します。例外承認（Waiver）は代替統制と MFA 署名を必須とし最長 90 暦日に制限します。DS-200 / DS-201 に整合した工程ゲートを通じ、設計図書・BOM 証跡を保全します。",
+      "url": "security-guideline-ops-and-standards.html#governance",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "脆弱性修正",
+        "MTTR",
+        "FEEL",
+        "Sigma",
+        "SLSA",
+        "SBOM",
+        "CSAF",
+        "VEX",
+        "security.txt",
+        "RACI",
+        "Waiver",
+        "例外承認",
+        "EU CRA",
+        "OSCAL",
+        "付録B",
+        "パラメータシート",
+        "X-Wing",
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA",
+        "TLS 1.3"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/05-ai-agile-remediation.md",
+          "title": "SORANE-SEC-GL 第5章 AI 駆動の俊敏な脆弱性修正とマシン速度インシデント対応"
+        },
+        {
+          "resource": "docs/security/chapters/07-supply-chain-security.md",
+          "title": "SORANE-SEC-GL 第7章 ソフトウェアサプライチェーン保全"
+        },
+        {
+          "resource": "docs/security/chapters/09-governance-conformance-and-references.md",
+          "title": "SORANE-SEC-GL 第9章 ガバナンス・納品成果物・守るべき基準一覧・参考文献"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-a-standards-and-comparison.md",
+          "title": "SORANE-SEC-GL 付録 A 国内外標準・類似ガイドライン比較および適合マトリクス"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-b-parameter-sheet.md",
+          "title": "SORANE-SEC-GL 付録 B 技術パラメータシート（現行推奨プロファイル 2026.12）"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-ops-standards",
+      "page": "セキュリティガイドライン：脆弱性対応・サプライチェーン・ガバナンス・付録A/B",
+      "question": "国内外標準（DS シリーズ・NIST・OSCAL）との対応と EU CRA の報告期限は？",
+      "answer": "付録 A では、デジタル庁 DS シリーズ（DS-200/201/202/210/211/220/221/222/310/511/512/920）、NIST（SP 800-218/218A/63-4/53 Rev.5/207・CSF 2.0・FIPS 203/204/205）、CISA / UK NCSC Secure by Design、OWASP ASVS / Agentic Top 10、BSI TR-02102-1、SLSA v1.1、CRYPTREC を横断マッピングし、統制カタログを NIST OSCAL 1.1.2 で機械可読化しています。**EU Cyber Resilience Act（CRA: Reg. 2024/2847）**は ENISA SRP での義務報告が 2026-09-11 に稼働開始しており、全製品全面適用・CE 適合必須は 2027-12-11 です。Art. 14 の報告期限は①早期警戒（認知から 24 時間以内）、②脆弱性通知（認知から 72 時間以内）、③最終報告（パッチ提供から 14 日以内）の 3 段階です。",
+      "url": "security-guideline-ops-and-standards.html#standards",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "脆弱性修正",
+        "MTTR",
+        "FEEL",
+        "Sigma",
+        "SLSA",
+        "SBOM",
+        "CSAF",
+        "VEX",
+        "security.txt",
+        "RACI",
+        "Waiver",
+        "例外承認",
+        "EU CRA",
+        "OSCAL",
+        "付録B",
+        "パラメータシート",
+        "X-Wing",
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA",
+        "TLS 1.3"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/05-ai-agile-remediation.md",
+          "title": "SORANE-SEC-GL 第5章 AI 駆動の俊敏な脆弱性修正とマシン速度インシデント対応"
+        },
+        {
+          "resource": "docs/security/chapters/07-supply-chain-security.md",
+          "title": "SORANE-SEC-GL 第7章 ソフトウェアサプライチェーン保全"
+        },
+        {
+          "resource": "docs/security/chapters/09-governance-conformance-and-references.md",
+          "title": "SORANE-SEC-GL 第9章 ガバナンス・納品成果物・守るべき基準一覧・参考文献"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-a-standards-and-comparison.md",
+          "title": "SORANE-SEC-GL 付録 A 国内外標準・類似ガイドライン比較および適合マトリクス"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-b-parameter-sheet.md",
+          "title": "SORANE-SEC-GL 付録 B 技術パラメータシート（現行推奨プロファイル 2026.12）"
+        }
+      ]
+    },
+    {
+      "id": "faq-sorane-sec-gl-ops-parameters",
+      "page": "セキュリティガイドライン：脆弱性対応・サプライチェーン・ガバナンス・付録A/B",
+      "question": "付録 B（技術パラメータシート 2026.12）の推奨暗号・証明書・トークン TTL 基準値は？",
+      "answer": "現行プロファイル pqc-hybrid-2026.12 の推奨値は次の通りです。通信は TLS 1.3 必須（X25519MLKEM768 / SecP256r1MLKEM768 優先）と HSTS preload、E2EE・鍵交換 KEM は X-Wing（ML-KEM-768 + X25519 + SHA3-256）または ML-KEM-1024（古典単独 KEM 廃止期限 2031-12-31）、電子・リリース署名は ML-DSA-65 / ML-DSA-87（バックアップ SLH-DSA-SHAKE-256f、古典単独署名廃止期限 2035-12-31）、共通鍵 AEAD は AES-256-GCM / ChaCha20-Poly1305 / Camellia-256-GCM、ハッシュ / SRI は SHA-384 以上です。公開サーバ証明書は 47 日以下指向（現行上限 90 日、CT/CAA 必須）、トークン TTL はアクセストークン 15 分・CI OIDC 30 分・AI 隔離フォーク 1800 秒・JIT 特権昇格最大 4 時間（アイドル 15 分）、監査ログは WORM で 3 年保存します。",
+      "url": "security-guideline-ops-and-standards.html#parameters",
+      "lang": "ja",
+      "updated": "2026-12-31",
+      "keywords": [
+        "SORANE-SEC-GL",
+        "脆弱性修正",
+        "MTTR",
+        "FEEL",
+        "Sigma",
+        "SLSA",
+        "SBOM",
+        "CSAF",
+        "VEX",
+        "security.txt",
+        "RACI",
+        "Waiver",
+        "例外承認",
+        "EU CRA",
+        "OSCAL",
+        "付録B",
+        "パラメータシート",
+        "X-Wing",
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA",
+        "TLS 1.3"
+      ],
+      "category": "security-guideline",
+      "sources": [
+        {
+          "resource": "docs/security/chapters/05-ai-agile-remediation.md",
+          "title": "SORANE-SEC-GL 第5章 AI 駆動の俊敏な脆弱性修正とマシン速度インシデント対応"
+        },
+        {
+          "resource": "docs/security/chapters/07-supply-chain-security.md",
+          "title": "SORANE-SEC-GL 第7章 ソフトウェアサプライチェーン保全"
+        },
+        {
+          "resource": "docs/security/chapters/09-governance-conformance-and-references.md",
+          "title": "SORANE-SEC-GL 第9章 ガバナンス・納品成果物・守るべき基準一覧・参考文献"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-a-standards-and-comparison.md",
+          "title": "SORANE-SEC-GL 付録 A 国内外標準・類似ガイドライン比較および適合マトリクス"
+        },
+        {
+          "resource": "docs/security/chapters/appendix-b-parameter-sheet.md",
+          "title": "SORANE-SEC-GL 付録 B 技術パラメータシート（現行推奨プロファイル 2026.12）"
         }
       ]
     },
