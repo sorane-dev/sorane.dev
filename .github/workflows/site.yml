@@ -246,8 +246,14 @@ jobs:
 
       - name: Verify Strict-CSP viewer bundle
         run: |
-          npm ci --prefix .work/sites
-          node --conditions=sorane-source .work/sites/packages/cli/src/main.ts verify-viewer dist/viewer-strict --manifest manifest.json --json
+          (cd dist/viewer-strict && sha256sum -c SHA256SUMS.txt)
+          schema="$(jq -r '.schema // ""' dist/viewer-strict/manifest.json)"
+          if [ "$schema" = "sorane-viewer-manifest/1" ]; then
+            npm ci --prefix .work/sites
+            node --conditions=sorane-source .work/sites/packages/cli/src/main.ts verify-viewer dist/viewer-strict --manifest manifest.json --json
+          else
+            echo "::notice::Pinned viewer-strict release manifest predates sorane-viewer-manifest/1 (schema='$schema'); SHA256SUMS.txt verified."
+          fi
 
       - name: Generate SBOM, CBOM and deploy manifest
         run: |
