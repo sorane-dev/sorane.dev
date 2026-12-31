@@ -5,7 +5,7 @@ description: Living Textbook in Japanese (SORANE-SEC-BOOK) grounded in SORANE-SE
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
-  version: 1.0.1
+  version: 1.1.0
   status: living
   tlp: CLEAR
   scope: Living Textbook · Informative (JA)
@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical Living Textbook for architects and tech leads grounded in SORANE-SEC-GL (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v1.0.1 / TLP:CLEAR): Revised opening narrative leading from PoC / Vibe Coding challenges to production operations via closed-loop engineering processes. Publishes Cover, Chapters 0–8, Appendix A (30-item Vendor Review Checklist), Appendix B (Exercise Solutions & Commentary), and Appendix C (Ready-to-Use Starter Templates).
+    Living Textbook (v1.1.0 / TLP:CLEAR): Redesigned as an O'Reilly-style A5 technical book (148mm × 210mm, 95 pages) with separate Cover & Colophon, larger visual typography, and cleaner running headers. Publishes Chapters 0–8 and Appendices A–C.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -30,18 +30,18 @@ publication:
       href: /security.html
       format: Normative Ref
   editions:
-    - group: Living Textbook (Full v1.0.1 · 日本語版)
+    - group: Living Textbook (Full v1.1.0 · 日本語版)
       title: Online HTML Textbook & Table of Contents
       href: /books/security/toc.html
       format: WebPub · Japanese
-      badge: Living v1.0.1
+      badge: Living v1.1.0
       description: Multi-chapter WebPub HTML textbook compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
-    - group: Living Textbook (Full v1.0.1 · 日本語版)
+    - group: Living Textbook (Full v1.1.0 · 日本語版)
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
       description: Deterministic accessible PDF compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
-    - group: Living Textbook (Full v1.0.1 · 日本語版)
+    - group: Living Textbook (Full v1.1.0 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
@@ -51,7 +51,10 @@ publication:
       part: Front Matter
       title: 表紙・書誌情報 (Cover & Document Control)
       href: /books/security/front-matter/chapters/00-cover.html
-      summary: Document identifier, Living Textbook status, revision history, and build metadata.
+      summary: Clean A5 technical book cover, colophon, revision history, and build metadata.
+      secondary_links:
+        - label: Colophon
+          href: /books/security/front-matter/chapters/00-colophon.html
     - number: "00"
       part: Preface
       title: 第0章 本書の使い方と AI 時代のセキュア開発の前提
