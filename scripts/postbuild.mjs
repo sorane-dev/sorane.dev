@@ -416,6 +416,66 @@ function installPublishedSchemas() {
   return catalog.length;
 }
 
+function promoteBookLandingPage(sourceSlug, targetMountPath) {
+  const sourceHtmlPath = join(distDir, `${sourceSlug}.html`);
+  if (!existsSync(sourceHtmlPath)) {
+    throw new Error(`Missing book landing page to promote: ${sourceHtmlPath}`);
+  }
+  const targetDir = join(distDir, targetMountPath);
+  mkdirSync(targetDir, { recursive: true });
+  let html = readFileSync(sourceHtmlPath, "utf8");
+  html = html
+    .replaceAll("./assets/", "/assets/")
+    .replaceAll("./catalog.jsonld", "/catalog.jsonld")
+    .replaceAll("./llms.txt", "/llms.txt")
+    .replaceAll("./feed.xml", "/feed.xml")
+    .replaceAll("./index.html", "/index.html")
+    .replaceAll("./sw.js", "/sw.js")
+    .replaceAll('new URL("./",document.baseURI)', 'new URL("/",document.baseURI)')
+    .replaceAll(`href="${sourceSlug}.md"`, `href="/${targetMountPath}/index.md"`)
+    .replaceAll(`https://sorane.dev/${sourceSlug}.html`, `https://sorane.dev/${targetMountPath}/`)
+    .replace(/href="([a-z0-9-]+\.html(?:#[^"]*)?)"/g, 'href="/$1"');
+  writeFileSync(join(targetDir, "index.html"), html, "utf8");
+  unlinkSync(sourceHtmlPath);
+
+  const sourceMdPath = join(distDir, `${sourceSlug}.md`);
+  if (existsSync(sourceMdPath)) {
+    writeFileSync(join(targetDir, "index.md"), readFileSync(sourceMdPath, "utf8"), "utf8");
+    unlinkSync(sourceMdPath);
+  }
+
+  for (const rel of ["sitemap.xml", "llms.txt", "catalog.jsonld", join("assets", "search-index.json")]) {
+    const filePath = join(distDir, rel);
+    if (!existsSync(filePath)) continue;
+    const content = readFileSync(filePath, "utf8");
+    const updated = content
+      .replaceAll(`/${sourceSlug}.html`, `/${targetMountPath}/`)
+      .replaceAll(`${sourceSlug}.html`, `/${targetMountPath}/`);
+    if (updated !== content) writeFileSync(filePath, updated, "utf8");
+  }
+  console.log(`[postbuild] promoted ${sourceSlug}.html -> /${targetMountPath}/index.html`);
+}
+
+function installBookRedirects() {
+  const redirectsPath = join(distDir, "_redirects");
+  const existing = existsSync(redirectsPath) ? readFileSync(redirectsPath, "utf8") : "";
+  const rules = [
+    "/textbook /books/security/ 301",
+    "/textbook.html /books/security/ 301",
+    "/textbook/* /books/security/:splat 301",
+    "/books-security /books/security/ 301",
+    "/books-security.html /books/security/ 301",
+  ].filter((rule) => !existing.includes(rule));
+  if (rules.length > 0) {
+    writeFileSync(
+      redirectsPath,
+      `${existing.trimEnd()}${existing.trim() ? "\n" : ""}${rules.join("\n")}\n`,
+      "utf8",
+    );
+  }
+  console.log("[postbuild] installed legacy /textbook -> /books/security/ 301 redirects");
+}
+
 const cssHash = sha256Hex(readFileSync(join(distDir, "assets", "main.css"))).slice(0, 8);
 rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
@@ -428,7 +488,9 @@ installBuiltCodingPractice();
 installBuiltSuite("SORANE_MARK_GUIDE_DIR", "mark-guide", "mark", "mark guide");
 installBuiltSuite("SORANE_OPS_DIR", "operations", "operations", "operations runbook");
 installBuiltSuite("SORANE_INTEGRATION_DIR", "integration", "integration", "integration guide");
-installBuiltSuite("SORANE_TEXTBOOK_DIR", "textbook", "textbook", "security textbook");
+installBuiltSuite("SORANE_TEXTBOOK_DIR", "textbook", "books/security", "security textbook");
+promoteBookLandingPage("books-security", "books/security");
+installBookRedirects();
 installPublishedSchemas();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);

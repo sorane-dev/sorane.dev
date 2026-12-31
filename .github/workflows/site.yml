@@ -189,13 +189,15 @@ jobs:
             dist/security/ja/sorane-security-standard.pdf \
             dist/security/ja/slides/index.html \
             dist/security/ja/slides/sorane-security-slides.pdf \
-            dist/textbook.html \
-            dist/textbook/toc.html \
-            dist/textbook/spec-ir.json \
-            dist/textbook/decisions-verification.json \
-            dist/textbook/llms-full.txt \
-            dist/textbook/sorane-security-textbook.pdf \
-            dist/textbook/sorane-security-textbook.epub \
+            dist/books.html \
+            dist/books/security/index.html \
+            dist/books/security/toc.html \
+            dist/books/security/spec-ir.json \
+            dist/books/security/decisions-verification.json \
+            dist/books/security/llms-full.txt \
+            dist/books/security/sorane-security-textbook.pdf \
+            dist/books/security/sorane-security-textbook.epub \
+            dist/_redirects \
             dist/architecture.html \
             dist/architecture/toc.html \
             dist/architecture/spec-ir.json \

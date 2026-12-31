@@ -171,7 +171,7 @@ publication:
 
 ## Companion Living Textbook
 
-- **[AI-Driven Secure-by-Design Architecture & Engineering Textbook (`SORANE-SEC-BOOK`, JA)](/textbook.html)** — Practical Living Textbook explaining *why* and *how* to design robust systems using specifications and deterministic verification loops (PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`).
+- **[AI-Driven Secure-by-Design Architecture & Engineering Textbook (`SORANE-SEC-BOOK`, JA)](/books/security/)** — Practical Living Textbook explaining how to move from PoC / Vibe Coding to production operations via closed-loop verification (PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`). [All Sorane Books](/books.html)
 
 ## Subordinate Normative Specifications (ADR-0004)
 
