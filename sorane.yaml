@@ -42,6 +42,85 @@ build:
     tags: false
     featured_mode: off
     index_archive_limit: 5
+  publications:
+    - id: security
+      source_env: SORANE_SECURITY_DIR
+      source_dir: ../sorane/dist/security-standard
+      mount_path: security
+      landing_href: /security.html
+      optional: true
+      editions:
+        - label: Slides (25)
+          href: slides/
+          format: HTML
+        - label: PDF/A-3b
+          href: sorane-security-standard.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-security-standard.epub
+          format: EPUB
+        - label: 日本語版
+          href: ja/toc.html
+          format: JA
+    - id: security-ja
+      source_env: SORANE_SECURITY_DIR
+      source_dir: ../sorane/dist/security-standard
+      source_subdir: ja
+      mount_path: security/ja
+      landing_href: /security.html
+      optional: true
+      editions:
+        - label: スライド (25)
+          href: slides/
+          format: HTML
+        - label: PDF/A-3b
+          href: sorane-security-standard.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-security-standard.epub
+          format: EPUB
+        - label: English
+          href: /security/toc.html
+          format: EN
+    - id: manual
+      source_env: SORANE_MANUAL_DIR
+      source_dir: ../sorane/dist/manual
+      mount_path: manual
+      landing_href: /manual.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-manual.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-manual.epub
+          format: EPUB
+    - id: architecture
+      source_env: SORANE_ARCH_DIR
+      source_dir: ../sorane/dist/architecture
+      mount_path: architecture
+      landing_href: /architecture.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-architecture.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-architecture.epub
+          format: EPUB
+    - id: coding-practice
+      source_env: SORANE_CODE_DIR
+      source_dir: ../sorane/dist/coding-practice
+      mount_path: coding-practice
+      landing_href: /coding-practice.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-coding-practice.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-coding-practice.epub
+          format: EPUB
 
 docs:
   index_layout: landing
