@@ -268,6 +268,40 @@ function installBuiltSecurityGuidelines() {
   return true;
 }
 
+function installBuiltArchitecture() {
+  const candidates = [
+    process.env.SORANE_ARCH_DIR,
+    join(process.cwd(), "..", "sorane", "dist", "architecture"),
+  ].filter(Boolean);
+  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
+  if (!source) {
+    console.log("[postbuild] no prebuilt architecture spec found (set SORANE_ARCH_DIR to bundle /architecture/)");
+    return false;
+  }
+  const dest = join(distDir, "architecture");
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(source, dest, { recursive: true });
+  console.log(`[postbuild] installed built architecture spec from ${source} -> dist/architecture/`);
+  return true;
+}
+
+function installBuiltCodingPractice() {
+  const candidates = [
+    process.env.SORANE_CODE_DIR,
+    join(process.cwd(), "..", "sorane", "dist", "coding-practice"),
+  ].filter(Boolean);
+  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
+  if (!source) {
+    console.log("[postbuild] no prebuilt coding practice spec found (set SORANE_CODE_DIR to bundle /coding-practice/)");
+    return false;
+  }
+  const dest = join(distDir, "coding-practice");
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(source, dest, { recursive: true });
+  console.log(`[postbuild] installed built coding practice spec from ${source} -> dist/coding-practice/`);
+  return true;
+}
+
 const cssHash = sha256Hex(readFileSync(join(distDir, "assets", "main.css"))).slice(0, 8);
 rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
@@ -275,6 +309,8 @@ exportProductFaqData();
 installProcedurePortalAssets();
 installBuiltManual();
 installBuiltSecurityGuidelines();
+installBuiltArchitecture();
+installBuiltCodingPractice();
 const viewerPolicy = await installVerifiedViewer();
 updateSecurityHeaders(viewerPolicy);
 console.log(`[postbuild] fingerprinted main.css?v=${cssHash}, installed viewer.html (${VIEWER_RELEASE}), and updated _headers`);
