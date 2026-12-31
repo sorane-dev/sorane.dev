@@ -180,6 +180,19 @@ build:
         - label: EPUB 3.3
           href: sorane-integration.epub
           format: EPUB
+    - id: textbook
+      source_env: SORANE_TEXTBOOK_DIR
+      source_dir: ../sorane/dist/textbook
+      mount_path: textbook
+      landing_href: /textbook.html
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-security-textbook.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-security-textbook.epub
+          format: EPUB
 
 docs:
   index_layout: landing
@@ -190,6 +203,7 @@ docs:
     - mark.html
     - schemas.html
     - security.html
+    - textbook.html
     - architecture.html
     - coding-practice.html
     - operations.html

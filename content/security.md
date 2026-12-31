@@ -169,6 +169,10 @@ publication:
       description: Print-ready Japanese 16:9 widescreen slide deck.
 ---
 
+## Companion Living Textbook
+
+- **[AI-Driven Secure-by-Design Architecture & Engineering Textbook (`SORANE-SEC-BOOK`, JA)](/textbook.html)** — Practical Living Textbook explaining *why* and *how* to design robust systems using specifications and deterministic verification loops (PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`).
+
 ## Subordinate Normative Specifications (ADR-0004)
 
 - **[Sorane Ecosystem Architecture & Trust Design (`SORANE-ARCH`)](/architecture.html)** — Four-layer topology, repository Conformance Tiers, licensing boundaries, trust boundaries, DFD/STRIDE (`DLV-04`/`DLV-05`), IAM/PQC placement (`DLV-07`/`DLV-08`), and `sorane studio`.
