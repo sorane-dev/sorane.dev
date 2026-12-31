@@ -234,7 +234,18 @@ function installProcedurePortalAssets() {
   console.log("[postbuild] installed /.well-known/sorane-portal.json and /data/onboarding-faq.json");
 }
 
+function isAlreadyMountedByBookReader(mountDir) {
+  const tocPath = join(mountDir, "toc.html");
+  if (!existsSync(tocPath)) return false;
+  return readFileSync(tocPath, "utf8").includes('class="book-site"');
+}
+
 function installBuiltManual() {
+  const dest = join(distDir, "manual");
+  if (isAlreadyMountedByBookReader(dest)) {
+    console.log("[postbuild] /manual/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
+    return true;
+  }
   const candidates = [
     process.env.SORANE_MANUAL_DIR,
     join(process.cwd(), "..", "sorane", "dist", "manual"),
@@ -244,7 +255,6 @@ function installBuiltManual() {
     console.log("[postbuild] no prebuilt manual found (set SORANE_MANUAL_DIR to bundle /manual/)");
     return false;
   }
-  const dest = join(distDir, "manual");
   rmSync(dest, { recursive: true, force: true });
   cpSync(source, dest, { recursive: true });
   console.log(`[postbuild] installed built manual from ${source} -> dist/manual/`);
@@ -252,6 +262,11 @@ function installBuiltManual() {
 }
 
 function installBuiltSecurityGuidelines() {
+  const dest = join(distDir, "security");
+  if (isAlreadyMountedByBookReader(dest)) {
+    console.log("[postbuild] /security/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
+    return true;
+  }
   const candidates = [
     process.env.SORANE_SECURITY_DIR,
     join(process.cwd(), "..", "sorane", "dist", "security-standard"),
@@ -261,7 +276,6 @@ function installBuiltSecurityGuidelines() {
     console.log("[postbuild] no prebuilt security guidelines found (set SORANE_SECURITY_DIR to bundle /security/)");
     return false;
   }
-  const dest = join(distDir, "security");
   rmSync(dest, { recursive: true, force: true });
   cpSync(source, dest, { recursive: true });
   console.log(`[postbuild] installed built security guidelines from ${source} -> dist/security/`);
@@ -269,6 +283,11 @@ function installBuiltSecurityGuidelines() {
 }
 
 function installBuiltArchitecture() {
+  const dest = join(distDir, "architecture");
+  if (isAlreadyMountedByBookReader(dest)) {
+    console.log("[postbuild] /architecture/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
+    return true;
+  }
   const candidates = [
     process.env.SORANE_ARCH_DIR,
     join(process.cwd(), "..", "sorane", "dist", "architecture"),
@@ -278,7 +297,6 @@ function installBuiltArchitecture() {
     console.log("[postbuild] no prebuilt architecture spec found (set SORANE_ARCH_DIR to bundle /architecture/)");
     return false;
   }
-  const dest = join(distDir, "architecture");
   rmSync(dest, { recursive: true, force: true });
   cpSync(source, dest, { recursive: true });
   console.log(`[postbuild] installed built architecture spec from ${source} -> dist/architecture/`);
@@ -286,6 +304,11 @@ function installBuiltArchitecture() {
 }
 
 function installBuiltCodingPractice() {
+  const dest = join(distDir, "coding-practice");
+  if (isAlreadyMountedByBookReader(dest)) {
+    console.log("[postbuild] /coding-practice/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
+    return true;
+  }
   const candidates = [
     process.env.SORANE_CODE_DIR,
     join(process.cwd(), "..", "sorane", "dist", "coding-practice"),
@@ -295,7 +318,6 @@ function installBuiltCodingPractice() {
     console.log("[postbuild] no prebuilt coding practice spec found (set SORANE_CODE_DIR to bundle /coding-practice/)");
     return false;
   }
-  const dest = join(distDir, "coding-practice");
   rmSync(dest, { recursive: true, force: true });
   cpSync(source, dest, { recursive: true });
   console.log(`[postbuild] installed built coding practice spec from ${source} -> dist/coding-practice/`);
