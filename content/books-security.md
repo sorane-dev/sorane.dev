@@ -1,20 +1,20 @@
 ---
 type: article
 title: AI-Driven Secure-by-Design Architecture & Engineering Textbook
-description: Self-contained Living Textbook in Japanese (SORANE-SEC-BOOK). Bridges the gap from PoC / Vibe Coding to production operations by closing the loop with conventions and deterministic verifiers as an engineering process.
+description: Complete Japanese A5 technical book (SORANE-SEC-BOOK, First Edition). Bridges the gap from PoC / Vibe Coding to production operations by closing the loop with conventions and deterministic verifiers as an engineering process.
 profile: sorane-okf/0.1
 publication:
   code: SORANE-SEC-BOOK
-  version: 2.0.0
-  status: living
+  version: "1.0"
+  status: published
   tlp: CLEAR
-  scope: Living Textbook (JA)
+  scope: Technical Book · First Edition (JA)
   subtitle: AI駆動型セキュア設計・開発の教科書
   subtitle_lang: ja
   summary: >-
-    A practical Living Textbook for architects and tech leads (structured with foundation sidebars so university students can also read front-to-back). Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
+    A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 98-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    Living Textbook (v2.0.0 / TLP:CLEAR): Complete self-contained O'Reilly-style A5 technical book (148mm × 210mm, 223 pages), spanning 4 Parts (Preface + Chapters 1–11), 8-phase 40-item acceptance checklist (Appendix A), 12 exercise solutions (Appendix B), ready-to-use templates (Appendix C), recommended technical parameter baselines (Appendix D), and a 98-term quick-reference glossary (Appendix E).
+    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 219 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 98-term glossary), 2-column index, and back-matter colophon.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -27,36 +27,36 @@ publication:
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
   editions:
-    - group: Living Textbook (v2.0.0 · 日本語版)
-      title: Online HTML Textbook & Table of Contents
+    - group: First Edition (第 1 版 · 日本語版)
+      title: Online HTML Edition & Table of Contents
       href: /books/security/toc.html
       format: WebPub · Japanese
-      badge: Living v2.0.0
-      description: Multi-chapter WebPub HTML textbook compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
-    - group: Living Textbook (v2.0.0 · 日本語版)
+      badge: 1st Edition
+      description: Multi-chapter WebPub HTML book compiled with sorane-render --spec-suite and DADS v2.1 design tokens.
+    - group: First Edition (第 1 版 · 日本語版)
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (223 pages) compiled via sorane-typeset with Noto Sans CJK JP typography and embedded spec-ir.json.
-    - group: Living Textbook (v2.0.0 · 日本語版)
+      description: Deterministic accessible A5 PDF (219 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
+    - group: First Edition (第 1 版 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
       format: EPUB 3.3
-      description: Reflowable EPUB 3.3 edition for offline reading on tablets and e-readers.
+      description: Reflowable EPUB 3.3 edition with embedded full-bleed cover image for offline reading on tablets and e-readers.
   chapters:
     - number: "00"
       part: Front Matter
-      title: 表紙・書誌情報 (Cover & Document Control)
+      title: 表紙・扉 (Cover & Title Page)
       href: /books/security/front-matter/chapters/00-cover.html
-      summary: Clean A5 technical book cover, colophon, revision history, and build metadata.
+      summary: Full-bleed A5 book cover featuring a bespoke copperplate owl engraving, followed by the formal monochrome title page (中扉).
       secondary_links:
-        - label: Colophon
-          href: /books/security/front-matter/chapters/00-colophon.html
+        - label: Title Page
+          href: /books/security/front-matter/chapters/00-title-page.html
     - number: "00"
       part: Preface
       title: 第0章 PoC の壁を越え、運用できるセキュア開発へ
       href: /books/security/preface/chapters/00-preface.html
-      summary: "Why Vibe-Coded PoCs stall before production operations, why AI knows security practices yet doesn't apply them by default (4 structural reasons), closing the loop with conventions and deterministic verifiers, and the v2.0 4-Part / 11-Chapter lifecycle map."
+      summary: "Why Vibe-Coded PoCs stall before production operations, why AI knows security practices yet doesn't apply them by default (4 structural reasons), closing the loop with conventions and deterministic verifiers, and the 4-Part / 11-Chapter + Appendices A–E lifecycle map."
     - number: "01"
       part: Part I · Architecture
       title: 第1章 脅威モデリング、適合ティアと責任分界の設計
@@ -137,6 +137,14 @@ publication:
       title: 付録 E 用語・攻撃手法クイックリファレンス
       href: /books/security/appendix/chapters/94-glossary.html
       summary: "98-term categorized quick-reference glossary (Attacks, AuthN/AuthZ, Web/API/Verification, Cloud/Data/Governance, Crypto/PQC, Supply Chain/AI/Operations) for offline PDF/EPUB and study-group lookup."
+    - number: "IDX"
+      part: Back Matter
+      title: 索引 (Index)
+      href: /books/security/back-matter/chapters/95-index.html
+      summary: "2-column print & HTML back-of-book index covering 85 curated terms, attacks, protocols, and standards with direct PDF page numbers."
+      secondary_links:
+        - label: Colophon (奥付)
+          href: /books/security/back-matter/chapters/99-colophon.html
   artifacts:
     - label: llms-full.txt
       href: /books/security/llms-full.txt
