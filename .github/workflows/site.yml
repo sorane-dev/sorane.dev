@@ -209,6 +209,12 @@ jobs:
             dist/books/security/llms-full.txt \
             dist/books/security/sorane-security-textbook.pdf \
             dist/books/security/sorane-security-textbook.epub \
+            dist/books/security/ja/toc.html \
+            dist/books/security/ja/spec-ir.json \
+            dist/books/security/ja/decisions-verification.json \
+            dist/books/security/ja/llms-full.txt \
+            dist/books/security/ja/sorane-security-textbook.pdf \
+            dist/books/security/ja/sorane-security-textbook.epub \
             dist/_redirects \
             dist/architecture.html \
             dist/architecture/toc.html \

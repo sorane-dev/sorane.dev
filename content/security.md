@@ -171,7 +171,7 @@ publication:
 
 ## Companion Technical Book
 
-- **[AI-Driven Secure-by-Design Architecture & Engineering (`SORANE-SEC-BOOK`, JA)](/books/security/)** — First Edition A5 technical book explaining how to move from PoC / Vibe Coding to production operations via closed-loop verification (PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`). [All Sorane Books](/books.html)
+- **[AI-Driven Secure-by-Design Architecture & Engineering (`SORANE-SEC-BOOK`, EN / JA)](/books/security/)** — First Edition A5 technical book (English canonical 191 pages + Japanese 245 pages) explaining how to move from PoC / Vibe Coding to production operations via closed-loop verification (PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`). [Japanese Edition](/books/security/ja/toc.html) · [All Sorane Books](/books.html)
 
 ## Subordinate Normative Specifications (ADR-0004)
 
