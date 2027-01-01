@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 98-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 219 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 98-term glossary), 2-column index, and back-matter colophon.
+    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 221 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 98-term glossary), 2-column index, and back-matter colophon.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (219 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (221 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
     - group: First Edition (第 1 版 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
