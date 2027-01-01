@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 106-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 236 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 106-term glossary), 2-column index, and back-matter colophon.
+    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 243 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 106-term glossary), 2-column index, and back-matter colophon.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (236 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (243 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
     - group: First Edition (第 1 版 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -61,7 +61,7 @@ publication:
       part: Part I · Architecture
       title: 第1章 脅威モデリング、適合ティアと責任分界の設計
       href: /books/security/part1-architecture/chapters/01-threat-modeling-and-governance.html
-      summary: Security Charter 3 principles, 60-minute trust-bounded DFD & STRIDE, Conformance Tiers (Tier 1–3), verifiable RFP requirements, shared responsibility, Waiver & ADR governance.
+      summary: "Security Charter 3 principles, 60-minute trust-bounded DFD & STRIDE, Conformance Tiers (Tier 1–3), verifiable RFP requirements, shared responsibility, buyer contracting & Dev/Ops continuity models, Waiver & ADR governance."
     - number: "02"
       part: Part I · Architecture
       title: 第2章 データライフサイクル、プライバシーとマルチテナント設計
@@ -86,17 +86,17 @@ publication:
       part: Part II · Engineering
       title: 第6章 暗号設計、暗号アジリティーと耐量子暗号（PQC）移行
       href: /books/security/part2-engineering/chapters/06-crypto-agility-and-pqc.html
-      summary: "AEAD + AD binding & nonce discipline, Argon2id/HKDF & CSPRNG, HNDL vs TNFL, 4 crypto-agility principles (no hardcoding, AND vs OR co-wrapping ban, Integrity vs Trust types), legacy migration patterns (3-stage irreversible password hash re-hash wrapping + pepper + dormant sunset, variable-length self-describing envelopes, prefix/dual-lookup blind indexes, RFC 4998 / B-LTA archive re-sealing), CBOM 3-stage sunset & practitioner FAQ."
+      summary: "AEAD + AD binding & nonce discipline, Argon2id/HKDF & CSPRNG, HNDL vs TNFL, 4 crypto-agility principles (no hardcoding, AND vs OR co-wrapping ban, Integrity vs Trust types, PQC algorithm trade-offs: ML-KEM/HQC/ML-DSA/SLH-DSA/FN-DSA/On-Ramp & NIST IR 8547), legacy migration patterns (3-stage irreversible password hash re-hash wrapping, variable-length envelopes, blind indexes, RFC 4998 / B-LTA re-sealing), 3-layer CBOM synthesis & 3-stage sunset."
     - number: "07"
       part: Part II · Engineering
       title: 第7章 検証ループとテスト工学：ファジング、契約テスト、ゼロバイパス
       href: /books/security/part2-engineering/chapters/07-verification-fuzzing-and-zero-bypass.html
-      summary: "3-tier verification pyramid, cargo-fuzz & fast-check property-based testing, JSON Schema contract testing, flaky test determinism, DI composition roots (zero bypass), AI test-weakening defenses & mutation testing."
+      summary: "3-tier verification pyramid, cargo-fuzz & fast-check property-based testing, JSON Schema contract testing, formal verification (Lean 4/TLA+/Kani) sweet spots & limits, flaky test determinism, DI composition roots (zero bypass), AI test-weakening defenses & mutation testing."
     - number: "08"
       part: Part III · Supply Chain & AI
       title: 第8章 ソフトウェアサプライチェーン防衛と再現可能ビルド
       href: /books/security/part3-supply-chain-and-ai/chapters/08-supply-chain-and-reproducible-builds.html
-      summary: "4-stage supply-chain threat model, 40-char SHA pinning, pull_request_target script-injection defense, OIDC Trusted Publishing, dependency cooldown, cargo deny & expiring Waivers, reproducible builds, SLSA L3 Observer, SBOM/CBOM/VEX & PQC signing."
+      summary: "4-stage supply-chain threat model, 40-char SHA pinning, pull_request_target script-injection defense, OIDC Trusted Publishing, dependency cooldown, cargo deny & expiring Waivers, reproducible builds, SLSA L3 Observer, SBOM/CBOM 4 anti-patterns (image scanning, 3-layer CBOM, VEX pairing, CI drift), & PQC signing."
     - number: "09"
       part: Part III · Supply Chain & AI
       title: 第9章 AI 駆動開発の統治と Agentic AI システムのセキュリティ
