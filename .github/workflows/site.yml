@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sorane
-          ref: 58bd60e1adb78713f073b1834b0911587914969e # main
+          ref: 1aff4aca4c0be169ccb828e866f9348650c3168d # main
           path: .work/sorane
           persist-credentials: false
 
