@@ -214,6 +214,23 @@ build:
         - label: EPUB 3.3
           href: sorane-security-textbook.epub
           format: EPUB
+        - label: 日本語版
+          href: ja/toc.html
+          format: JA
+    - id: books-security-ja
+      source_env: SORANE_TEXTBOOK_DIR
+      source_dir: ../sorane/dist/textbook
+      source_subdir: ja
+      mount_path: books/security/ja
+      landing_href: /books/security/
+      optional: true
+      editions:
+        - label: PDF/A-3b
+          href: sorane-security-textbook.pdf
+          format: PDF
+        - label: EPUB 3.3
+          href: sorane-security-textbook.epub
+          format: EPUB
 
 docs:
   index_layout: landing

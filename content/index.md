@@ -24,8 +24,8 @@ profile: sorane-okf/0.1
   Multi-format documentation for the pure-Rust Sorane Stack (HTML, PDF/A-3b + PDF/UA-1, EPUB 3.3, and `spec-ir.json`), built with `sorane-mark` and `sorane-typeset`.
 - **[AI-Driven Secure-by-Design Guidelines & Slide Deck](security.html)**\
   Internal normative security guidelines (`SORANE-SEC-GL`) for the Sorane project referencing Digital Agency DS series and US/UK/EU standards, with an interactive 25-slide visual deck, PDF/A-3b + UA-1, EPUB 3.3, and machine-readable artifacts.
-- **[AI-Driven Secure-by-Design Textbook (`/books/security/`, JA)](/books/security/)**\
-  Practical Japanese Living Textbook (`SORANE-SEC-BOOK`) on bridging PoC / Vibe Coding to production operations via closed-loop verification (`sorane-typeset` PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`). [All Sorane Books](/books.html)
+- **[AI-Driven Secure-by-Design Architecture & Engineering (`/books/security/`, EN / JA)](/books/security/)**\
+  Practical technical book (`SORANE-SEC-BOOK`) on bridging PoC / Vibe Coding to production operations via closed-loop verification — English canonical (191 pages) & Japanese edition (245 pages) (`sorane-typeset` PDF/A-3b + UA-1, EPUB 3.3, and `llms-full.txt`). [All Sorane Books](/books.html)
 - **[soraneSites](https://github.com/sorane-dev/sites)**\
   A static site generator that publishes Markdown as searchable sites and reusable data.\
   [About soraneSites](sites.html)
