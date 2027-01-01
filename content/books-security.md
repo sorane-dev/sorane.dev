@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 106-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 241 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 106-term glossary), 2-column index, and back-matter colophon.
+    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 243 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 106-term glossary), 2-column index, and back-matter colophon.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (241 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (243 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
     - group: First Edition (第 1 版 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -91,7 +91,7 @@ publication:
       part: Part II · Engineering
       title: 第7章 検証ループとテスト工学：ファジング、契約テスト、ゼロバイパス
       href: /books/security/part2-engineering/chapters/07-verification-fuzzing-and-zero-bypass.html
-      summary: "3-tier verification pyramid, cargo-fuzz & fast-check property-based testing, JSON Schema contract testing, flaky test determinism, DI composition roots (zero bypass), AI test-weakening defenses & mutation testing."
+      summary: "3-tier verification pyramid, cargo-fuzz & fast-check property-based testing, JSON Schema contract testing, formal verification (Lean 4/TLA+/Kani) sweet spots & limits, flaky test determinism, DI composition roots (zero bypass), AI test-weakening defenses & mutation testing."
     - number: "08"
       part: Part III · Supply Chain & AI
       title: 第8章 ソフトウェアサプライチェーン防衛と再現可能ビルド
