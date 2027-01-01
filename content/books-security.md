@@ -12,9 +12,9 @@ publication:
   subtitle: AI駆動型セキュア設計・開発の教科書
   subtitle_lang: ja
   summary: >-
-    A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 98-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
+    A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 104-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 229 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 98-term glossary), 2-column index, and back-matter colophon.
+    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 234 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 104-term glossary), 2-column index, and back-matter colophon.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (229 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (234 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
     - group: First Edition (第 1 版 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -106,7 +106,7 @@ publication:
       part: Part IV · Operations & Synthesis
       title: 第10章 観測性、異常検知、マシン速度の修復とレジリエンス
       href: /books/security/part4-operations-and-synthesis/chapters/10-observability-detection-remediation-and-resilience.html
-      summary: "Allowlisted structured JSON audit logs & cross-account WORM, Sigma behavioral detection & alert-fatigue rules, negative-probe smoke tests & rollback, 6-step AI remediation, formally verified FEEL table, Kill Switches, immutable backups & PSIRT/CRA/VEX."
+      summary: "Allowlisted structured JSON audit logs & cross-account WORM, Sigma behavioral detection & alert-fatigue rules, negative-probe smoke tests & rollback, RBVM prioritization (CVSS/KEV/EPSS/SSVC & CISA BOD 26-04), forensic triage, 6-step AI remediation, 4-axis formally verified FEEL table, Kill Switches, immutable backups & PSIRT/CRA/VEX."
     - number: "11"
       part: Part IV · Operations & Synthesis
       title: 第11章 総合ケーススタディ、アーキテクチャ判断（ADR）とガバナンス
@@ -136,7 +136,7 @@ publication:
       part: Appendix
       title: 付録 E 用語・攻撃手法クイックリファレンス
       href: /books/security/appendix/chapters/94-glossary.html
-      summary: "98-term categorized quick-reference glossary (Attacks, AuthN/AuthZ, Web/API/Verification, Cloud/Data/Governance, Crypto/PQC, Supply Chain/AI/Operations) for offline PDF/EPUB and study-group lookup."
+      summary: "104-term categorized quick-reference glossary (Attacks, AuthN/AuthZ, Web/API/Verification, Cloud/Data/Governance, Crypto/PQC, Supply Chain/AI/Operations) for offline PDF/EPUB and study-group lookup."
     - number: "IDX"
       part: Back Matter
       title: 索引 (Index)
