@@ -14,7 +14,7 @@ publication:
   summary: >-
     A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 106-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
   notice: >-
-    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 239 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 106-term glossary), 2-column index, and back-matter colophon.
+    First Edition (2027-01 / TLP:CLEAR): O'Reilly-grade A5 technical book (148mm × 210mm, 241 pages) with bespoke copperplate owl cover, formal title page, spread running headers, dotted-leader TOC, 4 Parts (Preface + Chapters 1–11), Appendices A–E (40-item checklist, 12 exercise solutions, templates, parameter baselines, 106-term glossary), 2-column index, and back-matter colophon.
   primary_cta:
     label: Read Online (日本語)
     href: /books/security/toc.html
@@ -37,7 +37,7 @@ publication:
       title: Tagged Archival PDF Edition
       href: /books/security/sorane-security-textbook.pdf
       format: PDF/A-3b + UA-1
-      description: Deterministic accessible A5 PDF (239 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
+      description: Deterministic accessible A5 PDF (241 pages, 0 missing glyphs) compiled via sorane-typeset with full-bleed cover, spread headers, 2-column index, and embedded spec-ir.json.
     - group: First Edition (第 1 版 · 日本語版)
       title: Deterministic Ebook Edition
       href: /books/security/sorane-security-textbook.epub
@@ -61,7 +61,7 @@ publication:
       part: Part I · Architecture
       title: 第1章 脅威モデリング、適合ティアと責任分界の設計
       href: /books/security/part1-architecture/chapters/01-threat-modeling-and-governance.html
-      summary: Security Charter 3 principles, 60-minute trust-bounded DFD & STRIDE, Conformance Tiers (Tier 1–3), verifiable RFP requirements, shared responsibility, Waiver & ADR governance.
+      summary: "Security Charter 3 principles, 60-minute trust-bounded DFD & STRIDE, Conformance Tiers (Tier 1–3), verifiable RFP requirements, shared responsibility, buyer contracting & Dev/Ops continuity models, Waiver & ADR governance."
     - number: "02"
       part: Part I · Architecture
       title: 第2章 データライフサイクル、プライバシーとマルチテナント設計
