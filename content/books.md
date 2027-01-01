@@ -11,11 +11,11 @@ profile: sorane-okf/0.1
 
 **<span lang="ja">AI駆動型セキュア設計・開発の教科書</span>** · First Edition (`第 1 版` / Japanese / `TLP:CLEAR`)
 
-A self-contained practical book for architects and tech leads, structured with foundation sidebars, full exercise solutions, a 98-term glossary, and a 2-column back-of-book index so students and study groups can also read front-to-back. Shows how to move beyond Vibe-Coded PoCs into sustainably operated production software by closing the loop with conventions and deterministic verifiers.
+A self-contained practical book for architects and tech leads, structured with foundation sidebars, full exercise solutions, a 106-term glossary, and a 2-column back-of-book index so students and study groups can also read front-to-back. Shows how to move beyond Vibe-Coded PoCs into sustainably operated production software by closing the loop with conventions and deterministic verifiers.
 
 - **[Book Overview & Chapter Index](/books/security/)**
 - **[Read Online (WebPub TOC)](/books/security/toc.html)**
-- **[Download PDF (`PDF/A-3b + UA-1`, A5, 229 pages)](/books/security/sorane-security-textbook.pdf)**
+- **[Download PDF (`PDF/A-3b + UA-1`, A5, 236 pages)](/books/security/sorane-security-textbook.pdf)**
 - **[Download EPUB (`EPUB 3.3`)](/books/security/sorane-security-textbook.epub)**
 - **[AI Context (`llms-full.txt`)](/books/security/llms-full.txt)** · **[FEEL Verification JSON](/books/security/decisions-verification.json)**
 
