@@ -9,7 +9,7 @@ profile: sorane-okf/0.1
 
 ### [AI-Driven Secure-by-Design Architecture & Engineering Textbook (`SORANE-SEC-BOOK`)](/books/security/)
 
-**<span lang="ja">AI駆動型セキュア設計・開発の教科書</span>** · First Edition (`第 1 版` / Japanese / `TLP:CLEAR`)
+**<span lang="ja">AI駆動型セキュア設計・開発</span>** · First Edition (`第 1 版` / Japanese / `TLP:CLEAR`)
 
 A self-contained practical book for architects and tech leads, structured with foundation sidebars, full exercise solutions, a 106-term glossary, and a 2-column back-of-book index so students and study groups can also read front-to-back. Shows how to move beyond Vibe-Coded PoCs into sustainably operated production software by closing the loop with conventions and deterministic verifiers.
 

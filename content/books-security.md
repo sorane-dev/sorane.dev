@@ -9,7 +9,7 @@ publication:
   status: published
   tlp: CLEAR
   scope: Technical Book · First Edition (JA)
-  subtitle: AI駆動型セキュア設計・開発の教科書
+  subtitle: AI駆動型セキュア設計・開発
   subtitle_lang: ja
   summary: >-
     A practical technical book for architects and tech leads, structured with foundation sidebars, attack walkthroughs, exercise solutions, a 106-term glossary, and a back-of-book index so university students can also read front-to-back. Moving from a Vibe-Coded PoC to sustainably operated production software requires more than trusting an LLM—closing the loop with conventions, type systems, negative tests, fuzzers, and CI/CD gates turns secure software engineering into a repeatable process.
