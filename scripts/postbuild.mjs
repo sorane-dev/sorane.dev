@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
@@ -227,21 +227,25 @@ async function installVerifiedStrictViewer() {
     if (!existsSync(join(destDir, "index.html")) || !existsSync(join(destDir, "worker.js"))) {
       throw new Error("viewer-strict bundle is missing index.html or worker.js");
     }
-    const redirectsPath = join(distDir, "_redirects");
-    const existingRedirects = existsSync(redirectsPath) ? readFileSync(redirectsPath, "utf8") : "";
-    const legacyRules = [
+    appendRedirects([
       "/viewer.html /viewer-strict/ 301",
       "/viewer /viewer-strict/ 301",
-    ].filter((rule) => !existingRedirects.includes(rule));
-    if (legacyRules.length > 0) {
-      writeFileSync(
-        redirectsPath,
-        `${existingRedirects.trimEnd()}${existingRedirects.trim() ? "\n" : ""}${legacyRules.join("\n")}\n`,
-        "utf8",
-      );
-    }
+    ]);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
+  }
+}
+
+function appendRedirects(lines) {
+  const redirectsPath = join(distDir, "_redirects");
+  const existing = existsSync(redirectsPath) ? readFileSync(redirectsPath, "utf8") : "";
+  const rules = lines.filter((rule) => !existing.includes(rule));
+  if (rules.length > 0) {
+    writeFileSync(
+      redirectsPath,
+      `${existing.trimEnd()}${existing.trim() ? "\n" : ""}${rules.join("\n")}\n`,
+      "utf8",
+    );
   }
 }
 
@@ -264,13 +268,31 @@ function installSecurityTxt() {
   );
 }
 
+const attrValueReCache = new Map();
+const attrPresenceReCache = new Map();
+
+function getHtmlAttr(attrs, name) {
+  let re = attrValueReCache.get(name);
+  if (!re) {
+    re = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+))`, "i");
+    attrValueReCache.set(name, re);
+  }
+  const m = re.exec(attrs);
+  return m ? (m[1] ?? m[2] ?? m[3]) : undefined;
+}
+
+function hasHtmlAttr(attrs, name) {
+  let re = attrPresenceReCache.get(name);
+  if (!re) {
+    re = new RegExp(`(?:^|\\s)${name}(?:\\s*=|\\s|$)`, "i");
+    attrPresenceReCache.set(name, re);
+  }
+  return re.test(attrs);
+}
+
 function injectLocalSri(rootDir) {
   const rootReal = realpathSync(rootDir);
-  const getAttr = (attrs, name) => {
-    const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+))`, "i").exec(attrs);
-    return m ? (m[1] ?? m[2] ?? m[3]) : undefined;
-  };
-  const hasAttr = (attrs, name) => new RegExp(`(?:^|\\s)${name}(?:\\s*=|\\s|$)`, "i").test(attrs);
+  const viewerStrictDir = join(rootDir, "viewer-strict");
   const hashCache = new Map();
   const sriFor = (pagePath, rawUrl) => {
     const trimmed = rawUrl.trim();
@@ -299,31 +321,29 @@ function injectLocalSri(rootDir) {
   };
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith(".")) continue;
+      if (entry.name.startsWith(".") || entry.isSymbolicLink()) continue;
       const full = join(dir, entry.name);
-      const lst = lstatSync(full);
-      if (lst.isSymbolicLink()) continue;
-      if (lst.isDirectory()) {
-        if (full === join(rootDir, "viewer-strict")) continue;
+      if (entry.isDirectory()) {
+        if (full === viewerStrictDir) continue;
         walk(full);
-      } else if (lst.isFile() && entry.name.endsWith(".html")) {
+      } else if (entry.isFile() && entry.name.endsWith(".html")) {
         const original = readFileSync(full, "utf8");
         let updated = original.replace(/<link\b([^>]*?)(\s*\/?)>/gi, (hit, attrs, close) => {
-          if (hasAttr(attrs, "integrity")) return hit;
-          const relTokens = (getAttr(attrs, "rel") ?? "").toLowerCase().split(/\s+/);
+          if (hasHtmlAttr(attrs, "integrity")) return hit;
+          const relTokens = (getHtmlAttr(attrs, "rel") ?? "").toLowerCase().split(/\s+/);
           if (!relTokens.includes("stylesheet") && !relTokens.includes("modulepreload")) return hit;
-          const href = getAttr(attrs, "href");
+          const href = getHtmlAttr(attrs, "href");
           const sri = href ? sriFor(full, href) : null;
           if (!sri) return hit;
-          const extra = hasAttr(attrs, "crossorigin") ? ` integrity="${sri}"` : ` integrity="${sri}" crossorigin="anonymous"`;
+          const extra = hasHtmlAttr(attrs, "crossorigin") ? ` integrity="${sri}"` : ` integrity="${sri}" crossorigin="anonymous"`;
           return `<link${attrs}${extra}${close}>`;
         });
         updated = updated.replace(/<script\b([^>]*)>/gi, (hit, attrs) => {
-          if (hasAttr(attrs, "integrity")) return hit;
-          const src = getAttr(attrs, "src");
+          if (hasHtmlAttr(attrs, "integrity")) return hit;
+          const src = getHtmlAttr(attrs, "src");
           const sri = src ? sriFor(full, src) : null;
           if (!sri) return hit;
-          const extra = hasAttr(attrs, "crossorigin") ? ` integrity="${sri}"` : ` integrity="${sri}" crossorigin="anonymous"`;
+          const extra = hasHtmlAttr(attrs, "crossorigin") ? ` integrity="${sri}"` : ` integrity="${sri}" crossorigin="anonymous"`;
           return `<script${attrs}${extra}>`;
         });
         if (updated !== original) writeFileSync(full, updated, "utf8");
@@ -398,90 +418,6 @@ function isAlreadyMountedByBookReader(mountDir) {
   const tocPath = join(mountDir, "toc.html");
   if (!existsSync(tocPath)) return false;
   return readFileSync(tocPath, "utf8").includes('class="book-site"');
-}
-
-function installBuiltManual() {
-  const dest = join(distDir, "manual");
-  if (isAlreadyMountedByBookReader(dest)) {
-    console.log("[postbuild] /manual/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
-    return true;
-  }
-  const candidates = [
-    process.env.SORANE_MANUAL_DIR,
-    join(process.cwd(), "..", "sorane", "dist", "manual"),
-  ].filter(Boolean);
-  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
-  if (!source) {
-    console.log("[postbuild] no prebuilt manual found (set SORANE_MANUAL_DIR to bundle /manual/)");
-    return false;
-  }
-  rmSync(dest, { recursive: true, force: true });
-  cpSync(source, dest, { recursive: true });
-  console.log(`[postbuild] installed built manual from ${source} -> dist/manual/`);
-  return true;
-}
-
-function installBuiltSecurityGuidelines() {
-  const dest = join(distDir, "security");
-  if (isAlreadyMountedByBookReader(dest)) {
-    console.log("[postbuild] /security/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
-    return true;
-  }
-  const candidates = [
-    process.env.SORANE_SECURITY_DIR,
-    join(process.cwd(), "..", "sorane", "dist", "security-standard"),
-  ].filter(Boolean);
-  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
-  if (!source) {
-    console.log("[postbuild] no prebuilt security guidelines found (set SORANE_SECURITY_DIR to bundle /security/)");
-    return false;
-  }
-  rmSync(dest, { recursive: true, force: true });
-  cpSync(source, dest, { recursive: true });
-  console.log(`[postbuild] installed built security guidelines from ${source} -> dist/security/`);
-  return true;
-}
-
-function installBuiltArchitecture() {
-  const dest = join(distDir, "architecture");
-  if (isAlreadyMountedByBookReader(dest)) {
-    console.log("[postbuild] /architecture/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
-    return true;
-  }
-  const candidates = [
-    process.env.SORANE_ARCH_DIR,
-    join(process.cwd(), "..", "sorane", "dist", "architecture"),
-  ].filter(Boolean);
-  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
-  if (!source) {
-    console.log("[postbuild] no prebuilt architecture spec found (set SORANE_ARCH_DIR to bundle /architecture/)");
-    return false;
-  }
-  rmSync(dest, { recursive: true, force: true });
-  cpSync(source, dest, { recursive: true });
-  console.log(`[postbuild] installed built architecture spec from ${source} -> dist/architecture/`);
-  return true;
-}
-
-function installBuiltCodingPractice() {
-  const dest = join(distDir, "coding-practice");
-  if (isAlreadyMountedByBookReader(dest)) {
-    console.log("[postbuild] /coding-practice/ already mounted with soraneSites Book Reader — keeping wrapped chapters");
-    return true;
-  }
-  const candidates = [
-    process.env.SORANE_CODE_DIR,
-    join(process.cwd(), "..", "sorane", "dist", "coding-practice"),
-  ].filter(Boolean);
-  const source = candidates.find((dir) => existsSync(join(dir, "toc.html")));
-  if (!source) {
-    console.log("[postbuild] no prebuilt coding practice spec found (set SORANE_CODE_DIR to bundle /coding-practice/)");
-    return false;
-  }
-  rmSync(dest, { recursive: true, force: true });
-  cpSync(source, dest, { recursive: true });
-  console.log(`[postbuild] installed built coding practice spec from ${source} -> dist/coding-practice/`);
-  return true;
 }
 
 function installBuiltSuite(envVar, defaultRel, destSubdir, label) {
@@ -612,22 +548,13 @@ function promoteBookLandingPage(sourceSlug, targetMountPath) {
 }
 
 function installBookRedirects() {
-  const redirectsPath = join(distDir, "_redirects");
-  const existing = existsSync(redirectsPath) ? readFileSync(redirectsPath, "utf8") : "";
-  const rules = [
+  appendRedirects([
     "/textbook /books/security/ 301",
     "/textbook.html /books/security/ 301",
     "/textbook/* /books/security/:splat 301",
     "/books-security /books/security/ 301",
     "/books-security.html /books/security/ 301",
-  ].filter((rule) => !existing.includes(rule));
-  if (rules.length > 0) {
-    writeFileSync(
-      redirectsPath,
-      `${existing.trimEnd()}${existing.trim() ? "\n" : ""}${rules.join("\n")}\n`,
-      "utf8",
-    );
-  }
+  ]);
   console.log("[postbuild] installed legacy /textbook -> /books/security/ 301 redirects");
 }
 
@@ -636,10 +563,10 @@ rewriteHtmlTree(distDir, cssHash);
 cleanupLlmsTxt();
 exportProductFaqData();
 installProcedurePortalAssets();
-installBuiltManual();
-installBuiltSecurityGuidelines();
-installBuiltArchitecture();
-installBuiltCodingPractice();
+installBuiltSuite("SORANE_MANUAL_DIR", "manual", "manual", "manual");
+installBuiltSuite("SORANE_SECURITY_DIR", "security-standard", "security", "security guidelines");
+installBuiltSuite("SORANE_ARCH_DIR", "architecture", "architecture", "architecture spec");
+installBuiltSuite("SORANE_CODE_DIR", "coding-practice", "coding-practice", "coding practice spec");
 installBuiltSuite("SORANE_MARK_GUIDE_DIR", "mark-guide", "mark", "mark guide");
 installBuiltSuite("SORANE_OPS_DIR", "operations", "operations", "operations runbook");
 installBuiltSuite("SORANE_INTEGRATION_DIR", "integration", "integration", "integration guide");
